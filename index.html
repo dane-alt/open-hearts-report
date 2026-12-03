@@ -56,6 +56,8 @@ background:rgba(255,255,255,.94);color:#5b3a4a}
 .fnote{font-size:18px;background:rgba(255,255,255,.85);border:2px solid #e3bccd;border-radius:12px;padding:14px 16px}
 .fallback{background:rgba(255,255,255,.92);border:2px solid #9a6fd0;border-radius:16px;padding:18px;margin:20px 0}
 .fallback .fbtitle{font-size:20px;font-weight:700;color:#6d2f52;margin-bottom:6px}
+.fallback .maillink{font-weight:700;color:#3a5fa8;text-decoration:underline}
+.fallback .fbnote{font-weight:700;color:#6d2f52}
 .copybtn{display:block;width:100%;min-height:64px;margin-top:12px;font-size:20px;font-weight:700;
 background:linear-gradient(135deg,#4a86b8,#8fc0dd);color:#fff;border:none;border-radius:14px;cursor:pointer}
 </style></head><body>
@@ -134,7 +136,9 @@ background:linear-gradient(135deg,#4a86b8,#8fc0dd);color:#fff;border:none;border
 <button class="submitbtn" onclick="submitCheckin()">Submit</button>
 <div class="fallback" id="fb_checkin" style="display:none">
 <div class="fbtitle">Your email app should now open with your report filled in, ready to send.</div>
-<p>If nothing opened, copy the text below into any email and send it to <strong>openheartsscience@gmail.com</strong>:</p>
+<p class="fbnote" id="fbn_checkin" style="display:none"></p>
+<button class="copybtn" onclick="reopenMail('checkin')">Open my email app again</button>
+<p>If nothing opened, copy the text below into any email and send it to <a class="maillink" id="fbl_checkin" href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a>:</p>
 <textarea class="small" id="fbt_checkin" rows="12" readonly></textarea>
 <button class="copybtn" onclick="copyFallback('checkin')">Copy the text</button>
 </div>
@@ -248,7 +252,9 @@ background:linear-gradient(135deg,#4a86b8,#8fc0dd);color:#fff;border:none;border
 <button class="submitbtn" onclick="submitSession()">Submit</button>
 <div class="fallback" id="fb_session" style="display:none">
 <div class="fbtitle">Your email app should now open with your report filled in, ready to send.</div>
-<p>If nothing opened, copy the text below into any email and send it to <strong>openheartsscience@gmail.com</strong>:</p>
+<p class="fbnote" id="fbn_session" style="display:none"></p>
+<button class="copybtn" onclick="reopenMail('session')">Open my email app again</button>
+<p>If nothing opened, copy the text below into any email and send it to <a class="maillink" id="fbl_session" href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a>:</p>
 <textarea class="small" id="fbt_session" rows="12" readonly></textarea>
 <button class="copybtn" onclick="copyFallback('session')">Copy the text</button>
 </div>
@@ -401,7 +407,9 @@ background:linear-gradient(135deg,#4a86b8,#8fc0dd);color:#fff;border:none;border
 <button class="submitbtn" onclick="submitHost()">Submit</button>
 <div class="fallback" id="fb_host" style="display:none">
 <div class="fbtitle">Your email app should now open with your report filled in, ready to send.</div>
-<p>If nothing opened, copy the text below into any email and send it to <strong>openheartsscience@gmail.com</strong>:</p>
+<p class="fbnote" id="fbn_host" style="display:none"></p>
+<button class="copybtn" onclick="reopenMail('host')">Open my email app again</button>
+<p>If nothing opened, copy the text below into any email and send it to <a class="maillink" id="fbl_host" href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a>:</p>
 <textarea class="small" id="fbt_host" rows="12" readonly></textarea>
 <button class="copybtn" onclick="copyFallback('host')">Copy the text</button>
 </div>
@@ -521,7 +529,9 @@ background:linear-gradient(135deg,#4a86b8,#8fc0dd);color:#fff;border:none;border
 <button class="submitbtn" onclick="submitEnroll()">Submit</button>
 <div class="fallback" id="fb_enroll" style="display:none">
 <div class="fbtitle">Your email app should now open with your report filled in, ready to send.</div>
-<p>If nothing opened, copy the text below into any email and send it to <strong>openheartsscience@gmail.com</strong>:</p>
+<p class="fbnote" id="fbn_enroll" style="display:none"></p>
+<button class="copybtn" onclick="reopenMail('enroll')">Open my email app again</button>
+<p>If nothing opened, copy the text below into any email and send it to <a class="maillink" id="fbl_enroll" href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a>:</p>
 <textarea class="small" id="fbt_enroll" rows="12" readonly></textarea>
 <button class="copybtn" onclick="copyFallback('enroll')">Copy the text</button>
 </div>
@@ -564,14 +574,49 @@ function checkVals(name){
   return out.join('; ');
 }
 function pushLine(lines, label, value){ lines.push(label + ': ' + (value || '')); }
+var RECIPIENT = 'openheartsscience@gmail.com';
+var MAILTO_MAX = 1800; /* Windows will not hand a longer mailto link to the email app */
+var mailUrls = {};
+function mailUrl(subject, body){
+  return 'mailto:' + RECIPIENT + '?subject=' + encodeURIComponent(subject)
+       + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+}
+function openMail(url){
+  var a = document.createElement('a');
+  a.href = url; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(function(){});
+  }
+}
 function finish(key, subject, body){
   var fb = document.getElementById('fb_' + key);
+  var note = document.getElementById('fbn_' + key);
   document.getElementById('fbt_' + key).value = 'Subject: ' + subject + '\n\n' + body;
   fb.style.display = 'block';
-  var url = 'mailto:openheartsscience@gmail.com?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(body);
-  window.location.href = url;
+  var url = mailUrl(subject, body);
+  if(url.length > MAILTO_MAX){
+    copyText(body);
+    url = mailUrl(subject, 'Your report has been copied. Click here and paste it (Ctrl+V, or long-press and Paste), then send.\n\n');
+    note.textContent = 'Your report is long, so it has been copied for you. When the email opens, paste it into the message (Ctrl+V, or long-press and Paste) and send.';
+    note.style.display = 'block';
+  } else {
+    note.style.display = 'none';
+  }
+  mailUrls[key] = url;
+  document.getElementById('fbl_' + key).href = url;
+  openMail(url);
   fb.scrollIntoView();
+}
+function reopenMail(key){
+  if(mailUrls[key]){
+    if(mailUrls[key].indexOf('Your%20report%20has%20been%20copied') !== -1){
+      copyText(document.getElementById('fbt_' + key).value.replace(/^Subject: [^\n]*\n\n/, ''));
+    }
+    openMail(mailUrls[key]);
+  }
 }
 function copyFallback(key){
   var ta = document.getElementById('fbt_' + key);
