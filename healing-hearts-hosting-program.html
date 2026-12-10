@@ -154,9 +154,9 @@
       <div class="content"><div id="openText"></div></div>
     </div>
 
-    <div class="layer" id="layerT1"><div class="scenebg"></div><div class="teachlabel">Teaching 1</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
-    <div class="layer" id="layerT2"><div class="scenebg"></div><div class="teachlabel">Teaching 2</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
-    <div class="layer" id="layerT3"><div class="scenebg"></div><div class="teachlabel">Teaching 3</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
+    <div class="layer" id="layerT1"><div class="scenebg"></div><div class="teachlabel">Teaching 1</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
+    <div class="layer" id="layerT2"><div class="scenebg"></div><div class="teachlabel">Teaching 2</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
+    <div class="layer" id="layerT3"><div class="scenebg"></div><div class="teachlabel">Teaching 3</div><video class="teachvideo" loop playsinline></video><div class="teachyt"><div class="ytframe framewrap"><div class="ytbox"><img class="thumb" alt=""><iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="ytplay">&#9654; Play the teaching video</button></div></div><div class="ytnote">The video opens in a new tab &mdash; close the tab to come back here.</div></div><div class="teachtext pos-bottom col-white"></div></div>
 
     <div class="layer" id="layerHealees">
       <div class="scenebg" id="bgHealees"></div>
@@ -175,8 +175,9 @@
       <button id="miniFade">Fade song</button>
       <button id="miniNextSong">Play next song</button>
       <button id="miniFull">Full Screen</button>
-      <button id="miniPrevSeq">Back</button>
       <button id="miniNextSeq">Next image</button>
+      <button id="miniPrevSeq">Back</button>
+      <button id="miniReset">&#8635; Reset</button>
     </div>
   </div>
 
@@ -683,6 +684,27 @@
   function updateSeqButtons() {}
   document.getElementById('miniNextSeq').addEventListener('click', seqNext);
   document.getElementById('miniPrevSeq').addEventListener('click', seqPrev);
+  /* Reset: back to the first image, songs rewound to the start and stopped.
+     Everything loaded (music, photos, teachings, names) stays loaded. */
+  function resetShow() {
+    clearTimers();
+    if (ctx) decks.forEach(function (d) {
+      d.el.pause();
+      try { d.el.currentTime = 0; } catch (e) {}
+      ramp(d.gain, 0, 0);
+      d.trackObj = null;
+    });
+    activeDeck = 0;
+    syncTracks();
+    currentObj = tracks[0] || null;
+    playedTracks = [];
+    document.querySelectorAll('.teachvideo').forEach(function (v) { v.pause(); try { v.currentTime = 0; } catch (e) {} });
+    healeePage = 0;
+    renderFaces();
+    showScene('opening');
+    renderList();
+  }
+  document.getElementById('miniReset').addEventListener('click', resetShow);
   document.getElementById('miniFull').addEventListener('click', function () {
     var st = document.getElementById('stage');
     if (document.fullscreenElement) document.exitFullscreen();
@@ -787,11 +809,6 @@
       fr.className = 'framewrap';
       if (h.photo) { var img = document.createElement('img'); img.src = h.photo; img.alt = ''; fr.appendChild(img); }
       else { var ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = 'Photo'; fr.appendChild(ph); }
-      ['c-tl', 'c-tr', 'c-bl', 'c-br'].forEach(function (cls) {
-        var cnr = document.createElement('span');
-        cnr.className = 'corner ' + cls;
-        fr.appendChild(cnr);
-      });
       var cap = document.createElement('figcaption');
       var nm = document.createElement('div'); nm.textContent = h.name || 'Name';
       cap.appendChild(nm);
