@@ -179,12 +179,20 @@
 <p class="small" style="text-align:center; margin-top:0; font-size:16px;">By submitting my report, I am granting my consent for this information to be reviewed by AI and the admins, for the purpose of gathering accurate data and furthering science. Only metadata — never my name or my email address — is shared in science reports, with the community and others interested.</p>
 <button type="button" id="submitBtn" style="margin-top:18px;">Submit my information</button>
 <div id="reportOut" class="hidden"></div>
-<p class="small" style="text-align:center; margin-top:16px;">Submitting opens an email to <a href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a> with everything you filled in. If no email opens, your sharing appears above — click in that box, press Ctrl+A to select it all, copy it, and paste it into an email to openheartsscience@gmail.com.</p>
+<p class="small" style="text-align:center; margin-top:16px;">Submitting opens an email to <a id="toLink" href="mailto:openheartsscience@gmail.com">openheartsscience@gmail.com</a> with everything you filled in. If no email opens, your sharing appears above — click in that box, press Ctrl+A to select it all, copy it, and paste it into an email to <span class="toText">openheartsscience@gmail.com</span>.</p>
 </div>
 
 </div>
 <script>
-var TO = 'openheartsscience@gmail.com';
+var TO = (function(){
+  var e = new URLSearchParams(location.search).get('e') || '';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : 'openheartsscience@gmail.com';
+})();
+(function(){
+  var link = document.getElementById('toLink');
+  if (link) { link.href = 'mailto:' + TO; link.textContent = TO; }
+  document.querySelectorAll('.toText').forEach(function(el){ el.textContent = TO; });
+})();
 var scores = { mental:null, emotional:null, physical:null };
 var role = '';
 var boost = '';
