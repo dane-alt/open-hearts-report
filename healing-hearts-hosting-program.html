@@ -110,8 +110,9 @@
   .tslot-vol input[type=range] { width: 100%; min-width: 120px; height: 32px; accent-color: #d8c08a; margin: 0; }
   .tslot-volval { min-width: 52px; padding-bottom: 8px; font-weight: bold; color: #d8c08a; }
   .previewbtn { white-space: nowrap; }
-  .tslot-playerrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-  .tslot-playerrow .tslot-player { flex: 1; min-width: 0; margin-top: 0; }
+  .tslot-playerrow { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
+  .tslot-playerrow .tslot-player { width: 100%; min-width: 0; margin-top: 0; box-sizing: border-box; }
+  .tslot-playerrow .tslot-preview { align-self: flex-start; }
   .tslot-preview { white-space: nowrap; padding: 7px 12px; }
   .tslot-public { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; color: #eee; flex-wrap: wrap; }
   .tslot-public label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -178,7 +179,7 @@
   .tslot-or { color: #ccc; font-size: 16px; font-style: italic; }
   .tslot-vol button { padding: 7px 12px; }
   .tslot-trans { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #ccc; flex-wrap: wrap; }
-  .tslot-player { width: 100%; margin-top: 8px; height: 30px; background: #2b2b2b; border: 1px solid #555; border-radius: 10px; color-scheme: dark; }
+  .tslot-player { width: 100%; margin-top: 8px; height: 44px; background: #2b2b2b; border: 1px solid #555; border-radius: 10px; color-scheme: dark; }
   .transport { display: flex; gap: 12px; margin-top: 6px; }
   .transport button { flex: 1; padding: 18px 6px; font-size: 19px; line-height: 1.2; }
   .transport button small { display: block; font-size: 12.5px; color: #bbb; margin-top: 3px; }
@@ -426,11 +427,11 @@
   .tslot-head { row-gap:10px; }
   .tslot-choose { display:flex; align-items:center; gap:10px; flex-wrap:nowrap; width:100%; }
   .tslot-choose .tslot-up { white-space:nowrap; flex:0 1 auto; }
+  .tslot-choose .tslot-or { font-weight:800; font-style:normal; color:#fff; flex:0 0 auto; }
   .tslot-choose .tslot-libsel { flex:1 1 auto; min-width:0; }
   .tslot-vollabel { color:#fff; }
   .tslot-volval { color:#fff; }
   .tslot-name { color:#d8c08a; font-weight:bold; }
-  .tslot-addlib { font-size:16.5px; padding:10px 16px; }
   #fsNote { position:absolute; left:50%; bottom:64px; transform:translateX(-50%); z-index:12;
     max-width:92%; background:rgba(20,14,8,.92); color:#ffe9c9; border:1.5px solid #d8c08a;
     border-radius:12px; padding:12px 16px; font-size:16px; line-height:1.45; text-align:center; }
@@ -480,15 +481,13 @@
   .healee-count .previewbtn { background:#d8c08a; border-color:#d8c08a; color:#1c150e; }
   /* Volume label, marks and value white */
   .tslot-vollabel, .tslot-volval, .tslot-volmarks { color:#fff; }
-  /* Add song to library bigger; library dropdown slimmer */
-  .tslot-vol button.tslot-addlib { font-size:18.5px; padding:12px 18px; }
+  /* Library dropdown slimmer */
   .tslot-libsel { height:38px; padding:6px 10px; font-size:15px; }
   @media (max-width:760px) {
     .tslot-libsel, body.phone-hosting .tslot-libsel { height:40px; padding:7px 10px; font-size:15.5px; }
     .healee-count .chips { gap:4px; }
     .healee-count .chip { padding:8px 6px; min-width:28px; }
     .tslot-volwrap { flex:1 1 110px; min-width:90px; }
-    .tslot-vol button.tslot-addlib { font-size:17px; padding:10px 12px; }
   }
 
   /* ---------- FULL AUDIT (2026-12-17 night) ---------- */
@@ -641,7 +640,7 @@
   .tslot-head { border-top:2px solid #fff; padding-top:10px; }
   .tslot-title { color:#d8c08a; }
   .tslot-name { color:#fff; font-weight:bold; }
-  .tslot-name .song-title { color:#d8c08a; }
+  .tslot-name .song-title { color:#d8c08a; font-weight:800; }
   .tslot-pubstatus, .storybox .premium-note, #hostScriptView,
   #hostScriptView .sline, #hostScriptView .sline.next,
   #hostScriptView .sline.current { color:#d8c08a; }
@@ -707,9 +706,11 @@
   .hosting-pinch li { margin:6px 0; }
 
   /* ---------- LEARN RESTRUCTURE (2026-12-18): device bar + full-width submenus ---------- */
-  #btnFirstTime { position:relative; display:block; text-align:center; }
+  #btnFirstTime { position:relative; display:block; text-align:center;
+    background:#d8c08a; border-color:#d8c08a; color:#000; font-weight:bold; }
+  #btnFirstTime:hover { background:#d8c08a; border-color:#d8c08a; color:#000; }
   #btnFirstTime .toggle-sign { position:absolute; right:16px; top:50%; transform:translateY(-50%);
-    font-size:28px; font-weight:normal; line-height:1; color:#fff; }
+    font-size:28px; font-weight:normal; line-height:1; color:#000; }
   .firsttime-panel { padding:0; overflow:hidden; }
   .device-bar { width:100%; box-sizing:border-box; text-align:center; padding:14px 0 12px; background:#000; }
   .device-bar-title { color:#d8c08a; font-size:20px; font-weight:bold; text-align:center; margin-bottom:10px; }
@@ -758,6 +759,129 @@
   .moreinfo[open] > summary::after { content:" \2212"; }
   .moreinfo-body { color:#ddd; font-size:15px; line-height:1.5; padding:7px 4px 4px 0; }
   .moreinfo-body textarea { width:100%; box-sizing:border-box; margin-top:6px; }
+  /* Screen-setup diagram: what viewers see vs what only the host sees */
+  .screen-setup-diagram { margin:14px 0 4px -43px; width:calc(100% + 43px); box-sizing:border-box;
+    background:#0b0b0b; border:1.5px solid #777; border-radius:12px; padding:12px; color:#eee; }
+  .screen-setup-title { color:#d8c08a; font-size:13px; font-weight:bold; letter-spacing:.08em;
+    text-transform:uppercase; margin-bottom:10px; }
+  .screen-setup-grid { display:grid; grid-template-columns:minmax(0,1fr) 158px; gap:8px;
+    grid-template-areas:"faces faces" "stage participants" "bottom chat"; }
+  .screen-setup-faces { grid-area:faces; display:flex; align-items:center; gap:8px;
+    background:#1c1c1c; border:1px solid #555; border-radius:8px; padding:7px 10px; }
+  .screen-setup-faces .face-dots { display:flex; gap:6px; flex:0 0 auto; }
+  .screen-setup-faces .face-dots span { width:26px; height:26px; border-radius:50%;
+    background:radial-gradient(circle at 50% 38%, #f2d5b8 0 34%, #7a5a3a 35% 100%); border:1px solid #999; }
+  .screen-setup-label { font-size:13.5px; font-weight:bold; line-height:1.3; }
+  .screen-setup-only { display:block; color:#aaa; font-size:11.5px; font-weight:normal; }
+  .screen-setup-stage { grid-area:stage; min-height:158px; border:4px solid #35d05a; border-radius:6px;
+    background:linear-gradient(180deg,#28486e 0%,#6d87a8 48%,#20301f 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    padding:14px; box-sizing:border-box; }
+  .screen-setup-stage .viewers { color:#7dff9a; font-size:15px; font-weight:800; letter-spacing:.06em;
+    text-transform:uppercase; text-shadow:0 1px 3px #000; }
+  .screen-setup-stage .stage-name { color:#fff; font-size:21px; font-weight:bold; margin-top:5px;
+    text-shadow:0 1px 4px #000; }
+  .screen-setup-stage .stage-note { color:#e8e8e8; font-size:13px; margin-top:5px; text-shadow:0 1px 3px #000; }
+  .screen-setup-participants { grid-area:participants; background:#1c1c1c; border:1px solid #555;
+    border-radius:8px; padding:9px 10px; }
+  .screen-setup-participants ul { margin:7px 0 0; padding:0; list-style:none; color:#ccc;
+    font-size:13px; line-height:1.75; }
+  .screen-setup-bottom { grid-area:bottom; display:flex; flex-direction:column; gap:8px; }
+  .screen-setup-scroll { background:#000; border:1px solid #555; border-radius:8px; padding:8px 11px; }
+  .screen-setup-scroll .scroll-line { color:#d8c08a; font-size:15px; font-weight:bold; margin-top:3px; }
+  .screen-setup-controls { display:flex; flex-wrap:wrap; gap:6px; }
+  .screen-setup-controls span { background:#2e2e2e; border:1px solid #777; border-radius:999px;
+    padding:5px 10px; font-size:12.5px; color:#fff; }
+  .screen-setup-chat { grid-area:chat; background:#1c1c1c; border:1px solid #555; border-radius:8px;
+    padding:9px 10px; color:#ccc; font-size:13px; line-height:1.45; }
+  .screen-setup-caption { margin:11px 0 0; color:#ddd; font-size:14.5px; line-height:1.55; }
+  @media (max-width:760px) {
+    .screen-setup-diagram { margin-left:-37px; width:calc(100% + 37px); padding:9px; }
+    .screen-setup-grid { grid-template-columns:minmax(0,1fr) 108px; gap:6px; }
+    .screen-setup-faces { gap:6px; padding:6px 8px; }
+    .screen-setup-faces .face-dots { gap:4px; }
+    .screen-setup-faces .face-dots span { width:19px; height:19px; }
+    .screen-setup-label { font-size:12px; }
+    .screen-setup-stage { min-height:128px; padding:9px; }
+    .screen-setup-stage .stage-name { font-size:17px; }
+    .screen-setup-participants ul, .screen-setup-chat { font-size:11.5px; }
+    .screen-setup-controls span { padding:4px 7px; font-size:11px; }
+  }
+
+  /* Dedicated Chrome step diagrams: circled click targets */
+  .chrome-diagram { background:#101010; border:1.5px solid #777; border-radius:12px;
+    padding:14px; margin:12px 0 16px; color:#eee; box-sizing:border-box; }
+  .chrome-diagram-title { color:#d8c08a; font-size:13px; font-weight:bold; letter-spacing:.08em;
+    text-transform:uppercase; margin-bottom:10px; }
+  .chrome-window { background:#202124; border:1.5px solid #8a8a8a; border-radius:12px;
+    overflow:hidden; box-shadow:0 3px 12px rgba(0,0,0,.45); }
+  .chrome-topbar { display:flex; align-items:center; gap:9px; background:#35363a;
+    padding:9px 11px; min-height:38px; box-sizing:border-box; }
+  .chrome-tab { background:#202124; color:#ddd; border-radius:9px 9px 0 0; padding:7px 12px;
+    font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chrome-address { flex:1; min-width:60px; background:#111; color:#bbb; border-radius:999px;
+    padding:7px 13px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chrome-icon { flex:0 0 auto; width:31px; height:31px; display:flex; align-items:center;
+    justify-content:center; color:#fff; font-size:22px; line-height:1; }
+  .chrome-profile { border-radius:50%; background:radial-gradient(circle at 50% 36%, #f2d5b8 0 30%, #315f8f 31% 100%);
+    border:1px solid #bbb; font-size:0; }
+  .circled { position:relative; outline:4px solid #ff4d4d; outline-offset:3px; }
+  .chrome-profile.circled, .chrome-icon.circled { border-radius:50%; }
+  .click-label { display:inline-block; background:#ff4d4d; color:#fff; font-size:12px;
+    font-weight:800; border-radius:999px; padding:3px 9px; margin-left:4px; vertical-align:middle; }
+  .chrome-menu { width:min(330px,88%); margin:10px 8px 12px auto; background:#2b2c2f;
+    border:1px solid #777; border-radius:10px; overflow:hidden; box-shadow:0 5px 16px rgba(0,0,0,.5); }
+  .chrome-menu div { padding:11px 14px; border-bottom:1px solid #48494d; font-size:15px; }
+  .chrome-menu div:last-child { border-bottom:none; }
+  .chrome-menu .hotrow { outline:4px solid #ff4d4d; outline-offset:-4px; font-weight:bold; background:#3a2b2b; }
+  .chrome-settings { display:grid; grid-template-columns:150px minmax(0,1fr); min-height:190px; background:#202124; }
+  .chrome-settings-side { border-right:1px solid #555; padding:12px 9px; }
+  .chrome-settings-side div { padding:9px 10px; border-radius:8px; color:#ccc; font-size:14px; }
+  .chrome-settings-side .hotrow { outline:4px solid #ff4d4d; outline-offset:-4px; color:#fff; font-weight:bold; }
+  .chrome-settings-main { padding:16px; }
+  .chrome-settings-main h5 { margin:0 0 12px; font-size:19px; color:#fff; }
+  .chrome-radio { margin:10px 0; color:#ddd; font-size:14.5px; line-height:1.4; }
+  .chrome-radio .dot { display:inline-flex; width:18px; height:18px; border:2px solid #bbb;
+    border-radius:50%; align-items:center; justify-content:center; vertical-align:-4px; margin-right:7px; }
+  .chrome-radio .dot::after { content:""; width:9px; height:9px; border-radius:50%; background:#8ab4f8; }
+  .chrome-linkrow { color:#8ab4f8; font-weight:bold; padding:9px 11px; display:inline-block; border-radius:8px; }
+  .chrome-linkrow.circled { outline-offset:1px; }
+  .chrome-dialog { width:min(390px,92%); margin:12px auto; background:#2b2c2f; border:1px solid #888;
+    border-radius:12px; padding:16px; box-sizing:border-box; }
+  .chrome-dialog h5 { margin:0 0 12px; color:#fff; font-size:18px; }
+  .chrome-field { background:#17181a; border:1px solid #777; border-radius:8px; padding:10px 12px; color:#fff; }
+  .chrome-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+  .chrome-button { background:#3c4043; color:#fff; border-radius:999px; padding:8px 16px; font-weight:bold; }
+  .chrome-button.primary { background:#8ab4f8; color:#111; }
+  .chrome-dragstage { position:relative; min-height:235px; background:linear-gradient(145deg,#17365f,#0b1526);
+    padding:28px 34px; box-sizing:border-box; }
+  .chrome-dragwindow { position:relative; height:178px; background:#202124; border:3px solid #bbb;
+    border-radius:10px; overflow:hidden; }
+  .chrome-dragbody { padding:24px 18px; text-align:center; color:#fff; font-size:19px; font-weight:bold; }
+  .chrome-dragbody small { display:block; color:#d8c08a; font-size:14px; margin-top:8px; font-weight:normal; }
+  .drag-arrow { position:absolute; z-index:2; color:#ff4d4d; font-size:30px; font-weight:900;
+    text-shadow:0 1px 3px #000; line-height:1; }
+  .drag-arrow.left { left:8px; top:50%; transform:translateY(-50%); }
+  .drag-arrow.right { right:8px; top:50%; transform:translateY(-50%); }
+  .drag-arrow.corner { right:7px; bottom:4px; transform:rotate(-45deg); }
+  .drag-edge { position:absolute; z-index:1; border:4px solid #ff4d4d; border-radius:50%;
+    width:42px; height:42px; box-sizing:border-box; }
+  .drag-edge.rightedge { right:17px; top:50%; transform:translateY(-50%); }
+  .drag-edge.corneredge { right:17px; bottom:17px; }
+  .chrome-caption { margin:10px 2px 0; color:#ddd; font-size:14.5px; line-height:1.55; }
+  .chrome-caption b { color:#fff; }
+  .chrome-mismatch { background:#242424; border-left:4px solid #d8c08a; border-radius:8px;
+    padding:11px 14px; margin:12px 0; line-height:1.6; }
+  @media (max-width:760px) {
+    .chrome-diagram { padding:10px; }
+    .chrome-tab { display:none; }
+    .chrome-settings { grid-template-columns:112px minmax(0,1fr); }
+    .chrome-settings-side div { font-size:12.5px; padding:8px 7px; }
+    .chrome-settings-main { padding:12px; }
+    .chrome-dragstage { padding:24px 25px; min-height:215px; }
+    .chrome-dragbody { font-size:16px; }
+  }
+
   #btnChecklistComplete { display:block; width:100%; box-sizing:border-box; margin-top:14px;
     font-family:inherit; font-size:20px; font-weight:bold; padding:14px; border-radius:12px;
     background:#d8c08a; color:#000; border:1px solid #d8c08a; cursor:pointer; }
@@ -901,12 +1025,29 @@
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Start 15 minutes early.</b></span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set Do Not Disturb</b> on your device.</span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickDndInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter your Zoom meeting.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickZoomInfo">Start or join the meeting, join with computer/device audio, and check you are well-lit on camera. New to Zoom? Open <b>How to integrate this with Zoom</b> below for the full walkthrough.</div></details></div>
+<div class="quick-item" id="quickZoomBackdropItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set your Zoom backdrop</b> &mdash; blur or a virtual background, so your room stays private.</span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Before people arrive, check how you look on camera. <b>On a computer:</b> in Zoom, click the <b>small arrow ^ beside Start Video</b> (bottom left) &rarr; <b>Background &amp; effects</b> &rarr; choose <b>Blur</b>, or pick a backdrop picture. Or set it once ahead of time: your <b>profile picture (top right) &rarr; Settings &rarr; Background &amp; effects</b>. <b>On a phone:</b> in the meeting tap <b>More (&hellip;) &rarr; Background and effects</b> &rarr; <b>Blur</b> or a picture. Good light on your face matters more than the backdrop &mdash; face a window or a lamp, and sit a little back from the camera so the blur edge stays clean around your head and shoulders. If anything on your screen does not match, take a screenshot and ask your AI.<div style="margin-top:8px;">Short videos, not hour-long ones:<br><a href="https://www.youtube.com/results?search_query=zoom+virtual+background+blur+setup+short" target="_blank" rel="noopener">Learn about Zoom backdrops here (YouTube)</a><br><a href="https://www.youtube.com/results?search_query=zoom+great+sound+share+computer+audio+music+setup+short" target="_blank" rel="noopener">Learn about great sound on Zoom here (YouTube)</a></div></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Turn on Zoom sound sharing</b> &mdash; Share Screen, tick <b>Share sound</b>, then share this program.</span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set volume to maximum (100%).</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Shared sound follows your device volume: at 50%, everyone hears 50%. Keep the device at 100% and let each guest turn their own volume down. To listen more quietly yourself, use headphones with their own inline slider &mdash; that lowers only your hearing. Full detail in <b>Managing sound</b> below.</div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter healees and names</b> below &mdash; paste or drag photos in.</span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Select soundtracks</b> from your computer or the library, and set transitions.</span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Select your image, story or teaching</b> pages &mdash; optional.</span></label></div>
-<div class="quick-item" id="quickScrollItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Scrolling:</b> paste your scrolling text, and set Zoom to <b>Portion of Screen</b>.</span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><label for="quickScrollText">Paste your scrolling text here</label><textarea class="script-edit" id="quickScrollText" rows="4" placeholder="Paste your scrolling text here"></textarea><div style="margin-top:6px;">In Zoom: <b>Share Screen &rarr; Advanced &rarr; Portion of Screen</b>, green box above the black script strip. Turn scrolling on in the scrolling section below.</div></div></details></div>
+<div class="quick-item" id="quickSizeBrowserItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Size your browser to show other things</b> around the program.</span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Drag the edges or corners of your browser window (Chrome or whichever browser you use) so the program sits in the <b>middle of your screen</b>, with room around it for everything else you need while hosting:<ul style="margin:6px 0 6px 20px; padding:0; line-height:1.55;"><li><b>Their faces</b> across the top</li><li><b>Participants list</b> down the side &mdash; so you can see who is present</li><li><b>Group chat</b> where you can read it</li><li><b>Your scrolling text and controls</b> along the bottom</li></ul>Then in Zoom use <b>Share Screen &rarr; Advanced &rarr; Portion of Screen</b> and drag the <b>green box tight around the stage picture only</b> &mdash; viewers see inside the box; faces, Participants, Chat, scrolling text and controls stay outside it, visible only to you. The picture of this setup is in <b>Scrolling &rarr; More info</b> just below, and the same guidance is repeated in the <b>Scrolling feature</b> section, so you can find it either way. <div style="margin-top:8px;"><a href="https://www.youtube.com/results?search_query=zoom+portion+of+screen+share+setup" target="_blank" rel="noopener">Watch videos showing Zoom Portion of Screen setup on YouTube</a></div><p style="margin:12px 0 4px;"><b>Sizing is simpler by creating a dedicated browser</b> that automatically opens with your last pages &mdash; this player and YouTube Premium already loaded into it, at the size and place you left it.</p><details class="moreinfo" id="nestedDedicatedBrowser"><summary>More info</summary><div class="moreinfo-body"><p style="margin:4px 0 8px;">We start with <b>Chrome</b> below because it works the same on a <b>Windows PC and a Mac</b>. On a Mac, <b>Safari</b> is another approach &mdash; it can remember its window and reopen your last pages too &mdash; but Chrome profiles keep hosting completely separate from your everyday browsing, so Chrome is the recommended route.</p><div id="nestedDedicatedBody"></div></div></details></div></details></div>
+<div class="quick-item" id="quickScrollItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Scrolling:</b> paste your scrolling text, and set Zoom to <b>Portion of Screen</b>.</span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><label for="quickScrollText">Paste your scrolling text here</label><textarea class="script-edit" id="quickScrollText" rows="4" placeholder="Paste your scrolling text here"></textarea><div style="margin-top:6px;">In Zoom: <b>Share Screen &rarr; Advanced &rarr; Portion of Screen</b>, green box above the black script strip. Turn scrolling on in the scrolling section below.</div>
+<div class="screen-setup-diagram" role="img" aria-label="Screen setup diagram: participant faces across the top, the stage picture in the centre inside a green box labelled viewers see this, the participants list on the right, group chat at bottom right, and scrolling text and controls along the bottom outside the green box.">
+  <div class="screen-setup-title">How to set up your screen</div>
+  <div class="screen-setup-grid">
+    <div class="screen-setup-faces"><span class="face-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="screen-setup-label">Their faces across the top<span class="screen-setup-only">Outside the green box &mdash; only you see them here</span></span></div>
+    <div class="screen-setup-stage"><span class="viewers">Viewers see this</span><span class="stage-name">Stage picture</span><span class="stage-note">Inside the green Portion of Screen box</span></div>
+    <div class="screen-setup-participants"><span class="screen-setup-label">Participants<span class="screen-setup-only">Only you see this list</span></span><ul><li>&#9679; Host (you)</li><li>&#9679; Guest name</li><li>&#9679; Guest name</li><li>&#9679; Guest name</li></ul></div>
+    <div class="screen-setup-bottom">
+      <div class="screen-setup-scroll"><span class="screen-setup-label">Your scrolling text<span class="screen-setup-only">Outside the green box &mdash; only you see it</span></span><div class="scroll-line">Current line, big and clear&hellip;</div></div>
+      <div class="screen-setup-controls" aria-hidden="true"><span>&#9654; Play</span><span>Fade song</span><span>Next image</span><span>Back</span><span>&#8635; Reset</span></div>
+      <span class="screen-setup-label">Your controls<span class="screen-setup-only">Below the green box, where viewers cannot see them</span></span>
+    </div>
+    <div class="screen-setup-chat"><span class="screen-setup-label">Group chat<span class="screen-setup-only">Only you see this panel</span></span><br>Messages appear here.</div>
+  </div>
+  <p class="screen-setup-caption">Put the program in the middle of your screen and drag Zoom&rsquo;s <b>green box tight around the stage picture only</b>. Keep faces, Participants, Chat, scrolling text and controls <b>outside</b> the box. Zoom hides its own floating toolbar from viewers, but Participants and Chat panels <b>will show</b> if they are inside the green box &mdash; or anywhere on screen if you share the full screen.</p>
+</div></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Know your controls.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><b>Play</b> starts your first song. <b>Fade song</b> fades it out; <b>Play next song</b> moves on. <b>Next image</b> goes opening &rarr; teaching/story &rarr; healees &rarr; closing; <b>Back</b> returns. <span id="quickMouseNote">Keep your mouse below the level of the Zoom sharing where possible &mdash; with scrolling, the controls sit below what viewers can see.</span></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter full screen mode.</b></span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Click Reset</b> &mdash; back to the opening picture, songs rewound.</span></label></div>
@@ -1189,6 +1330,7 @@
       <div class="scriptUploadStatus" id="copyScriptStatus" role="status" style="text-align:center; margin-top:6px;"></div>
       <button type="button" class="infobox" id="btnPrintChecklist">Print the host checklist and script &mdash; tape it beside your screen</button>
       <p style="margin:10px 0 4px;"><b>Scrolling cannot work on a phone</b> &mdash; print the script or use a second device. On a laptop, in Zoom use <b>Share Screen &rarr; Advanced &rarr; Portion of Screen</b> and exclude the black strip so guests never see it.</p>
+      <p style="margin:10px 0 4px;"><b>Size your browser to show other things:</b> drag your browser window so the program sits in the middle of your screen, leaving room for their faces across the top, the Participants list down the side, group chat, and your scrolling text and controls along the bottom &mdash; all outside Zoom&rsquo;s green Portion of Screen box, which stays tight around the stage picture only. This is the same guidance as the checklist item <b>Size your browser to show other things</b> above, repeated here so you can find it either way. <a href="https://www.youtube.com/results?search_query=zoom+portion+of+screen+share+setup" target="_blank" rel="noopener">Watch videos showing Zoom Portion of Screen setup on YouTube</a></p>
       <button type="button" class="infobox" id="btnHostScript" aria-expanded="false">Scrolling is off &mdash; click to turn it on for this session</button>
       <div class="infobox script-laptop-note">You are on a phone-sized screen, so the scroller will not show here. Print the checklist and script above, or read your script on a second device.</div>
       </div></details>
@@ -1222,6 +1364,85 @@
         <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
       </ol>
     </div>
+      </div></details>
+      <details class="learn-sub" id="learnDedicatedChrome"><summary>Make a dedicated Chrome window for hosting &mdash; sized your way, remembered</summary><div class="learn-sub-body">
+      <h3>Your own Chrome, just for hosting</h3>
+      <p>A <b>Chrome profile</b> is like a separate Chrome living inside Chrome: its own window size and position, its own saved setup in this program, its own sign-in (for example YouTube Premium) &mdash; and it does <b>not</b> change your everyday Chrome. Set it up once, size the window once, and every time you open it for a healing it comes back <b>the same size, in the same place, with this program already open</b>.</p>
+      <div class="chrome-mismatch"><b>Follow the red circles.</b> Each picture below shows the exact thing to click, circled in red. Windows and Mac look slightly different &mdash; the differences are noted under each picture. <b>If anything on your screen does not match the picture, take a screenshot and ask your AI to help you</b> &mdash; show it the screenshot and say which step you are on.</div>
+      <h4>1 &mdash; Create the hosting profile</h4>
+      <ol style="margin:6px 0 6px 22px; padding:0; line-height:1.55;">
+        <li>Open <b>Chrome</b> on your computer.</li>
+        <li>Click your <b>profile picture</b> at the <b>top right</b> of the Chrome window (a small round picture, just left of the three dots <b>&#8942;</b>).</li>
+        <li>Click <b>Add</b> (it may say <b>+ Add Chrome profile</b>).</li>
+        <li>Name it something clear, like <b>Hosting</b> or <b>Chrome YouTube Premium</b>, and pick a picture or colour you will recognise. If Chrome offers to sign in, sign in with the account you want for hosting (for example the one with YouTube Premium) &mdash; or continue without an account.</li>
+        <li>A new Chrome window opens. <b>This window is your hosting Chrome.</b> Everything you do in it &mdash; window size, saved healees and music in this program, sign-ins &mdash; belongs to this profile only.</li>
+      </ol>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome top right corner with the round profile picture circled in red, then the profile menu with Add circled in red.">
+        <div class="chrome-diagram-title">Picture 1 &mdash; click your profile picture, then Add</div>
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile circled" title="Profile picture"></span><span class="click-label">click here</span><span class="chrome-icon">&#8942;</span></div>
+          <div class="chrome-menu"><div>Your profile</div><div>Manage Chrome profiles</div><div class="hotrow">+ Add <span class="click-label">then here</span></div></div>
+        </div>
+        <p class="chrome-caption"><b>Windows and Mac:</b> the round profile picture is at the <b>top right</b>, just left of the three dots &#8942; on both. It may show your photo, your initial, or a coloured circle. The Add line may read <b>Add</b> or <b>+ Add Chrome profile</b>.</p>
+      </div>
+      <h4>2 &mdash; Open this program in it, and make it the startup page</h4>
+      <ol style="margin:6px 0 6px 22px; padding:0; line-height:1.55;">
+        <li>In the new hosting window, open <b>this program&rsquo;s link</b> (copy it from your other browser, or use the <b>Copy this program&rsquo;s link</b> button in the section above).</li>
+        <li>Click the <b>three dots &#8942;</b> at the top right &rarr; <b>Settings</b>.</li>
+        <li>On the left, click <b>On startup</b>, then choose <b>Open a specific page or set of pages</b> &rarr; <b>Add a new page</b>, and paste this program&rsquo;s link. Settings save instantly &mdash; there is no Save button to find.</li>
+        <li>From now on, opening your hosting Chrome opens this program by itself.</li>
+      </ol>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Settings circled in the menu, then Chrome Settings with On startup and Add a new page circled in red.">
+        <div class="chrome-diagram-title">Picture 2 &mdash; three dots, Settings, then On startup</div>
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
+          <div class="chrome-menu"><div>New tab</div><div>History</div><div class="hotrow">Settings <span class="click-label">then here</span></div></div>
+          <div class="chrome-settings">
+            <div class="chrome-settings-side"><div>You and Google</div><div>Appearance</div><div class="hotrow">On startup</div><div>Downloads</div></div>
+            <div class="chrome-settings-main"><h5>On startup</h5><div class="chrome-radio"><span class="dot"></span>Open a specific page or set of pages</div><span class="chrome-linkrow circled">Add a new page</span> <span class="click-label">then here</span></div>
+          </div>
+        </div>
+        <p class="chrome-caption"><b>Windows and Mac:</b> the three dots &#8942; and <b>Settings</b> are the same on both. On a narrow window, Settings may hide its left list behind a <b>&#9776;</b> menu at the top left &mdash; tap that first, then <b>On startup</b>. Paste this program&rsquo;s link into <b>Add a new page</b>; it saves instantly.</p>
+      </div>
+      <h4>3 &mdash; Give it a desktop shortcut</h4>
+      <ol style="margin:6px 0 6px 22px; padding:0; line-height:1.55;">
+        <li>Still in the hosting window, click the <b>three dots &#8942;</b> &rarr; <b>Save and share</b> &rarr; <b>Create shortcut&hellip;</b></li>
+        <li>Name it <b>Hosting Coherent Healings</b> and click <b>Create</b>. An icon appears on your desktop. (If Windows will not let you pin it to the taskbar, the desktop icon works just as well.)</li>
+        <li>One click on that icon opens your hosting Chrome &mdash; right profile, right size, program loaded.</li>
+      </ol>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Save and share and Create shortcut circled in the menu, then the Create shortcut box with Create circled.">
+        <div class="chrome-diagram-title">Picture 3 &mdash; three dots, Save and share, Create shortcut</div>
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
+          <div class="chrome-menu"><div>Bookmarks and lists</div><div class="hotrow">Save and share <span class="click-label">then here</span></div><div class="hotrow">Create shortcut&hellip; <span class="click-label">then here</span></div></div>
+          <div class="chrome-dialog"><h5>Create shortcut?</h5><div class="chrome-field">Hosting Coherent Healings</div><div class="chrome-actions"><span class="chrome-button">Cancel</span><span class="chrome-button primary circled">Create</span></div></div>
+        </div>
+        <p class="chrome-caption"><b>Windows:</b> the icon lands on your desktop; right-click it if you want <b>Pin to taskbar</b> (if Windows refuses, the desktop icon is enough). <b>Mac:</b> the icon lands on your desktop too; drag it into the Dock if you want it there. On some Chrome versions the menu line reads <b>Save and share</b> first, then <b>Create shortcut&hellip;</b> appears beside it &mdash; follow the red circles in that order.</p>
+      </div>
+      <h4>4 &mdash; Size and position the window once</h4>
+      <ol style="margin:6px 0 6px 22px; padding:0; line-height:1.55;">
+        <li>Drag the <b>edges or corners</b> of the hosting window to the size you want for hosting &mdash; for example the middle of your screen, leaving room around it for Zoom&rsquo;s Participants list, Chat, faces across the top, and your scrolling text and controls below (see <b>How to set up your screen</b> in the checklist above).</li>
+        <li>Drag the window by its top bar to the position you want. The program layout adapts to whatever width you give it.</li>
+        <li><b>Close the hosting Chrome completely</b> (the &times; at the top right). Chrome remembers this profile&rsquo;s window size and position.</li>
+        <li>Reopen it from your desktop icon to check: same size, same place, program open, your saved setup loaded. Your everyday Chrome stays exactly as it was.</li>
+      </ol>
+
+      <div class="chrome-diagram" role="img" aria-label="A Chrome window in the middle of the screen with its right edge and bottom right corner circled in red and arrows showing drag outward to resize.">
+        <div class="chrome-diagram-title">Picture 4 &mdash; drag the edges and corner to size it</div>
+        <div class="chrome-dragstage">
+          <span class="drag-arrow left">&#8592;</span><span class="drag-arrow right">&#8594;</span>
+          <div class="chrome-dragwindow">
+            <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">this program</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon">&#8942;</span></div>
+            <div class="chrome-dragbody">Your hosting window, in the middle<small>Room around it for Participants, Chat, faces, scrolling text and controls</small></div>
+          </div>
+          <span class="drag-edge rightedge"></span><span class="drag-edge corneredge"></span><span class="drag-arrow corner">&#8594;</span>
+        </div>
+        <p class="chrome-caption"><b>Drag the circled right edge</b> sideways to change the width, and the <b>circled bottom-right corner</b> diagonally to change width and height together. Drag the top bar to move the whole window. <b>Windows:</b> close it with the <b>&times;</b> at the top right. <b>Mac:</b> close it with the <b>red dot</b> at the top left. Either way, Chrome remembers this profile&rsquo;s size and place &mdash; reopen from your desktop icon to check.</p>
+      </div>
+      <p><b>Good to know:</b> your saved healees, music and settings in this program live in <b>this profile, at this program&rsquo;s link</b>. Always host from the same desktop icon and everything loads back. A different browser, profile or device starts empty &mdash; that is normal, nothing is lost.</p>
       </div></details>
       <details class="learn-sub" id="learnPhone"><summary>Open this program on your phone</summary><div class="learn-sub-body">
       <h3>Open this program on your phone</h3>
@@ -2045,18 +2266,17 @@ Tap Return — your script begins.</textarea>
       row.className = 'tslot'; row.id = 'tslot' + (i + 1);
       row.innerHTML =
         '<div class="tslot-head"><span class="tslot-title">Track ' + (i + 1) + '</span>' +
-        '<div class="tslot-choose"><button type="button" class="tslot-up">Choose from your computer</button>' +
-        '<span class="tslot-or">or</span>' +
-        '<select class="tslot-libsel"><option value="">Select a song from the library</option></select></div></div>' +
+        '<div class="tslot-choose"><button type="button" class="tslot-up">Upload from your device</button>' +
+        '<span class="tslot-or">OR</span>' +
+        '<select class="tslot-libsel" aria-label="Choose a track from the public library"><option value="">Choose a track from the public library</option></select></div></div>' +
         '<div class="tslot-vol"><span class="tslot-vollabel">Volume</span>' +
         '<span class="tslot-volwrap"><span class="tslot-volmarks" aria-hidden="true">' +
         '<span style="left:33.33%">50%</span><span style="left:66.66%">100%</span><span style="left:100%">150%</span></span>' +
         '<input type="range" class="tslot-volslider" id="vol' + (i + 1) + '" min="0" max="150" step="1" value="' + trackVols[i] + '" aria-label="Track ' + (i + 1) + ' volume percent"></span>' +
-        '<span class="tslot-volval">' + trackVols[i] + '%</span>' +
-        '<button type="button" class="tslot-addlib">Add song to library</button></div>' +
+        '<span class="tslot-volval">' + trackVols[i] + '%</span></div>' +
         '<div class="tslot-name"><span class="song-label">Song selected for this track: </span><span class="song-title">none</span></div>' +
         '<div class="tslot-playerrow"><button type="button" class="tslot-preview" title="Preview Song">\u25B6 Preview Song</button>' +
-        '<audio class="tslot-player" controls preload="metadata" style="display:none;height:30px"></audio></div>' +
+        '<audio class="tslot-player" controls preload="metadata" style="height:44px"></audio></div>' +
         '<div class="tslot-public"><label><input type="checkbox" class="tslot-pubcheck"> Add your track to public library</label>' +
         '<span class="tslot-pubstatus"></span></div>';
       row.querySelector('.tslot-up').addEventListener('click', function () {
@@ -2120,9 +2340,20 @@ Tap Return — your script begins.</textarea>
       var ps = row.querySelector('.tslot-pubstatus');
       if (pc) { pc.checked = inLib; pc.disabled = inLib; }
       if (ps && !ps.dataset.busy) ps.textContent = inLib ? '\u2713 In the public library' : '';
+      var sel = row.querySelector('.tslot-libsel');
+      /* Closed dropdown always reads "Choose a track from the public
+         library" (with a bold OR outside it) so the library is always
+         discoverable; the selected song is named bold below. Tapping the
+         dropdown and picking a song changes the track. */
+      if (sel) sel.value = '';
       var au = row.querySelector('.tslot-player');
-      if (s) { if (au.getAttribute('src') !== s.url) au.src = s.url; au.style.display = ''; }
-      else { au.removeAttribute('src'); au.style.display = 'none'; }
+      /* Preview player stays blank until Preview Song is pressed for the
+         currently selected song. Changing the song blanks it again. */
+      if (!s || au.dataset.previewFor !== s.url) {
+        if (au.getAttribute('src')) { au.pause(); au.removeAttribute('src'); au.load(); }
+        delete au.dataset.previewFor;
+      }
+      au.style.display = '';
       row.classList.toggle('sel', !!s && s === currentObj);
     });
     renderPlayingMark();
@@ -2262,17 +2493,15 @@ Tap Return — your script begins.</textarea>
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
       var sel = document.querySelector('#tslot' + (i + 1) + ' .tslot-libsel');
       if (!sel) return;
-      var keep = sel.value;
-      sel.innerHTML = '<option value="">Select a song from the library</option>';
+      sel.innerHTML = '<option value="">Choose a track from the public library</option>';
       songLibrary.forEach(function (song, idx) {
         var o = document.createElement('option');
         o.value = String(idx); o.textContent = song.name;
         sel.appendChild(o);
       });
-      if (libraryChoice[i]) {
-        var found = songLibrary.findIndex(function (x) { return (x.url || x.file) === libraryChoice[i]; });
-        if (found >= 0) sel.value = String(found);
-      } else if (keep !== '' && songLibrary[+keep]) sel.value = keep;
+      /* Always return to the placeholder wording, even after the live
+         library list replaces the fallback list. */
+      sel.value = '';
     });
   }
   function loadSongLibrary() {
@@ -2308,7 +2537,7 @@ Tap Return — your script begins.</textarea>
     trackPublic[i] = { inLibrary: !song.personal, url: song.personal ? '' : (song.url || ('songs/' + song.file)) };
     libraryChoice[i] = song.url || song.file;
     var sel = document.querySelector('#tslot' + (i + 1) + ' .tslot-libsel');
-    if (sel) sel.value = String(idx);
+    if (sel) sel.value = '';
     deleteFile('track' + i);
     syncTracks();
     if (!currentObj) currentObj = slots[i];
@@ -2321,19 +2550,22 @@ Tap Return — your script begins.</textarea>
       var sel = row.querySelector('.tslot-libsel');
       if (sel) sel.addEventListener('change', function () {
         if (sel.value === '') return;
-        useLibrarySong(i, +sel.value);
-        setSongSelected(row, '\u2713 ' + songLibrary[+sel.value].name);
+        var idx = +sel.value;
+        useLibrarySong(i, idx);
+        setSongSelected(row, '\u2713 ' + songLibrary[idx].name);
+        sel.value = '';
       });
       var pv = row.querySelector('.tslot-preview');
       if (pv) pv.addEventListener('click', function () {
         var au = row.querySelector('.tslot-player');
-        if (!sel || sel.value === '' || !songLibrary[+sel.value]) {
-          if (slots[i]) { if (au.getAttribute('src') !== slots[i].url) au.src = slots[i].url; au.style.display = ''; if (au.paused) au.play(); else au.pause(); }
-          return;
-        }
-        au.src = songLibrary[+sel.value].url || ('songs/' + songLibrary[+sel.value].file);
+        /* Preview the song selected for this track, never whatever the
+           dropdown happens to show. */
+        if (!slots[i]) return;
+        var wasPlaying = !au.paused && au.getAttribute('src') === slots[i].url;
+        au.dataset.previewFor = slots[i].url;
+        if (au.getAttribute('src') !== slots[i].url) au.src = slots[i].url;
         au.style.display = '';
-        if (au.paused) au.play(); else au.pause();
+        if (wasPlaying) au.pause(); else au.play();
       });
     });
   }
@@ -2441,7 +2673,7 @@ Tap Return — your script begins.</textarea>
       trackPublic[i] = { inLibrary: true, url: res.url };
       libraryChoice[i] = res.url;
       var sel2 = document.querySelector('#tslot' + (i + 1) + ' .tslot-libsel');
-      if (sel2) sel2.value = String(idx);
+      if (sel2) sel2.value = '';
       setPubStatus(i, '');
       renderList(); queueSave();
     }).catch(function () {
@@ -2453,8 +2685,6 @@ Tap Return — your script begins.</textarea>
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
       var row = document.getElementById('tslot' + (i + 1));
       if (!row) return;
-      var btn = row.querySelector('.tslot-addlib');
-      if (btn) btn.addEventListener('click', function () { uploadTrackToLibrary(i); });
       var pc = row.querySelector('.tslot-pubcheck');
       if (pc) pc.addEventListener('change', function () {
         if (pc.checked) uploadTrackToLibrary(i);
@@ -3447,6 +3677,8 @@ Tap Return — your script begins.</textarea>
       if (dndInfo) dndInfo.innerHTML = info.dnd;
       var scrollItem = document.getElementById('quickScrollItem');
       if (scrollItem) scrollItem.classList.toggle('hidden', info.mode === 'phone');
+      var sizeBrowserItem = document.getElementById('quickSizeBrowserItem');
+      if (sizeBrowserItem) sizeBrowserItem.classList.toggle('hidden', info.mode === 'phone');
       var mouseNote = document.getElementById('quickMouseNote');
       if (mouseNote) mouseNote.classList.toggle('hidden', info.mode === 'phone');
       var zoomDnd = document.getElementById('zoomDeviceDnd');
@@ -3457,6 +3689,8 @@ Tap Return — your script begins.</textarea>
       if (navScroller) navScroller.classList.toggle('hidden', info.mode === 'phone');
       var phoneSection = document.getElementById('learnPhone');
       if (phoneSection) phoneSection.classList.toggle('hidden', info.mode !== 'phone');
+      var chromeSection = document.getElementById('learnDedicatedChrome');
+      if (chromeSection) chromeSection.classList.toggle('hidden', info.mode === 'phone');
       if (save !== false) {
         try {
           localStorage.setItem('ohp_hosting_device', device);
@@ -4637,5 +4871,6 @@ Tap Return — your script begins.</textarea>
     setTimeout(renderEmergency, 600);
   })();
 </script>
+<script>(function(){var src=document.querySelector('#learnDedicatedChrome .learn-sub-body');var dst=document.getElementById('nestedDedicatedBody');if(src&&dst){dst.innerHTML=src.innerHTML;}})();</script>
 </body>
 </html>
