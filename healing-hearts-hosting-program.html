@@ -273,7 +273,8 @@
   .bottombox ol { margin:6px 0; padding-left:24px; }
   .bottombox li { margin:5px 0; }
   .bottombox a { color:#9fc3ee; }
-  .donebox { text-align:center; }
+  .donebox { text-align:center; background:#000; border-color:#333;
+    padding:10px 20px; }
   .authline { font-size:15.5px; line-height:1.5; color:#ddd; text-align:center; margin:14px 0 4px; }
 
   /* ---------- PHONE FIT (2026-12-14) ---------- */
@@ -928,6 +929,46 @@
   #btnEmergencyRestoreImg:hover { border-color:#d8c08a; color:#d8c08a; }
   .emergency-fields input[type="date"] { color-scheme:dark; }
   @media (max-width:640px) { .emergency-fields { grid-template-columns:1fr; } }
+  /* ---------- COMPUTER CONTROLS BELOW STAGE (2026-12-18) ----------
+     On a computer the controls sit in black space about 1cm below the
+     picture, outside the Zoom Portion of Screen green box, with a
+     song-only volume slider (lower the music to talk over it; the
+     microphone is untouched). Phone keeps the overlay controls. */
+  #belowStageControls { display:none; background:#000; box-sizing:border-box;
+    min-height:96px; padding:38px 10px 12px; }
+  #belowStageControls #miniBar { margin:0 auto; }
+  #masterVolWrap { display:flex; align-items:center; gap:8px; color:#fff;
+    font-size:15px; white-space:nowrap; background:rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:7px 14px; }
+  #masterVol { width:140px; accent-color:#fff; cursor:pointer; }
+  #masterVolVal { min-width:44px; text-align:left; }
+  body.phone-hosting #masterVolWrap { display:none; }
+  @media (max-width:760px) { #masterVolWrap { display:none; }
+    body.laptop-hosting #masterVolWrap { display:flex; } }
+  @media (min-width:761px) {
+    body:not(.phone-hosting) #stage { height:calc(100vh - 96px); height:calc(100dvh - 96px); }
+    body:not(.phone-hosting).script-on #stage { height:calc(100vh - 312px); height:calc(100dvh - 312px); }
+    body:not(.phone-hosting) #belowStageControls { display:block; }
+  }
+  body.laptop-hosting #stage { height:calc(100vh - 96px); height:calc(100dvh - 96px); }
+  body.laptop-hosting.script-on #stage { height:calc(100vh - 312px); height:calc(100dvh - 312px); }
+  body.laptop-hosting #belowStageControls { display:block; }
+  body.phone-hosting #stage { height:100vh; height:100dvh; }
+  body.phone-hosting #belowStageControls { display:none; }
+  #stage:fullscreen { width:100%; height:100%; }
+  #stage:-webkit-full-screen { width:100%; height:100%; }
+  /* Narrow computer window: controls wrap to two rows, stage gives room */
+  @media (max-width:980px) {
+    body.laptop-hosting #stage { height:calc(100vh - 150px); height:calc(100dvh - 150px); }
+    body.laptop-hosting.script-on #stage { height:calc(100vh - 366px); height:calc(100dvh - 366px); }
+    body.laptop-hosting #belowStageControls { min-height:150px; }
+    #masterVol { width:100px; }
+  }
+  @media (min-width:761px) and (max-width:980px) {
+    body:not(.phone-hosting) #stage { height:calc(100vh - 150px); height:calc(100dvh - 150px); }
+    body:not(.phone-hosting).script-on #stage { height:calc(100vh - 366px); height:calc(100dvh - 366px); }
+    body:not(.phone-hosting) #belowStageControls { min-height:150px; }
+  }
 </style>
 </head>
 <body>
@@ -977,12 +1018,19 @@
       <button id="miniPlay"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:6px;"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><span id="miniPlayLabel">Play</span></button>
       <button id="miniFade">Fade song</button>
       <button id="miniNextSong">Play next song</button>
+      <label id="masterVolWrap" title="Lower the song so you can talk over it — your microphone stays full">Song volume
+        <input type="range" id="masterVol" min="0" max="100" step="1" value="100" aria-label="Song volume percent">
+        <span id="masterVolVal">100%</span></label>
       <button id="miniFull">Full Screen</button>
       <button id="miniNextSeq">Next image</button>
       <button id="miniPrevSeq">Back</button>
       <button id="miniReset">&#8635; Reset</button>
     </div>
   </div>
+
+  <!-- COMPUTER CONTROLS: black space below the picture, outside the
+       Zoom Portion of Screen green box (phone keeps overlay controls) -->
+  <div id="belowStageControls"></div>
 
   <!-- HOST SCRIPT STRIP (below the stage; exclude it with Zoom Portion of Screen) -->
   <div id="hostScriptStrip" class="hidden">
@@ -1048,7 +1096,7 @@
   </div>
   <p class="screen-setup-caption">Put the program in the middle of your screen and drag Zoom&rsquo;s <b>green box tight around the stage picture only</b>. Keep faces, Participants, Chat, scrolling text and controls <b>outside</b> the box. Zoom hides its own floating toolbar from viewers, but Participants and Chat panels <b>will show</b> if they are inside the green box &mdash; or anywhere on screen if you share the full screen.</p>
 </div></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Know your controls.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><b>Play</b> starts your first song. <b>Fade song</b> fades it out; <b>Play next song</b> moves on. <b>Next image</b> goes opening &rarr; teaching/story &rarr; healees &rarr; closing; <b>Back</b> returns. <span id="quickMouseNote">Keep your mouse below the level of the Zoom sharing where possible &mdash; with scrolling, the controls sit below what viewers can see.</span></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Know your controls.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><b>Play</b> starts your first song. <b>Fade song</b> fades it out; <b>Play next song</b> moves on. <b>Next image</b> goes opening &rarr; teaching/story &rarr; healees &rarr; closing; <b>Back</b> returns. <span id="quickMouseNote">On a computer the controls sit in the black space below the picture, outside the green Portion of Screen box, so viewers never see them. The <b>Song volume</b> slider lowers only the music &mdash; slide it down to talk over the song, your microphone stays full, then slide it back up.</span></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter full screen mode.</b></span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Click Reset</b> &mdash; back to the opening picture, songs rewound.</span></label></div>
       </div>
@@ -1520,15 +1568,14 @@
     <div class="rowline"><button type="button" id="btnStories">Add a story of change</button></div>
     <div id="storiesPicker" style="display:none">
       <button type="button" id="storiesClose" aria-label="Close">&times;</button>
-      <div class="hint" style="margin:0 44px 10px 0">Scroll the playlist, play the story you want, then press <b>Add this video</b>.</div>
+      <div class="hint" style="margin:0 44px 10px 0">Press play, use the next/previous arrows in the player to move through the stories, and when the story you want is playing press <b>Choose this video</b>. Or open the playlist on YouTube and paste its link below.</div>
       <div id="storiesFrame"></div>
       <div class="rowline">
-        <button type="button" id="storiesAdd">Add this video</button>
+        <button type="button" id="storiesAdd">Choose this video</button>
         <button type="button" id="storiesPreview">Preview</button>
       </div>
       <div class="rowline" style="font-size:13px;flex-wrap:wrap">
-        <input type="text" id="storiesLink" placeholder="Or paste a YouTube link here" style="flex:1 1 200px;min-width:0;font-size:13px;padding:7px 10px">
-        <button type="button" id="storiesAddLink" style="font-size:13px;padding:7px 12px">Add</button>
+        <input type="text" id="storiesLink" placeholder="Or paste a YouTube link here — it will be chosen automatically" style="flex:1 1 200px;min-width:0;font-size:13px;padding:7px 10px">
         <button type="button" id="storiesOpenYt" style="font-size:13px;padding:7px 12px">Open playlist on YouTube</button>
       </div>
       <div class="hint" id="storiesMsg" style="margin-top:8px"></div>
@@ -1579,10 +1626,7 @@
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
 
-  <div class="bottombox donebox">
-    <p>When you&rsquo;re done hosting, simply click X in your browser.</p>
-    <button type="button" id="btnDoneHosting" style="font-size:17.5px; padding:12px 24px; margin-top:8px;">Done hosting</button>
-  </div>
+  <div class="bottombox donebox">When you&rsquo;re done hosting, click X to close this tab &mdash; in most browsers, reopening it will leave you right where you left off.</div>
 
   <button type="button" class="orangebtn" id="btnScienceToggle" aria-expanded="false"><span>To set up science based data gathering for this healing, click here.</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="scienceSection" class="collapsewrap hidden">
@@ -2006,12 +2050,13 @@ Tap Return — your script begins.</textarea>
 
   /* ============ AUDIO ENGINE (two decks, for blending) ============ */
   var ctx = null, master = null;
+  var masterVolPct = 100; /* song-only volume; microphone untouched */
   var decks = [];
   function ensureAudio() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = masterVolPct / 100; master.connect(ctx.destination);
     ['audioA', 'audioB'].forEach(function (id) {
       var el = document.getElementById(id);
       var src = ctx.createMediaElementSource(el);
@@ -2440,14 +2485,13 @@ Tap Return — your script begins.</textarea>
       setStory(id, '\u2713 Added.');
       try { if (storiesPlayer && storiesPlayer.pauseVideo) storiesPlayer.pauseVideo(); } catch (e) {}
     } else {
-      msg.textContent = 'Play a story in the playlist above first, then press Add this video \u2014 or paste its YouTube link below.';
+      msg.textContent = 'Play a story in the playlist above first, then press Choose this video \u2014 or paste its YouTube link below.';
     }
   });
-  document.getElementById('storiesAddLink').addEventListener('click', function () {
-    var link = document.getElementById('storiesLink').value.trim();
+  document.getElementById('storiesLink').addEventListener('input', function () {
+    var link = this.value.trim();
     var m = link.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
-    if (m) setStory(m[1], '\u2713 Added.');
-    else document.getElementById('storiesMsg').textContent = 'That link does not look like a YouTube video link.';
+    if (m && m[1] !== window.storyYtId) setStory(m[1], '\u2713 Added.');
   });
 
   document.getElementById('storiesPreview').addEventListener('click', function () {
@@ -2457,7 +2501,7 @@ Tap Return — your script begins.</textarea>
       if (m) setStory(m[1]);
     }
     if (!window.storyYtId) {
-      document.getElementById('storiesMsg').textContent = 'Add a story first \u2014 play one above and press Add this video, then Preview.';
+      document.getElementById('storiesMsg').textContent = 'Choose a story first \u2014 play one above and press Choose this video, then Preview.';
       return;
     }
     try { if (storiesPlayer && storiesPlayer.pauseVideo) storiesPlayer.pauseVideo(); } catch (e) {}
@@ -2795,6 +2839,11 @@ Tap Return — your script begins.</textarea>
     var d2 = deck(); d2.trackObj = prv; startOnDeck(d2, prv, volFor(prv), 0);
     renderList();
   }
+  document.getElementById('masterVol').addEventListener('input', function () {
+    masterVolPct = +this.value;
+    document.getElementById('masterVolVal').textContent = masterVolPct + '%';
+    if (ctx && master) ramp(master, masterVolPct / 100, 0.08);
+  });
   document.getElementById('miniPlay').addEventListener('click', togglePlayStop);
   document.getElementById('miniFade').addEventListener('click', fadeOut);
   document.getElementById('miniNextSong').addEventListener('click', goNext);
@@ -2978,7 +3027,10 @@ Tap Return — your script begins.</textarea>
       else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       return;
     }
-    var targets = [st, document.documentElement];
+    var below = document.getElementById('belowStageControls');
+    var computerControls = below && below.firstChild &&
+      window.getComputedStyle(below).display !== 'none';
+    var targets = computerControls ? [document.documentElement, st] : [st, document.documentElement];
     var tried = 0;
     function attempt() {
       if (tried >= targets.length) { fsBlockedNote(); return; }
@@ -3393,9 +3445,6 @@ Tap Return — your script begins.</textarea>
       var adminSec = document.getElementById('adminSection');
       if (adminSec.classList.contains('hidden')) document.getElementById('btnAdminToggle').click();
       document.getElementById('adminLogoRow').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    document.getElementById('btnDoneHosting').addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   })();
   renderScienceEmail();
@@ -3873,16 +3922,19 @@ Tap Return — your script begins.</textarea>
       if (scriptIdx > 0) scriptIdx--;
       renderScript();
     }
-    /* Laptop + strip open: stage controls move into the strip, below the
-       portion shared in Zoom. Phone/closed: controls back on the stage. */
+    /* Computer: controls live in the black space below the picture,
+       outside the Zoom Portion of Screen green box (script strip below
+       them when open). Phone: controls overlay the stage as before. */
     function placeMiniBar() {
       var bar = document.getElementById('miniBar');
-      var slot = document.getElementById('stripMiniBarSlot');
-      var inStrip = window.__hostingMode !== 'phone' && !strip.classList.contains('hidden');
-      if (inStrip && bar.parentNode !== slot) slot.appendChild(bar);
-      if (!inStrip && bar.parentNode !== document.getElementById('stage'))
+      var below = document.getElementById('belowStageControls');
+      var computer = window.__hostingMode !== 'phone' &&
+        (window.innerWidth > 760 || document.body.classList.contains('laptop-hosting'));
+      if (computer && bar.parentNode !== below) below.appendChild(bar);
+      if (!computer && bar.parentNode !== document.getElementById('stage'))
         document.getElementById('stage').appendChild(bar);
     }
+    window.__placeMiniBar = placeMiniBar;
     window.__applyHostingMode = function () {
       if (window.__hostingMode === 'phone') { if (!strip.classList.contains('hidden')) setStrip(false); }
       else if (window.__scrollerMode === 'scroller' && strip.classList.contains('hidden')) setStrip(true, true);
@@ -3926,6 +3978,7 @@ Tap Return — your script begins.</textarea>
       else stopAuto();
     }
     toggleBtn.addEventListener('click', function () { window.setScrollerMode(window.__scrollerMode === 'scroller' ? 'adlib' : 'scroller'); });
+    placeMiniBar();
     /* Preview: show the scroller under the stage with the script as typed */
     document.getElementById('btnPreviewScript').addEventListener('click', function () {
       var st = document.getElementById('previewScriptStatus');
@@ -3941,6 +3994,7 @@ Tap Return — your script begins.</textarea>
       view.focus({ preventScroll: true });
     });
     window.addEventListener('resize', function () {
+      placeMiniBar();
       if (window.innerWidth <= 760 && !strip.classList.contains('hidden')) setStrip(false);
       else if (window.innerWidth > 760 && window.__hostingMode !== 'phone' &&
                window.__scrollerMode === 'scroller' && strip.classList.contains('hidden')) setStrip(true, true);
