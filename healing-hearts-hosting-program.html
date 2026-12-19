@@ -210,10 +210,10 @@
     padding: 8px 6px; font-size: clamp(12.5px, 3.7vw, 15px); }
   .teachcolour .teachpreview { flex: 0 1 auto; }
   .photodrop { border: 2px dashed #777; border-radius: 12px; background: #1c1c1c;
-    padding: 14px 16px; margin-top: 12px; text-align: center; font-size: 16px; line-height: 1.5; color: #eee; }
+    padding: 10px 16px; margin-top: 12px; text-align: center; font-size: 16px; line-height: 1.35; color: #eee; }
   .photodrop b { color: #dfbc6d; }
   .photodrop.dragover { border-color: #dfbc6d; background: #2a2415; }
-  .photodrop .dropstatus { display: block; margin-top: 6px; font-size: 14.5px; color: #9fd89f; min-height: 20px; }
+  .photodrop .dropstatus { display: block; margin-top: 3px; font-size: 14.5px; color: #9fd89f; min-height: 15px; }
   .storybox .storyq { font-size: 19px; line-height: 1.45; color: #dfbc6d; font-weight: bold; }
   .storybox .premium-note { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: #dfbc6d; }
   #btnStories { width: 100%; font-size: 18px; padding: 16px 18px; text-align: center; }
@@ -241,6 +241,11 @@
   .slotbox { border: 1px solid #333; border-radius: 10px; padding: 12px; margin-top: 10px; background: #181818; }
   .slotbox h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: normal; color: #dfbc6d; }
   #slots .slotbox h3 { font-size: 19px; font-weight: 800; color: #dfbc6d; letter-spacing: .3px; }
+  #slots .slothead { display:flex; align-items:center; gap:10px; flex-wrap:nowrap; }
+  #slots .slothead h3 { margin:0; white-space:nowrap; }
+  #slots .slothead button { white-space:nowrap; padding:7px 14px; }
+  #slots .slothead .loadedname { margin:0; flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #slots .slotbox .rowline { margin-top:8px; }
   #slots .slotbox input[type=text] { background: #b8b8b8; color: #2b2b2b; border-color: #8a8a8a; }
   #slots .slotbox input[type=text]::placeholder { color: #808080; }
   .scorerow { display: flex; align-items: center; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
@@ -1230,6 +1235,7 @@
   </ol>
 </div></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Know your controls.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><b>Play</b> starts your first song. <b>Fade song</b> fades it out; <b>Next song</b> moves on. <b>Next image</b> goes opening &rarr; teaching/story &rarr; healees &rarr; closing; <b>Last image</b> returns. <span id="quickMouseNote">On a computer the controls sit in the black space below the picture, outside the green Portion of Screen box, so viewers never see them. The <b>Song volume</b> slider lowers only the music &mdash; slide it down to talk over the song, your microphone stays full, then slide it back up.</span></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Test the full cycle:</b> press <b>Next image</b> again and again until the <b>Thank You</b> screen, then press <b>Reset</b> and play through the songs &mdash; make sure no video or song from last week is still in there.</span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter full screen mode.</b></span></label></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Click Reset</b> &mdash; back to the opening picture, songs rewound.</span></label></div>
       </div>
@@ -1707,6 +1713,7 @@
         <button type="button" id="storiesAdd">Choose this video</button>
         <button type="button" id="storiesPreview">Preview</button>
       </div>
+      <div class="rowline" style="justify-content:flex-end;margin:6px 0 2px"><button type="button" id="storiesClear" style="font-size:13px;padding:7px 12px">Clear video</button></div>
       <div class="rowline" style="font-size:13px;flex-wrap:wrap">
         <input type="text" id="storiesLink" placeholder="Or paste a YouTube link here — it will be chosen automatically" style="flex:1 1 200px;min-width:0;font-size:13px;padding:7px 10px">
         <button type="button" id="storiesOpenYt" style="font-size:13px;padding:7px 12px">Open playlist on YouTube</button>
@@ -2599,7 +2606,7 @@ Tap Return — your script begins.</textarea>
   function setStory(id, msg) {
     window.storyYtId = id || '';
     var link = document.getElementById('storiesLink');
-    if (link && id) link.value = 'https://www.youtube.com/watch?v=' + id;
+    if (link) link.value = id ? 'https://www.youtube.com/watch?v=' + id : '';
     var st = document.getElementById('storyStatus');
     if (st) st.textContent = id ? '\u2713 Story added \u2014 it plays directly before the healee image.' : 'No story added yet.';
     if (msg) document.getElementById('storiesMsg').textContent = msg;
@@ -2630,6 +2637,10 @@ Tap Return — your script begins.</textarea>
     if (m && m[1] !== window.storyYtId) setStory(m[1], '\u2713 Added.');
   });
 
+  document.getElementById('storiesClear').addEventListener('click', function () {
+    setStory('', 'Video cleared.');
+    try { if (storiesPlayer && storiesPlayer.pauseVideo) storiesPlayer.pauseVideo(); } catch (e) {}
+  });
   document.getElementById('storiesPreview').addEventListener('click', function () {
     if (!window.storyYtId) {
       var link = document.getElementById('storiesLink').value.trim();
@@ -3372,10 +3383,10 @@ Tap Return — your script begins.</textarea>
       (function (i) {
         var d = document.createElement('div');
         d.className = 'slotbox';
-        d.innerHTML = '<h3>Healee #' + (i + 1) + '</h3>' +
-          '<div class="rowline" style="margin-top:0"><button type="button">Upload photo</button>' +
-          '<input type="text" placeholder="Name \u2026 (optional additional text after name)"></div>' +
-          '<div class="loadedname">No photo loaded</div>' +
+        d.innerHTML = '<div class="slothead"><h3>Healee #' + (i + 1) + '</h3>' +
+          '<button type="button">Upload</button>' +
+          '<span class="loadedname">No photo loaded</span></div>' +
+          '<div class="rowline"><input type="text" placeholder="Name \u2026 (optional additional text after name)"></div>' +
           '<input type="file" accept="image/*" style="display:none">';
         var btn = d.querySelector('button'), nm = d.querySelector('input[type=text]'),
             fi = d.querySelector('input[type=file]');
@@ -4275,7 +4286,7 @@ Tap Return — your script begins.</textarea>
     var bg = layer.querySelector('.scenebg'), yt = layer.querySelector('.teachyt');
     var healeeBg = document.getElementById('bgHealees');
     bg.style.backgroundImage = (healeeBg && healeeBg.style.backgroundImage) || ('url("' + DEFAULT_HEALEES + '")');
-    yt.style.display = 'flex';
+    yt.style.display = window.storyYtId ? 'flex' : 'none';
     if (window.storyYtId) {
       yt.querySelector('img.thumb').src = 'https://i.ytimg.com/vi/' + window.storyYtId + '/hqdefault.jpg';
       var playBtn = yt.querySelector('.ytplay'), note = yt.querySelector('.ytnote');
@@ -4295,6 +4306,7 @@ Tap Return — your script begins.</textarea>
       d.className = 'slotbox teachbox';
       d.innerHTML = '<h3 style="font-size:clamp(19px,6vw,24px);font-weight:700;line-height:1.25;color:#fff"><span style="white-space:nowrap">Optional Teaching Page ' + n + '</span>' +
         '<span style="display:block;font-size:12.5px;font-weight:400;color:#9a9a9a;margin-top:2px">(shown before Healees are introduced)</span></h3>' +
+        '<div class="rowline" style="justify-content:flex-end;margin:0 0 2px"><button type="button" class="teachclear" style="font-size:13px;padding:7px 12px">Clear video</button></div>' +
         '<div class="rowline" style="margin-top:0"><button type="button" style="font-weight:700">Upload your video or image here</button>' +
         '<span style="font-size:20px;font-weight:700;margin:0 6px">OR</span>' +
         '<input type="text" placeholder="Paste your YouTube video here (only if you have YouTube Premium, to avoid ads)" title="Paste your YouTube video here (only if you have YouTube Premium, to avoid ads)" style="flex:1">' +
@@ -4308,10 +4320,15 @@ Tap Return — your script begins.</textarea>
         '<button type="button" class="chip on" data-color="white">White</button></span>' +
         '<button type="button" class="teachpreview">Preview</button></div>' +
         '<input type="file" accept="image/*,video/*" style="display:none">';
-      var load = d.querySelectorAll('button')[0], url = d.querySelector('input[type=text]'),
+      var load = d.querySelectorAll('button')[1], url = d.querySelector('input[type=text]'),
           fi = d.querySelector('input[type=file]'),
           ln = d.querySelector('.loadedname');
       load.addEventListener('click', function () { fi.click(); });
+      d.querySelector('.teachclear').addEventListener('click', function () {
+        teach[n] = { type: null, url: null, ytId: null }; teachNames[n] = '';
+        url.value = ''; ln.textContent = 'Nothing loaded'; ln.classList.remove('on');
+        deleteFile('teach' + n); applyTeaching(n);
+      });
       fi.addEventListener('change', function () {
         if (fi.files && fi.files[0]) {
           var f = fi.files[0];
