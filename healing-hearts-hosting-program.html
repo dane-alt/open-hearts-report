@@ -35,7 +35,11 @@
   #stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #000; isolation: isolate; display: flex; flex-direction: column; }
   .layer { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
   .layer.on { opacity: 1; pointer-events: auto; }
-  .scenebg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  /* Background pictures are always shown WHOLE: fitSceneBg() sizes them to
+     fit inside the stage at any window shape (shrinking, never cropping),
+     stretching at most ~15% to eat into the black margins. Contain here is
+     the no-JS fallback so the full picture shows even before sizing runs. */
+  .scenebg { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
   /* Thank-You picture glow copied onto the healee page: a soft white-blue
      halo pulsing around the crystals already in the pond picture — no added
      crystal shapes. Overflow stays visible and every gradient fades fully to
@@ -114,7 +118,7 @@
     font-size: clamp(20px, 3.4vw, 36px); color: #ffe9c9; text-shadow: 0 2px 12px rgba(0,0,0,.7);
     background: radial-gradient(ellipse at 30% 20%, #43305e 0%, #241631 60%, #170d20 100%); }
   .content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; text-align: center; padding: 12vh 4% 4%; }  /* top band stays clear for the Zoom faces */
+    justify-content: center; text-align: center; padding: 12vh 4% 4%; container-type: inline-size; }  /* top band stays clear for the Zoom faces */
   #openText { font-family: Georgia, 'Times New Roman', serif; letter-spacing: 3px; color: #fff;
     text-shadow: 0 0 22px rgba(255,214,140,.85), 0 2px 14px rgba(0,0,0,.7); max-width: 24em; line-height: 1.3; }
   #topText { font-size: clamp(17px, 2.8vw, 30px); letter-spacing: 2px; color: #fff; font-weight: 800;
@@ -348,7 +352,7 @@
   /* Portrait phone: show the WHOLE picture, shrunk to fit the width,
      never cropped at the sides; people can pinch-zoom. */
   @media (max-aspect-ratio: 3/4) {
-    .scenebg { background-size: contain; background-repeat: no-repeat; background-position: center 30%; }
+    .scenebg { background-size: contain; background-repeat: no-repeat; background-position: center; }
     #stage { background: #000; }
     .content { padding: 4% 4% 30vh; justify-content: center; }
     .framewrap img { max-height: 34vh; }
@@ -376,9 +380,9 @@
   /* Full screen must fill the screen exactly, never collapse to black */
   #stage:fullscreen { width: 100%; height: 100%; }
   #stage:-webkit-full-screen { width: 100%; height: 100%; }
-  /* Landscape phone: centre (healees) matters most, top/bottom may trim */
+  /* Landscape phone: whole background picture still fits, never trimmed */
   @media (max-height: 520px) and (orientation: landscape) {
-    .scenebg { background-size: cover; background-position: center 42%; }
+    .scenebg { background-size: contain; background-repeat: no-repeat; background-position: center; }
     .content { justify-content: center; padding: 2vh 4% 54px; }
     .framewrap img { max-height: 52vh; }
     #topText, #extraText { font-size: clamp(13px, 3.4vh, 17px); letter-spacing: 1px; line-height: 1.3; margin-bottom: 1.2%; }
@@ -1040,10 +1044,17 @@
   .emergency-check { display:flex; align-items:center; gap:10px; font-size:18px; color:#fff; cursor:pointer; }
   .emergency-fields .emergency-check input { width:24px; height:24px; accent-color:#dfbc6d; flex:0 0 auto; }
   .emergency-preview a { color:#9fc3ee; }
-  #btnEmergencyCopy, #btnEmergencyWhatsApp { display:block; width:100%; margin-top:18px; padding:15px; font-size:19px; font-weight:bold;
+  #btnEmergencyCopy { display:block; width:100%; margin-top:18px; padding:16px; font-size:20px; font-weight:bold;
     background:#dfbc6d; color:#000; border:1px solid #dfbc6d; border-radius:12px; }
-  #btnEmergencyCopyCaption { display:block; width:100%; margin-top:12px; padding:12px; font-size:17px; font-weight:bold; background:#333; color:#dfbc6d; border:1px solid #dfbc6d; border-radius:12px; }
+  .emergency-fallback { margin-top:22px; padding-top:16px; border-top:1px solid #555; text-align:left; }
+  .emergency-fallback h3 { margin:0 0 8px; color:#dfbc6d; font-size:19px; }
+  .emergency-fallback p { margin:0 0 12px; color:#eee; font-size:16px; line-height:1.45; }
+  #btnEmergencyImage, #btnEmergencyCaption { display:block; width:100%; margin-top:12px; padding:16px; font-size:19px; font-weight:bold;
+    background:#2e2e2e; color:#fff; border:1px solid #999; border-radius:12px; cursor:pointer; }
+  #emergencyDate, #emergencyTime { min-height:64px; padding:14px 16px; font-size:24px; font-weight:bold; border-radius:12px; }
+  .emergency-fields label[for="emergencyDate"], .emergency-fields label[for="emergencyTime"] { font-size:19px; font-weight:bold; }
   #emergencyCopyStatus { min-height:22px; text-align:center; color:#dfbc6d; margin-top:8px; }
+  #emergencyTime.time-missing { outline:3px solid #ff1744; outline-offset:2px; box-shadow:0 0 0 5px rgba(255,23,68,.35); }
   .post-session-dropdown { margin:18px 0; }
   .post-session-dropdown .learn-sub-body { padding-top:14px; }
   .post-session-checklist { margin-top:14px; }
@@ -1708,9 +1719,23 @@
     .med-counter .medclock-time { font-size:28px; min-width:92px; }
     .med-top-row { grid-template-columns:minmax(0,1fr) 104px; }
   }
+
+  /* Device selection is Step 1, outside the tutorials plus (2026-12-21).
+     Before a device is chosen the controls sit on the picture; choosing
+     a computer moves them below it, choosing a phone keeps them on it. */
+  .device-step { width:100%; box-sizing:border-box; background:#000; padding:6px 0 2px; }
+  .device-step .device-bar { padding-top:4px; }
+  .device-step-label { color:#dfbc6d; font-size:14px; font-weight:900; letter-spacing:.14em;
+    text-transform:uppercase; text-align:center; margin:0 0 4px; }
+  .device-dual-info { max-width:760px; margin:2px auto 6px; text-align:center; }
+  .device-dual-info > summary { color:#dfbc6d; font-weight:700; cursor:pointer; padding:6px; }
+  .device-dual-info .moreinfo-body { text-align:left; }
+  #btnFirstTime { margin-top:10px; }
+  body.no-device-selected #stage { height:100vh; height:100dvh; }
+  body.no-device-selected #belowStageControls { display:none !important; }
 </style>
 </head>
-<body>
+<body class="no-device-selected">
   <!-- STAGE -->
   <div id="stage">
     <div class="layer on" id="layerOpening">
@@ -1796,18 +1821,23 @@
 <div class="wrap">
   <h1>Hosting Coherent Healings</h1>
   <div class="infoboxes">
+  <section class="device-step" aria-label="Step 1: select your hosting devices">
+    <div class="device-step-label">Step 1</div>
+    <div class="device-bar" id="learnHostingDevice">
+      <div class="device-select-label"><strong>Select the devices you will host with today</strong></div>
+      <div class="device-choice-row" role="group" aria-label="Select the devices you will host with today">
+        <button type="button" class="device-choice" data-device="windows" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Windows</button>
+        <button type="button" class="device-choice" data-device="mac" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Mac</button>
+        <button type="button" class="device-choice" data-device="android" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Android</button>
+        <button type="button" class="device-choice" data-device="iphone" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> iPhone</button>
+      </div>
+      <div class="device-bar-note" id="deviceChoiceNote">(For best results, use a computer, or host from a computer and phone)</div>
+        <div class="device-selection-status" id="deviceSelectionStatus" role="status">Check one device &mdash; or check two for dual hosting. Your checklist and screen layout will match.</div>
+    <details class="moreinfo device-dual-info"><summary>Dual hosting &mdash; more info</summary><div class="moreinfo-body"><ul><li><b>Phone:</b> runs the program full screen, sideways, no video, no mic; shares screen + sound at 100% volume.</li><li><b>Laptop:</b> camera + mic on, group chat open, screen full of faces; mute laptop mic while music plays.</li><li><b>To choose it:</b> check one phone <b>and</b> one computer above.</li></ul></div></details>
+  </div>
+  </section>
     <button type="button" class="infobox" id="btnFirstTime" aria-expanded="false"><span>Set up and tutorials here</span><span class="toggle-sign" aria-hidden="true">+</span></button>
     <div class="firsttime-panel hidden" id="firstTimePanel">
-      <div class="device-bar" id="learnHostingDevice">
-        <div class="device-select-label"><strong>Select the devices you will host with today</strong></div>
-        <div class="device-choice-row" role="group" aria-label="Select the devices you will host with today">
-          <button type="button" class="device-choice" data-device="windows" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Windows</button>
-          <button type="button" class="device-choice" data-device="mac" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Mac</button>
-          <button type="button" class="device-choice" data-device="android" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> Android</button>
-          <button type="button" class="device-choice" data-device="iphone" aria-pressed="false"><span class="device-check" aria-hidden="true">&#9744;</span> iPhone</button>
-        </div>
-        <div class="device-bar-note" id="deviceChoiceNote">(For best results, use a computer, or host from a computer and phone)</div>
-      </div>
       <div id="deviceSubmenus" class="hidden">
       <details class="learn-sub" id="learnChecklist"><summary id="checklistSummary">Quick checklist for hosting</summary><div class="learn-sub-body">
     <div class="nested-section" id="checklistPanel">
@@ -1978,7 +2008,7 @@
     </div>
   </div>
 </details>
-<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Teaching material.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">Most people will not use this. Optional pages, below. Empty pages are skipped.</div></details></div>
+<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Optional teaching material.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">Most people will not use this. Optional pages, below. Empty pages are skipped.</div></details></div>
 <div class="quick-item optional-item" id="quickZoomBackdropItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Zoom background.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body" id="quickBackdropInfo"><p>Keep your room private. Check your look <b>before people arrive</b>.</p><ul><li><b>On a computer:</b> <b>small arrow ^ beside Start Video</b> (bottom left) &rarr; <b>Background &amp; effects</b> &rarr; <b>Blur</b> or a backdrop picture.</li><li><b>Set it once ahead:</b> <b>profile picture (top right) &rarr; Settings &rarr; Background &amp; effects</b>.</li><li><b>On a phone:</b> <b>More (&hellip;) &rarr; Background and effects</b> &rarr; <b>Blur</b> or a picture.</li><li><b>Light:</b> face a window/lamp; sit back a little for a clean blur edge.</li><li><b>Screen doesn&rsquo;t match?</b> Screenshot it and ask your AI.</li></ul><div style="margin-top:8px;">Short videos, not hour-long ones:<br><a href="https://www.youtube.com/results?search_query=zoom+virtual+background+blur+setup+short" target="_blank" rel="noopener">Learn about Zoom backdrops here (YouTube)</a><br><a href="https://www.youtube.com/results?search_query=zoom+great+sound+share+computer+audio+music+setup+short" target="_blank" rel="noopener">Learn about great sound on Zoom here (YouTube)</a></div></div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Text scrolling.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
       <p><b>Phone/dual hosting:</b> scrolling can&rsquo;t stay private on a phone share &mdash; use a post-it, or a Google Doc on the laptop. Below is for <b>computer hosting</b>.</p>
@@ -2010,7 +2040,7 @@
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share this setup.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
 <p><b>Best way:</b> tap <b>Share / email setup file</b> below and send the file to the other device, then open this program there and tap <b>Import setup file</b>.</p>
 <p>Export your setup &mdash; healees and their photos, music and playlist, background image, teachings, story and YouTube video, and your other settings &mdash; as one setup file. Email it to yourself as an attachment, or share it, then import it on the other device.</p>
-<p><b>Your device selection does not travel with the setup.</b> If you set this up on an Android phone and send it to someone hosting on a Windows computer (or a Mac person sends it to a Windows person), they will <b>not</b> inherit your device choice. On the new device, select the device or devices <b>you</b> will be hosting on today &mdash; Windows, Mac, Android or iPhone &mdash; at the top of <b>Set up and tutorials here</b>, and the checklist will match your device.</p>
+<p><b>Your device selection does not travel with the setup.</b> If you set this up on an Android phone and send it to someone hosting on a Windows computer (or a Mac person sends it to a Windows person), they will <b>not</b> inherit your device choice. On the new device, select the device or devices <b>you</b> will be hosting on today &mdash; Windows, Mac, Android or iPhone &mdash; in <b>Step 1</b> above <b>Set up and tutorials here</b>, and the checklist will match your device.</p>
 <button type="button" class="infobox" id="btnExportSetup">Download setup file</button>
 <button type="button" class="infobox" id="btnShareSetup">Share / email setup file</button>
 <button type="button" class="infobox" id="btnImportSetup">Import setup file</button>
@@ -2380,11 +2410,11 @@
 
   <details class="learn-sub post-session-dropdown" id="postSessionSetupDropdown"><summary>Share your event</summary><div class="learn-sub-body"><div id="postSessionSetupSlot">
   <div id="emergencyPanel">
-    <p class="hint" style="margin-top:0;text-align:center">Your healees and your saved meeting room are already filled in. Check the date, enter the time, then copy the post and paste it into your WhatsApp group as <strong>one message</strong> &mdash; picture with the schedule as its caption.</p>
+    <p class="hint" style="margin-top:0;text-align:center">Your healees and your saved meeting room are already filled in. Check the date, enter the time, then share the post to your WhatsApp group as <strong>one message</strong> &mdash; picture with the schedule as its caption.</p>
     <div class="emergency-fields">
       <div class="wide"><label for="emergencyName">Healees (from healee names above)</label><input type="text" id="emergencyName" placeholder="Enter healee names above" readonly></div>
-      <div><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
-      <div><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
+      <div class="wide"><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
+      <div class="wide"><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
       <div class="wide"><label for="emergencyZoom">Your personal meeting room link (enter once &mdash; saved)</label><input type="text" id="emergencyZoom" placeholder="Paste your personal Zoom meeting room link here &mdash; it will be remembered"></div>
       <details class="emergency-customize" id="emergencyCustomize"><summary>Customize</summary>
         <div class="emergency-fields">
@@ -2398,10 +2428,15 @@
       </div>
       <div class="emergency-caption" id="emergencyPreviewCaption"></div>
     </div>
-    <button type="button" id="btnEmergencyCopy">Copy announcement</button>
-    <button type="button" id="btnEmergencyCopyCaption">Copy caption only</button>
-    <button type="button" id="btnEmergencyWhatsApp">Open WhatsApp with caption</button>
-    <p class="hint" style="text-align:center"><strong>Copy announcement</strong> copies the picture and the caption together. Paste into your WhatsApp group as one message. If only the picture pastes, click <strong>Copy caption only</strong> and paste it into &ldquo;Add a caption&rdquo; under the picture. If only the caption pastes, attach the downloaded picture and paste the caption under it. &ldquo;Open WhatsApp&rdquo; fills in the caption &mdash; you still attach the picture there.</p>
+    <button type="button" id="btnEmergencyCopy">Share post to WhatsApp</button>
+    <p class="hint" style="text-align:center">Tap <strong>Share post to WhatsApp</strong>, choose WhatsApp, then your group &mdash; picture and caption go together as one message.</p>
+    <div class="emergency-fallback">
+      <h3>If Share does not combine them</h3>
+      <p>Copying cannot combine picture and text. Send them one after the other, image first, so they sit together and look connected:</p>
+      <button type="button" id="btnEmergencyImage">1) Send / copy image first</button>
+      <button type="button" id="btnEmergencyCaption">2) Copy caption text second</button>
+      <p style="margin-top:12px"><strong>Step 1:</strong> send the image to your WhatsApp group. <strong>Step 2:</strong> copy the caption, paste it into the same group and send it immediately after the image.</p>
+    </div>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
@@ -3866,7 +3901,86 @@ Tap Return — your script begins.</textarea>
   });
 
   /* ============ SCENE PICTURES ============ */
-  function setBg(id, url) { document.getElementById(id).style.backgroundImage = 'url("' + url + '")'; }
+  /* Always-visible backgrounds (2026-12-21): the Welcome, Healees and
+     Thank-You pictures (and any teaching/story backdrop) are fitted WHOLE
+     inside the stage whatever shape the window is pinched or resized to —
+     the picture shrinks, it never crops or disappears off an edge. When the
+     window shape is close to the picture's, the picture may stretch up to
+     ~15% in the one direction that has black margin, so it fills more of
+     the screen; beyond that the remaining margin stays black. Healee photos
+     are untouched by this — they are always shown whole as before. */
+  function sceneBgRect(W, H, iw, ih) {
+    var a = (iw > 0 && ih > 0) ? iw / ih : 16 / 9;
+    var w = Math.min(W, H * a), h = w / a;          /* contain: whole picture */
+    if (W - w > 0.5) w = Math.min(W, w * 1.15);     /* stretch <=15% sideways */
+    else if (H - h > 0.5) h = Math.min(H, h * 1.15);/* stretch <=15% up/down */
+    /* Portrait phone: picture sits in the upper band (30%) where the overlay
+       text and healee glow already live, still wholly inside the stage. */
+    var yFrac = (W / H <= 0.75) ? 0.30 : 0.5;
+    return { left: (W - w) / 2, top: (H - h) * yFrac, width: w, height: h,
+             scaleX: w / (iw || 1600), scaleY: h / (ih || 900) };
+  }
+  function fitSceneBg(el) {
+    var st = document.getElementById('stage');
+    if (!st || !el) return;
+    var r = sceneBgRect(st.clientWidth, st.clientHeight,
+                        parseFloat(el.dataset.bgIw) || 1600,
+                        parseFloat(el.dataset.bgIh) || 900);
+    var size = r.width + 'px ' + r.height + 'px';
+    var pos = r.left + 'px ' + r.top + 'px';
+    if (el.style.backgroundSize !== size) el.style.backgroundSize = size;
+    if (el.style.backgroundPosition !== pos) el.style.backgroundPosition = pos;
+    if (el.style.backgroundRepeat !== 'no-repeat') el.style.backgroundRepeat = 'no-repeat';
+    if (el.id === 'bgOpening') {
+      /* Welcome text lives inside the fitted picture rectangle, so in a
+         wide/short window the whole picture shrinks with black around it
+         and the text shrinks with it — never cropped, never spilling off. */
+      var c = document.querySelector('#layerOpening .content');
+      if (c) {
+        c.style.left = r.left + 'px'; c.style.top = r.top + 'px';
+        c.style.width = r.width + 'px'; c.style.height = r.height + 'px';
+        c.style.right = 'auto'; c.style.bottom = 'auto';
+        c.style.padding = (r.height * 0.10) + 'px ' + (r.width * 0.04) + 'px ' + (r.height * 0.04) + 'px';
+      }
+    }
+  }
+  function fitAllSceneBgs() {
+    document.querySelectorAll('.scenebg').forEach(fitSceneBg);
+  }
+  /* Learn each backdrop's real shape when it is set (built-in or uploaded),
+     then refit. Observing the style also catches teaching/story backdrops,
+     which set backgroundImage directly. */
+  function watchSceneBg(el) {
+    var m = /url\(["']?(.*?)["']?\)/.exec(el.style.backgroundImage || '');
+    var url = m ? m[1] : '';
+    if (!url || el.dataset.bgUrl === url) { fitSceneBg(el); return; }
+    el.dataset.bgUrl = url;
+    var im = new Image();
+    im.onload = function () {
+      if (el.dataset.bgUrl !== url) return;
+      el.dataset.bgIw = im.naturalWidth; el.dataset.bgIh = im.naturalHeight;
+      fitSceneBg(el);
+      if (typeof applyLogo === 'function') applyLogo();
+    };
+    im.src = url;
+    fitSceneBg(el);
+  }
+  document.querySelectorAll('.scenebg').forEach(function (el) {
+    new MutationObserver(function () { watchSceneBg(el); })
+      .observe(el, { attributes: true, attributeFilter: ['style'] });
+  });
+  function refitStagePictures() {
+    fitAllSceneBgs();
+    if (typeof applyLogo === 'function') applyLogo();
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(refitStagePictures); });
+  window.addEventListener('orientationchange', function () { setTimeout(refitStagePictures, 60); });
+  document.addEventListener('fullscreenchange', function () { requestAnimationFrame(refitStagePictures); });
+  function setBg(id, url) {
+    var el = document.getElementById(id);
+    el.style.backgroundImage = 'url("' + url + '")';
+    watchSceneBg(el);
+  }
   var HINTS = { hintImgOpening: 'the welcome picture is built in \u2014 it gently sparkles',
                 hintImgHealees: 'the moonlit pond is built in',
                 hintImgClosing: 'the thank-you picture is built in \u2014 it gently sparkles' };
@@ -3886,25 +4000,26 @@ Tap Return — your script begins.</textarea>
      logo on top. If the host replaced a background picture, the logo is
      drawn over their picture instead. Positions are in the built-in
      picture's own 1600x900 coordinates, mapped onto wherever the picture
-     actually lands on screen (cover, or contain on a portrait phone). */
-  function bgRect() {
+     actually lands on screen (fitted whole, with up to ~15% stretch). */
+  function bgRect(bgId) {
+    /* Same fitted rectangle the background itself uses, so the logo patch
+       stays glued to the baked-in logo at every window shape (including
+       the up-to-15% stretch, hence separate X/Y scales). */
     var st = document.getElementById('stage');
-    var W = st.clientWidth, H = st.clientHeight;
-    if (W / H <= 0.75) { /* portrait phone: whole picture, centred at 30% */
-      var w = W, h = W * 900 / 1600;
-      return { left: 0, top: (H - h) * 0.30, scale: W / 1600 };
-    }
-    var scale = Math.max(W / 1600, H / 900);
-    var bw = 1600 * scale, bh = 900 * scale;
-    var yFrac = (H <= 520 && W > H) ? 0.42 : 0.5;
-    return { left: (W - bw) / 2, top: (H - bh) * yFrac, scale: scale };
+    var bg = bgId ? document.getElementById(bgId) : null;
+    var r = sceneBgRect(st.clientWidth, st.clientHeight,
+                        bg ? (parseFloat(bg.dataset.bgIw) || 1600) : 1600,
+                        bg ? (parseFloat(bg.dataset.bgIh) || 900) : 900);
+    /* Logo coordinates are in the picture's 1600x900 design space. */
+    r.scaleX = r.width / 1600; r.scaleY = r.height / 900;
+    return r;
   }
-  function placeLogoEl(id, x, y, w, h) {
-    var r = bgRect(), el = document.getElementById(id);
-    el.style.left = (r.left + x * r.scale) + 'px';
-    el.style.top = (r.top + y * r.scale) + 'px';
-    el.style.width = (w * r.scale) + 'px';
-    el.style.height = (h * r.scale) + 'px';
+  function placeLogoEl(id, x, y, w, h, bgId) {
+    var r = bgRect(bgId), el = document.getElementById(id);
+    el.style.left = (r.left + x * r.scaleX) + 'px';
+    el.style.top = (r.top + y * r.scaleY) + 'px';
+    el.style.width = (w * r.scaleX) + 'px';
+    el.style.height = (h * r.scaleY) + 'px';
   }
   function applyLogo() {
     var showEl = document.getElementById('showLogo');
@@ -3917,8 +4032,8 @@ Tap Return — your script begins.</textarea>
     if (!patchO.getAttribute('src')) { patchO.src = PATCH_OPENING; patchC.src = PATCH_CLOSING; }
     patchO.style.display = (!bgCustom.opening && (!show || customLogoUrl)) ? 'block' : 'none';
     patchC.style.display = (!bgCustom.closing && (!show || customLogoUrl)) ? 'block' : 'none';
-    placeLogoEl('patchOpening', 710, 225, 160, 160);
-    placeLogoEl('patchClosing', 690, 380, 220, 220);
+    placeLogoEl('patchOpening', 710, 225, 160, 160, 'bgOpening');
+    placeLogoEl('patchClosing', 690, 380, 220, 220, 'bgClosing');
     var showO = show && (customLogoUrl || bgCustom.opening);
     var showC = show && (customLogoUrl || bgCustom.closing);
     logoO.style.display = showO ? 'block' : 'none';
@@ -3926,13 +4041,13 @@ Tap Return — your script begins.</textarea>
     if (customLogoUrl) {
       logoO.src = customLogoUrl; logoC.src = customLogoUrl;
       logoO.classList.add('custom'); logoC.classList.add('custom');
-      placeLogoEl('logoOpening', 738, 253, 106, 106);
-      placeLogoEl('logoClosing', 708, 398, 184, 184);
+      placeLogoEl('logoOpening', 738, 253, 106, 106, 'bgOpening');
+      placeLogoEl('logoClosing', 708, 398, 184, 184, 'bgClosing');
     } else {
       logoO.src = DEFAULT_LOGO_OPENING; logoC.src = DEFAULT_LOGO_CLOSING;
       logoO.classList.remove('custom'); logoC.classList.remove('custom');
-      placeLogoEl('logoOpening', 738, 238, 106, 136);
-      placeLogoEl('logoClosing', 708, 398, 184, 184);
+      placeLogoEl('logoOpening', 738, 238, 106, 136, 'bgOpening');
+      placeLogoEl('logoClosing', 708, 398, 184, 184, 'bgClosing');
     }
     document.getElementById('btnLogoReset').style.display = customLogoUrl ? '' : 'none';
   }
@@ -3983,7 +4098,9 @@ Tap Return — your script begins.</textarea>
     var el = document.getElementById('openText');
     el.textContent = v;
     var px = Math.max(26, Math.min(56, 56 - 0.55 * (v.length - 14)));
-    el.style.fontSize = 'min(' + px + 'px, 5vw)';
+    /* Scale with the fitted picture's width (cqw), not the window, so the
+       Welcome text always fits inside the shrunken picture. */
+    el.style.cssText = 'font-size:min(' + px + 'px,5vw);font-size:min(' + px + 'px,7.5cqw)';
   }
   document.getElementById('inOpenText').addEventListener('input', renderOpenText);
   renderOpenText();
@@ -4493,7 +4610,7 @@ Tap Return — your script begins.</textarea>
     /* ---- hosting device: Windows Computer / Mac / Android / Iphone.
        The host must click one; laptop/desktop is recommended for the best experience. The chosen
        device drives the checklist, device instructions and scroller. ---- */
-    var deviceButtons = Array.prototype.slice.call(panel.querySelectorAll('.device-choice'));
+    var deviceButtons = Array.prototype.slice.call(document.querySelectorAll('.device-choice'));
     var deviceInfo = {
       windows: { label:'Windows', mode:'laptop', checklist:'Windows checklist',
         step2:'<b>Step 2 &mdash; Turn on Do Not Disturb, and close WhatsApp on this computer.</b> Because you share computer sound, any ring or notification goes to everyone. Press <b>Windows key + N</b>, turn on <b>Do not disturb</b>, close WhatsApp completely, and keep computer volume at <b>100%</b>.',
@@ -4582,6 +4699,7 @@ Tap Return — your script begins.</textarea>
       if (!info) return;
       window.__hostingDevice = device;
       window.__hostingMode = info.mode;
+      document.body.classList.remove('no-device-selected');
       document.body.classList.toggle('phone-hosting', info.mode === 'phone');
       document.body.classList.toggle('laptop-hosting', info.mode !== 'phone');
       var selected = (selectedDevices && selectedDevices.length) ? selectedDevices.slice(0, 2) : [device];
@@ -4597,8 +4715,8 @@ Tap Return — your script begins.</textarea>
       var labels = selected.map(function (d) { return deviceInfo[d].label; });
       var status = document.getElementById('deviceSelectionStatus');
       if (status) status.innerHTML = selected.length === 2 ?
-        '<b>Dual hosting:</b> ' + labels.join(' + ') + ' checked. Your menu is open below.' :
-        '<b>' + labels[0] + '</b> checked. Your menu is open below &mdash; check a second device for dual hosting.';
+        '<b>Dual hosting:</b> ' + labels.join(' + ') + ' checked. Your checklist is ready in <b>Set up and tutorials</b> below.' :
+        '<b>' + labels[0] + '</b> checked. Your checklist is ready in <b>Set up and tutorials</b> below &mdash; check a second device for dual hosting.';
       var submenus = document.getElementById('deviceSubmenus');
       if (submenus) submenus.classList.remove('hidden');
       var summary = document.getElementById('deviceGuideSummary');
@@ -4653,15 +4771,19 @@ Tap Return — your script begins.</textarea>
       if (!selected.length) {
         window.__hostingDevices = [];
         window.__hostingDevice = '';
+        document.body.classList.add('no-device-selected');
+        document.body.classList.remove('phone-hosting');
+        document.body.classList.remove('laptop-hosting');
         deviceButtons.forEach(function (b) {
           b.setAttribute('aria-pressed', 'false');
           var mark = b.querySelector('.device-check');
           if (mark) mark.innerHTML = '&#9744;';
         });
         var status = document.getElementById('deviceSelectionStatus');
-        if (status) status.innerHTML = 'Check one device &mdash; or check two for dual hosting. The menu will open below.';
+        if (status) status.innerHTML = 'Check one device &mdash; or check two for dual hosting. Your checklist and screen layout will match.';
         var submenus = document.getElementById('deviceSubmenus');
         if (submenus) submenus.classList.add('hidden');
+        if (window.__applyHostingMode) window.__applyHostingMode();
         if (save !== false) {
           try {
             localStorage.removeItem('ohp_hosting_device');
@@ -4864,7 +4986,8 @@ Tap Return — your script begins.</textarea>
     function placeMiniBar() {
       var bar = document.getElementById('miniBar');
       var below = document.getElementById('belowStageControls');
-      var computer = window.__hostingMode !== 'phone' &&
+      var computer = (window.__hostingDevices || []).length > 0 &&
+        window.__hostingMode !== 'phone' &&
         (window.innerWidth > 760 || document.body.classList.contains('laptop-hosting'));
       if (computer && bar.parentNode !== below) below.appendChild(bar);
       if (!computer && bar.parentNode !== document.getElementById('stage'))
@@ -5993,10 +6116,11 @@ Tap Return — your script begins.</textarea>
       var v = els.medCamVideo, c = els.medCamCanvas, ctx = c.getContext('2d');
       if (!v.videoWidth) return;
       var W = c.width, H = c.height;
-      var scale = Math.max(W / v.videoWidth, H / v.videoHeight);
+      var scale = Math.min(W / v.videoWidth, H / v.videoHeight); /* fit whole frame: widest view, no crop-zoom */
       var dw = v.videoWidth * scale, dh = v.videoHeight * scale;
       var dx = (W - dw) / 2, dy = (H - dh) / 2;
       var effect = els.medBgEffect.checked ? 'blur' : 'none';
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
       ctx.save();
       if (effect === 'blur') {
         ctx.filter = 'blur(22px) brightness(.85)';
@@ -6042,8 +6166,17 @@ Tap Return — your script begins.</textarea>
         return;
       }
       status('Asking for camera permission…');
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'user' }, width: { ideal: 1280 }, height: { ideal: 720 }, resizeMode: 'none', zoom: { ideal: 1 } }, audio: false })
+        .catch(function () { return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); })
         .then(function (stream) {
+          /* Widest view: set zoom to the minimum the camera supports. */
+          try {
+            var vt = stream.getVideoTracks()[0];
+            var caps = vt && vt.getCapabilities ? vt.getCapabilities() : null;
+            if (caps && caps.zoom && typeof caps.zoom.min === 'number') {
+              vt.applyConstraints({ advanced: [{ zoom: caps.zoom.min }] }).catch(function () {});
+            }
+          } catch (e) {}
           camStream = stream;
           cameraOn = true;
           els.medCamVideo.srcObject = stream;
@@ -6753,7 +6886,7 @@ Tap Return — your script begins.</textarea>
       function link(url) {
         var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = url; return a;
       }
-      var bold = document.createElement('strong'); bold.textContent = timeText() + ' EST';
+      var bold = document.createElement('strong'); bold.textContent = timeText() ? timeText() + ' EST' : '[enter time] EST';
       line(['HEALING SESSIONS FOR ' + dateText() + ':']);
       line(['']);
       var zoom = zoomEl.value.trim();
@@ -6765,6 +6898,15 @@ Tap Return — your script begins.</textarea>
     }
     [nameEl, dateEl, timeEl, zoomEl].forEach(function (el) { el.addEventListener('input', renderEmergency); el.addEventListener('change', renderEmergency); });
     document.addEventListener('input', renderEmergency);
+    function requireTime() {
+      if (timeText()) { timeEl.classList.remove('time-missing'); return true; }
+      timeEl.classList.add('time-missing');
+      document.getElementById('emergencyCopyStatus').textContent = 'Enter the time first \u2014 for example 12:30pm (EST).';
+      timeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { timeEl.focus(); }, 350);
+      return false;
+    }
+    timeEl.addEventListener('input', function () { if (timeText()) timeEl.classList.remove('time-missing'); });
     function picturePngBlob(cb) {
       var im = new Image();
       im.onload = function () {
@@ -6788,18 +6930,14 @@ Tap Return — your script begins.</textarea>
       else fallback();
     }
     document.getElementById('btnEmergencyCopy').addEventListener('click', function () {
+      if (!requireTime()) return;
       var btn = this, status = document.getElementById('emergencyCopyStatus'), msg = announcementText();
       var label = btn.textContent;
       function done(text) {
-        btn.textContent = 'Announcement copied \u2014 paste into WhatsApp';
+        btn.textContent = 'Shared \u2014 check WhatsApp';
         status.textContent = text;
         setTimeout(function () { btn.textContent = label; }, 3000);
       }
-      var dataUrl = '';
-      try {
-        var srcIm = imgEl && imgEl.src ? imgEl.src : HEALING_ROOM_IMG;
-        if (/^data:/.test(srcIm)) dataUrl = srcIm;
-      } catch (e) {}
       picturePngBlob(function (blob) {
         function fallback() {
           if (blob) {
@@ -6809,40 +6947,55 @@ Tap Return — your script begins.</textarea>
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
           }
           copyCaptionText(msg, function () {
-            done('Picture downloaded and caption copied. In WhatsApp, attach the picture and paste the caption under it \u2014 one message.');
+            status.textContent = 'Sharing did not combine them here. Use the two steps below: 1) send / copy the image first, then 2) copy the caption and send it immediately after.';
           }, function () { status.textContent = msg; });
         }
-        if (blob && navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
-          try {
-            navigator.clipboard.write([new ClipboardItem({
-              'image/png': blob,
-              'text/html': new Blob([announcementHtml(dataUrl)], { type: 'text/html' }),
-              'text/plain': new Blob([msg], { type: 'text/plain' })
-            })]).then(function () {
-              done('Announcement copied \u2014 picture + caption. Paste it into your WhatsApp group as one message. If the caption does not appear, click Copy caption only and paste it under the picture.');
-            }).catch(fallback);
-          } catch (e) { fallback(); }
+        var file = null;
+        if (blob) { try { file = new File([blob], 'Healing_Sessions_Picture.png', { type: 'image/png' }); } catch (e) { file = null; } }
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: msg }).then(function () {
+            done('Post shared \u2014 picture with the caption as one message.');
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') { status.textContent = 'Share cancelled \u2014 nothing was sent.'; }
+            else fallback();
+          });
         } else fallback();
       });
     });
-    function announcementHtml(src) {
-      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-      var body = esc(announcementText()).replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
-        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>');
-      return (src ? '<img src="' + src + '" alt="Welcome to Our Healing Meditation"><br>' : '') + '<div>' + body + '</div>';
-    }
-    var capOnlyBtn = document.getElementById('btnEmergencyCopyCaption');
-    if (capOnlyBtn) capOnlyBtn.addEventListener('click', function () {
-      var btn = this, label = btn.textContent, status = document.getElementById('emergencyCopyStatus');
-      copyCaptionText(announcementText(), function () {
-        btn.textContent = 'Caption copied';
-        status.textContent = 'Caption copied. Paste it into \u201cAdd a caption\u201d under the picture in WhatsApp, then send.';
-        setTimeout(function () { btn.textContent = label; }, 3000);
-      }, function () { status.textContent = announcementText(); });
+    document.getElementById('btnEmergencyImage').addEventListener('click', function () {
+      if (!requireTime()) return;
+      var status = document.getElementById('emergencyCopyStatus');
+      picturePngBlob(function (blob) {
+        if (!blob) { status.textContent = 'Picture could not be prepared.'; return; }
+        var file = null;
+        try { file = new File([blob], 'Healing_Sessions_Picture.png', { type: 'image/png' }); } catch (e) { file = null; }
+        function download() {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = 'Healing_Sessions_Picture.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          status.textContent = 'Step 1: picture downloaded. Send it to your WhatsApp group first, then tap Step 2.';
+        }
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file] }).then(function () {
+            status.textContent = 'Step 1 done: image sent. Now tap Step 2 and send the caption immediately after it.';
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') status.textContent = 'Share cancelled \u2014 nothing was sent.';
+            else download();
+          });
+        } else if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+            status.textContent = 'Step 1: image copied. Paste and send it in your WhatsApp group first, then tap Step 2.';
+          }).catch(download);
+        } else download();
+      });
     });
-    document.getElementById('btnEmergencyWhatsApp').addEventListener('click', function () {
-      window.open('https://wa.me/?text=' + encodeURIComponent(announcementText()), '_blank', 'noopener');
-      document.getElementById('emergencyCopyStatus').textContent = 'WhatsApp opened with the caption filled in \u2014 attach the picture there so it posts as one message.';
+    document.getElementById('btnEmergencyCaption').addEventListener('click', function () {
+      if (!requireTime()) return;
+      var status = document.getElementById('emergencyCopyStatus'), msg = announcementText();
+      copyCaptionText(msg, function () {
+        status.textContent = 'Step 2: caption copied. Paste it into the same WhatsApp group and send it immediately after the image.';
+      }, function () { status.textContent = msg; });
     });
     renderEmergency();
     setTimeout(renderEmergency, 600);
