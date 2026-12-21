@@ -1042,6 +1042,7 @@
   .emergency-preview a { color:#9fc3ee; }
   #btnEmergencyCopy, #btnEmergencyWhatsApp { display:block; width:100%; margin-top:18px; padding:15px; font-size:19px; font-weight:bold;
     background:#dfbc6d; color:#000; border:1px solid #dfbc6d; border-radius:12px; }
+  #btnEmergencyCopyCaption { display:block; width:100%; margin-top:12px; padding:12px; font-size:17px; font-weight:bold; background:#333; color:#dfbc6d; border:1px solid #dfbc6d; border-radius:12px; }
   #emergencyCopyStatus { min-height:22px; text-align:center; color:#dfbc6d; margin-top:8px; }
   .post-session-dropdown { margin:18px 0; }
   .post-session-dropdown .learn-sub-body { padding-top:14px; }
@@ -2397,9 +2398,10 @@
       </div>
       <div class="emergency-caption" id="emergencyPreviewCaption"></div>
     </div>
-    <button type="button" id="btnEmergencyCopy">Copy post &mdash; picture + caption</button>
+    <button type="button" id="btnEmergencyCopy">Copy announcement</button>
+    <button type="button" id="btnEmergencyCopyCaption">Copy caption only</button>
     <button type="button" id="btnEmergencyWhatsApp">Open WhatsApp with caption</button>
-    <p class="hint" style="text-align:center">Paste into your WhatsApp group as one message. If only the caption pastes, attach the downloaded picture and paste the caption under it. &ldquo;Open WhatsApp&rdquo; fills in the caption &mdash; you still attach the picture there.</p>
+    <p class="hint" style="text-align:center"><strong>Copy announcement</strong> copies the picture and the caption together. Paste into your WhatsApp group as one message. If only the picture pastes, click <strong>Copy caption only</strong> and paste it into &ldquo;Add a caption&rdquo; under the picture. If only the caption pastes, attach the downloaded picture and paste the caption under it. &ldquo;Open WhatsApp&rdquo; fills in the caption &mdash; you still attach the picture there.</p>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
@@ -6789,10 +6791,15 @@ Tap Return — your script begins.</textarea>
       var btn = this, status = document.getElementById('emergencyCopyStatus'), msg = announcementText();
       var label = btn.textContent;
       function done(text) {
-        btn.textContent = 'Copied \u2014 paste into WhatsApp';
+        btn.textContent = 'Announcement copied \u2014 paste into WhatsApp';
         status.textContent = text;
         setTimeout(function () { btn.textContent = label; }, 3000);
       }
+      var dataUrl = '';
+      try {
+        var srcIm = imgEl && imgEl.src ? imgEl.src : HEALING_ROOM_IMG;
+        if (/^data:/.test(srcIm)) dataUrl = srcIm;
+      } catch (e) {}
       picturePngBlob(function (blob) {
         function fallback() {
           if (blob) {
@@ -6809,13 +6816,29 @@ Tap Return — your script begins.</textarea>
           try {
             navigator.clipboard.write([new ClipboardItem({
               'image/png': blob,
+              'text/html': new Blob([announcementHtml(dataUrl)], { type: 'text/html' }),
               'text/plain': new Blob([msg], { type: 'text/plain' })
             })]).then(function () {
-              done('Post copied \u2014 picture + caption. Paste it into your WhatsApp group as one message.');
+              done('Announcement copied \u2014 picture + caption. Paste it into your WhatsApp group as one message. If the caption does not appear, click Copy caption only and paste it under the picture.');
             }).catch(fallback);
           } catch (e) { fallback(); }
         } else fallback();
       });
+    });
+    function announcementHtml(src) {
+      function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      var body = esc(announcementText()).replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n/g, '<br>');
+      return (src ? '<img src="' + src + '" alt="Welcome to Our Healing Meditation"><br>' : '') + '<div>' + body + '</div>';
+    }
+    var capOnlyBtn = document.getElementById('btnEmergencyCopyCaption');
+    if (capOnlyBtn) capOnlyBtn.addEventListener('click', function () {
+      var btn = this, label = btn.textContent, status = document.getElementById('emergencyCopyStatus');
+      copyCaptionText(announcementText(), function () {
+        btn.textContent = 'Caption copied';
+        status.textContent = 'Caption copied. Paste it into \u201cAdd a caption\u201d under the picture in WhatsApp, then send.';
+        setTimeout(function () { btn.textContent = label; }, 3000);
+      }, function () { status.textContent = announcementText(); });
     });
     document.getElementById('btnEmergencyWhatsApp').addEventListener('click', function () {
       window.open('https://wa.me/?text=' + encodeURIComponent(announcementText()), '_blank', 'noopener');
