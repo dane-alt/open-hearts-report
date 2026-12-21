@@ -1046,6 +1046,16 @@
   .emergency-fields .emergency-check input { width:24px; height:24px; accent-color:#dfbc6d; flex:0 0 auto; }
   .emergency-caption p { margin:9px 18px; font-family:Georgia,'Times New Roman',serif; font-size:19px; line-height:1.45; color:#fff; }
   .emergency-preview a { color:#9fc3ee; }
+  .wa-preview { margin:20px auto 0; max-width:420px; background:#202c33; border-radius:10px; padding:4px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  .wa-preview img { display:block; width:100%; border-radius:7px; }
+  .wa-caption { padding:10px 8px 8px; text-align:left; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; line-height:1.4; color:#e9edef; overflow-wrap:anywhere; }
+  .wa-caption a { color:#53bdeb; }
+  .wa-sessions { margin-top:14px; }
+  .wa-hint { color:#bbb; font-size:15px; }
+  .wa-row > .emergency-fields { border:1px solid #555; border-radius:12px; padding:12px; }
+  #btnWaAddSession, .wa-remove { padding:10px 14px; font-size:16px; border-radius:10px; background:#333; color:#dfbc6d; border:1px solid #dfbc6d; }
+  #btnWaShare { display:block; width:100%; margin-top:18px; padding:15px; font-size:19px; font-weight:bold; background:#25d366; color:#000; border:1px solid #25d366; border-radius:12px; }
+  #btnWaShare[hidden] { display:none; }
   #btnEmergencyCopy, #btnEmergencyDownload { display:block; width:100%; margin-top:18px; padding:15px; font-size:19px; font-weight:bold;
     background:#dfbc6d; color:#000; border:1px solid #dfbc6d; border-radius:12px; }
   #emergencyCopyStatus { min-height:22px; text-align:center; color:#dfbc6d; margin-top:8px; }
@@ -1818,8 +1828,7 @@ Using the scrolling script? <b>Share Screen &rarr; Advanced &rarr; Portion of Sc
   <p class="dual-headphones-note">The shared program stays at full level for everyone; only your listening device is turned to your comfort.</p>
 </div></div></details></div>
 <div class="quick-item hidden" id="quickDualHeadphonesItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Plug headphones into phone.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Keep the headphones <b>plugged into the hosting phone</b> for the whole session, with the phone volume at <b>maximum</b>. You do not have to wear them &mdash; <b>leave them off your ears if they are too loud</b>. They are there to block the phone speaker so its sound does not <b>echo or reverberate through the laptop</b>. Listen to the broadcast through your <b>laptop</b>, at the volume you prefer, while your camera, faces and group chat stay there.</div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Optional: post your event.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Post the announcement image first, then the copied text as a separate message so links stay tappable and screen readers can read them.
-<details class="learn-sub learn-nested post-session-checklist" id="postSessionChecklistDropdown"><summary>Share your event</summary><div class="learn-sub-body"><div id="postSessionChecklistSlot"></div></div></details>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Optional: post your event.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">Fill in the form and it makes a framed picture plus caption. Paste the picture into WhatsApp, then paste the caption into &ldquo;Add a caption&rdquo; so it goes as one post. On a phone, the Share button does both in one tap.</div></div></details>
 </div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Preview your presentation.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickTestInfo">Press the button below, then click <b>Play</b>, <b>Next song</b>, <b>Next song</b>, <b>Next song</b> to confirm everything. Click <b>Next song</b> until your last song, then go through each image again and make sure it is in order. Then click <b>Reset sequence</b> and scroll down here again. When you come back down, tick this final check mark, then close the checklist window.<ol style="margin:6px 0 6px 22px; padding:0; line-height:1.55;"><li><b>Go to the top of the page</b> &mdash; scroll back up to the program picture.</li><li><b>Proceed through your tracks in order</b> &mdash; press <b>Play</b>, hear each song start, and use <b>Next song</b> through every track and transition.</li><li><b>Proceed through your graphics</b> &mdash; press <b>Next image</b> again and again: opening &rarr; teaching/story &rarr; healees &rarr; Thank You. Check every picture, name and video is today&rsquo;s, with nothing left from last week.</li><li>Speak softly over the arrival music &mdash; your voice should stay clear, with no garbling or cutting out. In Zoom: <b>Settings &rarr; Audio &rarr; Original sound for musicians</b> on, <b>Noise suppression</b> Low or Off, untick <b>Automatically adjust microphone volume</b>, and turn <b>Original Sound: On</b> in the meeting.</li><li>Then click <b>&#8635; Reset sequence</b> &mdash; back to the opening picture, songs rewound, ready to begin.</li></ol><b>Use a friend or screen-record it.</b> Best: ask a friend to join as a guest and tell you what they hear and see &mdash; music at full level (your device volume 100%, <b>Share sound</b> ticked), soft voice clear over music, and only the stage picture, no controls, chat or notifications. No friend handy? Record your screen while you do the run above, then play it back and watch and listen as your audience would.<details class="moreinfo"><summary>More info: how to record your screen</summary><div class="moreinfo-body"><ul style="margin:6px 0 6px 20px; padding:0; line-height:1.55;"><li><b>Zoom itself:</b> in your test meeting click <b>Record</b> (bottom toolbar; on a phone tap <b>More &hellip; &rarr; Record</b>). Do the full run, then <b>Stop recording</b> and play back what Zoom captured &mdash; that is closest to what guests receive.</li><li><b>Windows:</b> press <b>Windows key + Alt + R</b> to start/stop recording (Game Bar), or <b>Windows key + Shift + S</b> for a screenshot.</li><li><b>Mac:</b> press <b>Shift + Command + 5</b>, choose <b>Record Entire Screen</b>, then <b>Record</b>; click the stop icon in the menu bar to finish.</li><li><b>Android:</b> swipe down twice from the top and tap <b>Screen record</b>, then <b>Start</b>; swipe down and tap the notification to stop.</li><li><b>iPhone:</b> open Control Centre (swipe down from the top right) and tap the <b>record button</b> (circle in a circle); tap it again to stop. The video saves to Photos.</li></ul>Watch the recording all the way through: every track in order, every graphic, your soft voice over music, then Reset. Fix anything wrong before guests arrive.</div></details><div style="margin-top:14px;"><button type="button" id="testPreviewNow" class="test-preview-btn">Test now</button><div style="margin-top:7px;">This resets everything to the beginning and takes you to the top of the page, ready to press <b>Play</b> for the song and <b>Next image</b> through the pictures. When you finish the preview, scroll back down here and tick this box.</div></div></div></details></div>
       </div>
@@ -2330,37 +2339,59 @@ Using the scrolling script? <b>Share Screen &rarr; Advanced &rarr; Portion of Sc
 
   <details class="learn-sub post-session-dropdown" id="postSessionSetupDropdown"><summary>Share your event</summary><div class="learn-sub-body"><div id="postSessionSetupSlot">
   <div id="emergencyPanel">
-    <p class="hint" style="margin-top:0;text-align:center">Fill this in. <strong>1.</strong> Download/copy the announcement image (optional) and post it. <strong>2.</strong> Copy the post text and paste it as a <strong>separate message</strong>, so the links stay tappable and screen readers can read them. Works for WhatsApp, Facebook, Telegram or email.</p>
+    <p class="hint" style="margin-top:0;text-align:center">Fill this in and it makes your WhatsApp post: the framed picture plus a caption with the date, times, healee names and Zoom links. The picture never holds the schedule words, so screen readers can read them all.</p>
     <div class="emergency-fields">
-      <div class="wide"><label class="emergency-check" for="emergencyIsEmergency"><input type="checkbox" id="emergencyIsEmergency" checked> Emergency</label></div>
-      <div><label for="emergencyName">Healing for (from healee names above)</label><input type="text" id="emergencyName" placeholder="Enter healee names above" readonly></div>
+      <div class="wide"><label class="emergency-check" for="emergencyIsEmergency"><input type="checkbox" id="emergencyIsEmergency"> Emergency</label></div>
+      <div><label for="emergencyName">Healees (from healee names above)</label><input type="text" id="emergencyName" placeholder="Enter healee names above" readonly></div>
       <div><label for="emergencyHost">Name</label><input type="text" id="emergencyHost" value="Dane Rose" placeholder="Name"></div>
       <div><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
-      <div><label for="emergencyTime">Time</label><input type="text" id="emergencyTime" placeholder="7:00 PM Eastern Time"></div>
+      <div><label for="emergencyTime">Time (first session)</label><input type="text" id="emergencyTime" placeholder="12:30pm EST"></div>
       <div class="wide"><label for="emergencyZoom">Meeting room link (saved — your personal room / last room used)</label><input type="text" id="emergencyZoom" placeholder="Paste your meeting room link here — it will be remembered"></div>
       <details class="emergency-customize" id="emergencyCustomize"><summary>Customize</summary>
         <div class="emergency-fields">
-          <div class="wide"><label for="emergencyCustomTitle">Custom title (optional — replaces &ldquo;Please join us for&hellip;&rdquo;)</label><input type="text" id="emergencyCustomTitle" placeholder="Leave blank to use the standard title"></div>
+          <div class="wide"><label for="emergencyCustomTitle">Custom picture title (optional — replaces &ldquo;Welcome to Our Healing Meditation&rdquo;)</label><input type="text" id="emergencyCustomTitle" placeholder="Leave blank to use the standard title"></div>
           <div class="wide"><label for="emergencyImgFile">Background image — replace it, or keep the default</label><input type="file" id="emergencyImgFile" accept="image/*"><button type="button" id="btnEmergencyRestoreImg">Restore default background image</button></div>
         </div>
       </details>
     </div>
-    <div class="emergency-preview" aria-label="Announcement preview">
-      <div class="emergency-stage">
-        <img class="emergency-img" id="emergencyPreviewImg" alt="Glowing light figures gathered in a circle around a light being">
-        <div class="emergency-stage-title" id="emergencyPreviewTitle">Please join us for an emergency healing</div>
-      </div>
-      <div class="emergency-caption">
-        <p id="emergencyPreviewTitleText"></p>
-        <p id="emergencyPreviewHost"></p>
-        <p id="emergencyPreviewWhen"></p>
-        <p id="emergencyPreviewZoom"></p>
-        <p>Time converter:<br><a href="https://dateful.com/time-zone-converter" target="_blank" rel="noopener">https://dateful.com/time-zone-converter</a></p>
-      </div>
+    <div class="emergency-fields wa-sessions">
+      <div class="wide wa-hint">More sessions the same day? Add each one here. Healee names for the first session come from the names entered above.</div>
+      <div class="wide wa-row" id="waSession1" hidden><div class="emergency-fields">
+        <div><label for="waTime1">Extra session 1: time</label><input type="text" id="waTime1" placeholder="8:00pm EST"></div>
+        <div><label for="waNames1">Healees</label><input type="text" id="waNames1" placeholder="Amparo and Deepika"></div>
+        <div class="wide"><label for="waZoom1">Meeting room link</label><input type="text" id="waZoom1" placeholder="https://..."></div>
+        <div class="wide"><button type="button" class="wa-remove" data-row="1">Remove this session</button></div>
+      </div></div>
+      <div class="wide wa-row" id="waSession2" hidden><div class="emergency-fields">
+        <div><label for="waTime2">Extra session 2: time</label><input type="text" id="waTime2" placeholder="8:00pm EST"></div>
+        <div><label for="waNames2">Healees</label><input type="text" id="waNames2" placeholder="Amparo and Deepika"></div>
+        <div class="wide"><label for="waZoom2">Meeting room link</label><input type="text" id="waZoom2" placeholder="https://..."></div>
+        <div class="wide"><button type="button" class="wa-remove" data-row="2">Remove this session</button></div>
+      </div></div>
+      <div class="wide wa-row" id="waSession3" hidden><div class="emergency-fields">
+        <div><label for="waTime3">Extra session 3: time</label><input type="text" id="waTime3" placeholder="8:00pm EST"></div>
+        <div><label for="waNames3">Healees</label><input type="text" id="waNames3" placeholder="Amparo and Deepika"></div>
+        <div class="wide"><label for="waZoom3">Meeting room link</label><input type="text" id="waZoom3" placeholder="https://..."></div>
+        <div class="wide"><button type="button" class="wa-remove" data-row="3">Remove this session</button></div>
+      </div></div>
+      <div class="wide wa-row" id="waSession4" hidden><div class="emergency-fields">
+        <div><label for="waTime4">Extra session 4: time</label><input type="text" id="waTime4" placeholder="8:00pm EST"></div>
+        <div><label for="waNames4">Healees</label><input type="text" id="waNames4" placeholder="Amparo and Deepika"></div>
+        <div class="wide"><label for="waZoom4">Meeting room link</label><input type="text" id="waZoom4" placeholder="https://..."></div>
+        <div class="wide"><button type="button" class="wa-remove" data-row="4">Remove this session</button></div>
+      </div></div>
+      
+      <div class="wide"><button type="button" id="btnWaAddSession">+ Add another session</button></div>
     </div>
-    <button type="button" id="btnEmergencyDownload">1. Download/copy announcement image (optional)</button>
-    <button type="button" id="btnEmergencyCopy">2. Copy post text</button>
-    <p class="hint" style="text-align:center">Post the image first if you want it. Then paste the copied text as its own separate message — not as the image caption — so everyone can read it and tap the links.</p>
+    <img class="emergency-img" id="emergencyPreviewImg" alt="" hidden>
+    <div class="wa-preview" aria-label="WhatsApp post preview">
+      <img id="waPostImg" alt="Glowing figures kneeling in a circle around a person lying in golden light, in a gold and silver frame. Welcome to Our Healing Meditation.">
+      <div class="wa-caption" id="waPostCaption"></div>
+    </div>
+    <button type="button" id="btnWaShare" hidden>Share to WhatsApp (picture and caption as one post)</button>
+    <button type="button" id="btnEmergencyDownload">1. Copy picture</button>
+    <button type="button" id="btnEmergencyCopy">2. Copy caption</button>
+    <p class="hint" style="text-align:center">On a computer: click 1, paste into the WhatsApp group (Ctrl+V). Click 2, paste into &ldquo;Add a caption&rdquo; under the picture, and send. It arrives as one post, with every word as real text that screen readers can read.</p>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
@@ -6343,98 +6374,217 @@ Tap Return — your script begins.</textarea>
     function titleLines() {
       var name = nameEl.value.trim();
       var custom = customTitleEl ? customTitleEl.value.trim() : '';
-      var line1 = custom || ('Please join us for ' + (emergencyEl.checked ? 'an emergency healing' : 'a healing'));
-      return name ? [line1, 'for ' + name] : [line1];
+      if (custom) return [custom];
+      if (emergencyEl.checked) return name ? ['Please join us for an emergency healing', 'for ' + name] : ['Please join us for an emergency healing'];
+      return ['Welcome to Our', 'Healing Meditation'];
     }
     function titleText() { return titleLines().join(' '); }
-    function announcementText() {
-      var lines = ['*' + titleText() + '*'];
-      if (hostEl.value.trim()) lines.push('Hosted by ' + hostEl.value.trim());
-      if (whenText()) lines.push(whenText());
-      if (zoomEl.value.trim()) lines.push('Zoom:\n' + zoomEl.value.trim());
-      lines.push('Time converter:\nhttps://dateful.com/time-zone-converter');
-      return lines.join('\n\n');
+
+    /* WhatsApp post: framed picture (gold/silver/gold, matching divider,
+       crystal-blue band with the welcome line) + caption with bold times.
+       All schedule words stay in the caption as real text. */
+    var waRows = [1, 2, 3, 4].map(function (i) {
+      return { row: document.getElementById('waSession' + i), time: document.getElementById('waTime' + i),
+        names: document.getElementById('waNames' + i), zoom: document.getElementById('waZoom' + i) };
+    });
+    var addSessionBtn = document.getElementById('btnWaAddSession');
+    function rowHasValue(r) { return r.time && (r.time.value.trim() || r.names.value.trim() || r.zoom.value.trim()); }
+    waRows.forEach(function (r) { if (r.row && rowHasValue(r)) r.row.hidden = false; });
+    setTimeout(function () { waRows.forEach(function (r) { if (r.row && rowHasValue(r)) r.row.hidden = false; }); }, 800);
+    if (addSessionBtn) addSessionBtn.addEventListener('click', function () {
+      var next = waRows.find(function (r) { return r.row && r.row.hidden; });
+      if (next) { next.row.hidden = false; if (!next.zoom.value.trim()) next.zoom.value = zoomEl.value.trim(); next.time.focus(); renderEmergency(); }
+      if (!waRows.some(function (r) { return r.row && r.row.hidden; })) addSessionBtn.hidden = true;
+    });
+    document.querySelectorAll('.wa-remove').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = waRows[+b.getAttribute('data-row') - 1]; if (!r) return;
+        r.time.value = ''; r.names.value = ''; r.zoom.value = ''; r.row.hidden = true;
+        if (addSessionBtn) addSessionBtn.hidden = false; renderEmergency();
+      });
+    });
+    function dateMDY() {
+      if (!dateEl.value) return '';
+      var p = dateEl.value.split('-'); return p.length === 3 ? p[1] + '/' + p[2] + '/' + p[0] : dateEl.value;
     }
+    function sessions() {
+      var list = [{ time: timeEl.value.trim(), names: nameEl.value.trim(), zoom: zoomEl.value.trim() }];
+      waRows.forEach(function (r) {
+        if (r.row && !r.row.hidden && rowHasValue(r))
+          list.push({ time: r.time.value.trim(), names: r.names.value.trim(), zoom: r.zoom.value.trim() });
+      });
+      return list;
+    }
+    function announcementText() {
+      var parts = ['HEALING SESSIONS FOR ' + (dateMDY() || '(date)') + ':'];
+      var eastern = false;
+      sessions().forEach(function (s) {
+        if (/\b(EST|EDT|ET)\b|eastern/i.test(s.time)) eastern = true;
+        var line = '\u2022 *' + (s.time || '(time)') + '*: Healees ' + (s.names || '(names)') + '.';
+        if (s.zoom) line += ' Zoom link:\n' + s.zoom;
+        parts.push(line);
+      });
+      parts.push((eastern ? 'EST = NY/ Miami time. ' : '') + 'Time converter website:\nhttps://dateful.com/time-zone-converter');
+      var t = parts.join('\n\n');
+      if (emergencyEl.checked || (customTitleEl && customTitleEl.value.trim())) t = '*' + titleText() + '*\n\n' + t;
+      return t;
+    }
+    function renderCaptionPreview() {
+      var box = document.getElementById('waPostCaption'); if (!box) return;
+      box.textContent = '';
+      announcementText().split('\n').forEach(function (line, i, all) {
+        var re = /(\*[^*\n]+\*)|(https?:\/\/\S+)/g, last = 0, m;
+        while ((m = re.exec(line))) {
+          if (m.index > last) box.appendChild(document.createTextNode(line.slice(last, m.index)));
+          if (m[1]) { var b = document.createElement('b'); b.textContent = m[1].slice(1, -1); box.appendChild(b); }
+          else { var a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[2]; box.appendChild(a); }
+          last = re.lastIndex;
+        }
+        if (last < line.length) box.appendChild(document.createTextNode(line.slice(last)));
+        if (i < all.length - 1) box.appendChild(document.createElement('br'));
+      });
+    }
+
+    var CRYSTAL_IMG = new Image();
+    CRYSTAL_IMG.src = 'data:image/webp;base64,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';
+    var postSrcImg = new Image(), postSrcKey = '';
+    function loadPostSource(cb) {
+      var src = imgEl && imgEl.src ? imgEl.src : HEALING_ROOM_IMG;
+      if (postSrcKey === src && postSrcImg.complete && postSrcImg.naturalWidth) return cb();
+      postSrcKey = src; postSrcImg = new Image();
+      postSrcImg.onload = cb; postSrcImg.onerror = cb; postSrcImg.src = src;
+    }
+    function drawPost() {
+      var W = 1080, F = 26, DIV = 27, PW = W - 2 * F, PH = 592, BH = 240;
+      var H = F + PH + DIV + BH + F;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      function grad(stops) {
+        var g = ctx.createLinearGradient(0, 0, W, H * 0.6);
+        stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g;
+      }
+      var GOLD = grad([[0, '#8a6a1f'], [.18, '#f7e08a'], [.32, '#b8892c'], [.48, '#fff6c8'], [.62, '#c99a35'], [.8, '#f3d675'], [1, '#8a6a1f']]);
+      var SILVER = grad([[0, '#7d838a'], [.2, '#f4f6f8'], [.38, '#a7adb4'], [.52, '#ffffff'], [.7, '#9097a0'], [.86, '#e6e9ec'], [1, '#7d838a']]);
+      var GAP = '#0d1630';
+      var panels = [[F, F, PW, PH], [F, F + PH + DIV, PW, BH]];
+      ctx.fillStyle = GOLD; ctx.fillRect(0, 0, W, H);
+      [[20, GAP], [16, SILVER], [10, GAP], [6, GOLD]].forEach(function (ring) {
+        ctx.fillStyle = ring[1];
+        panels.forEach(function (p) { ctx.fillRect(p[0] - ring[0], p[1] - ring[0], p[2] + 2 * ring[0], p[3] + 2 * ring[0]); });
+      });
+      /* picture, cover-cropped */
+      var im = postSrcImg;
+      if (im && im.naturalWidth) {
+        var sc = Math.max(PW / im.naturalWidth, PH / im.naturalHeight), sw = PW / sc, sh = PH / sc;
+        ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, F, F, PW, PH);
+      } else { ctx.fillStyle = '#0a1438'; ctx.fillRect(F, F, PW, PH); }
+      /* crystal-blue band */
+      var by = F + PH + DIV, cx = W / 2, cy = by + BH * 0.55, ry = BH * 0.9;
+      ctx.save(); ctx.beginPath(); ctx.rect(F, by, PW, BH); ctx.clip();
+      ctx.translate(cx, cy); ctx.scale((PW / 2) / ry, 1);
+      var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+      rg.addColorStop(0, 'rgb(92,128,196)'); rg.addColorStop(0.5, 'rgb(38,62,128)'); rg.addColorStop(1, 'rgb(10,20,56)');
+      ctx.fillStyle = rg; ctx.fillRect(-ry * 3, -ry * 3, ry * 6, ry * 6);
+      ctx.restore();
+      var cw = 0;
+      if (CRYSTAL_IMG.complete && CRYSTAL_IMG.naturalWidth) {
+        var ch = BH * 0.82; cw = CRYSTAL_IMG.naturalWidth * ch / CRYSTAL_IMG.naturalHeight;
+        var yb = by + BH - ch - 7;
+        ctx.drawImage(CRYSTAL_IMG, F + 17, yb, cw, ch);
+        ctx.save(); ctx.translate(F + PW - 17, yb); ctx.scale(-1, 1); ctx.drawImage(CRYSTAL_IMG, 0, 0, cw, ch); ctx.restore();
+      }
+      /* welcome line */
+      var lines = titleLines();
+      if (lines.length === 1 && lines[0].length > 24) {
+        var w = lines[0].split(' '), half = Math.ceil(w.length / 2);
+        lines = [w.slice(0, half).join(' '), w.slice(half).join(' ')];
+      }
+      var maxW = PW - 2 * (cw + 30), size = 70;
+      function setFont() { ctx.font = 'italic ' + size + 'px Georgia, "Palatino Linotype", "Times New Roman", serif'; }
+      setFont();
+      while (size > 26 && lines.some(function (l) { return ctx.measureText(l).width > maxW; })) { size -= 2; setFont(); }
+      var lh = size * 1.18, ty = by + BH / 2 - (lh * (lines.length - 1)) / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      [['rgba(5,10,35,0.85)', 10, 2, 3], ['rgba(243,215,117,0.45)', 18, 0, 0]].forEach(function (sh) {
+        ctx.shadowColor = sh[0]; ctx.shadowBlur = sh[1]; ctx.shadowOffsetX = sh[2]; ctx.shadowOffsetY = sh[3];
+        ctx.fillStyle = 'rgb(250,236,190)';
+        lines.forEach(function (l, i) { ctx.fillText(l, W / 2, ty + i * lh); });
+      });
+      ctx.shadowColor = 'transparent';
+      return cv;
+    }
+    var postTimer = null;
+    function renderPostImage() {
+      clearTimeout(postTimer);
+      postTimer = setTimeout(function () {
+        loadPostSource(function () {
+          var out = document.getElementById('waPostImg');
+          if (out) out.src = drawPost().toDataURL('image/jpeg', 0.9);
+        });
+      }, 250);
+    }
+    CRYSTAL_IMG.onload = renderPostImage;
+
     function renderEmergency() {
       syncNames();
-      document.getElementById('emergencyPreviewTitle').innerHTML = titleLines().map(function (l) { var d = document.createElement('div'); d.textContent = l; return d.outerHTML; }).join('');
-      document.getElementById('emergencyPreviewTitleText').textContent = titleText();
-      document.getElementById('emergencyPreviewHost').textContent =
-        hostEl.value.trim() ? '\u2014  Hosted by ' + hostEl.value.trim() + '  \u2014' : '';
-      document.getElementById('emergencyPreviewWhen').textContent = whenText() ? '~  ' + whenText() + '  ~' : '';
-      var zoom = zoomEl.value.trim();
-      var zp = document.getElementById('emergencyPreviewZoom');
-      zp.textContent = '';
-      if (zoom) {
-        zp.appendChild(document.createTextNode('Zoom: '));
-        if (/^https?:\/\//i.test(zoom)) {
-          var a = document.createElement('a'); a.href = zoom; a.target = '_blank'; a.rel = 'noopener'; a.textContent = zoom; zp.appendChild(a);
-        } else zp.appendChild(document.createTextNode(zoom));
-      }
+      renderCaptionPreview();
+      renderPostImage();
     }
     [nameEl, hostEl, dateEl, timeEl, zoomEl, emergencyEl, customTitleEl].filter(Boolean).forEach(function (el) { el.addEventListener('input', renderEmergency); el.addEventListener('change', renderEmergency); });
     document.addEventListener('input', renderEmergency);
+    if (imgEl) imgEl.addEventListener('load', renderPostImage);
+
+    function setStatus(t) { document.getElementById('emergencyCopyStatus').textContent = t; }
     document.getElementById('btnEmergencyCopy').addEventListener('click', function () {
-      var btn = this, status = document.getElementById('emergencyCopyStatus'), msg = announcementText();
-      function done() { btn.textContent = 'Copied — paste as a separate message'; status.textContent = 'Post text copied — paste it as its own separate message so the links stay clickable.';
-        setTimeout(function () { btn.textContent = '2. Copy post text'; }, 2600); }
+      var btn = this, msg = announcementText();
+      function done() { btn.textContent = 'Caption copied'; setStatus('Caption copied. Paste it into WhatsApp\u2019s \u201cAdd a caption\u201d box under the picture, then send: it arrives as one post.');
+        setTimeout(function () { btn.textContent = '2. Copy caption'; }, 2600); }
       function fallback() { var ta = document.createElement('textarea'); ta.value = msg; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { status.textContent = msg; } ta.remove(); }
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { setStatus(msg); } ta.remove(); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(done).catch(fallback);
       else fallback();
     });
-
+    function postBlob(type, cb) {
+      loadPostSource(function () { drawPost().toBlob(cb, type, 0.92); });
+    }
     document.getElementById('btnEmergencyDownload').addEventListener('click', function () {
-      /* Final template 1600x885 (Emergency_Post_Overlay5 geometry):
-         padded dark border, plain double gold frame inset 46/70 visible
-         all sides, glowing image at 100,140 sized 1400x665, title
-         overlay high in the sky only. Hosted/date/time/links go in the
-         copied caption, never baked into the image. */
-      var W = 1600, H = 885;
-      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-      var ctx = cv.getContext('2d');
-      ctx.fillStyle = '#050a23'; ctx.fillRect(0, 0, W, H);
-      function finish() {
-        ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-        ctx.shadowColor = '#000'; ctx.shadowBlur = 4; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
-        function fit(text, maxSize) {
-          var size = maxSize;
-          do { ctx.font = 'italic 500 ' + size + 'px Georgia, "Times New Roman", serif'; size -= 2; }
-          while (ctx.measureText(text).width > W - 260 && size > 24);
-        }
-        var lines = titleLines(), y = 150;
-        lines.forEach(function (line) { fit(line, 58); ctx.fillText(line, W / 2, y); y += 84; });
-        ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-        ctx.strokeStyle = '#ffd782';
-        ctx.lineWidth = 14; ctx.strokeRect(46, 46, W - 92, H - 92);
-        ctx.lineWidth = 4; ctx.strokeRect(70, 70, W - 140, H - 140);
-        cv.toBlob(function (blob) {
-          var status = document.getElementById('emergencyCopyStatus');
-          function downloadImage() {
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob); a.download = 'Healing_Announcement.png';
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-            status.textContent = 'Announcement image downloaded. Post it first, then use step 2 for the separate text message.';
-          }
-          if (navigator.clipboard && window.ClipboardItem) {
-            navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
-              status.textContent = 'Announcement image copied. Paste/post it first, then use step 2 for the separate text message.';
-            }).catch(downloadImage);
-          } else downloadImage();
-        }, 'image/png');
+      var btn = this;
+      function downloadImage(blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'Healing_Sessions_Post.jpg';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        setStatus('Picture downloaded. Attach it in WhatsApp, then use step 2 for the caption.');
       }
-      var im = new Image();
-      im.onload = function () {
-        var dx = 100, dy = 140, dw = 1400, dh = 665;
-        var scale = Math.max(dw / im.naturalWidth, dh / im.naturalHeight);
-        var sw = dw / scale, sh = dh / scale;
-        ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, dx, dy, dw, dh);
-        finish();
-      };
-      im.onerror = finish;
-      im.src = imgEl && imgEl.src ? imgEl.src : HEALING_ROOM_IMG;
+      if (navigator.clipboard && window.ClipboardItem) {
+        /* Promise form keeps the click's permission while the picture is drawn (needed on iPhone/Safari). */
+        var p = new Promise(function (res) { postBlob('image/png', res); });
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': p })]).then(function () {
+          btn.textContent = 'Picture copied';
+          setStatus('Picture copied. In WhatsApp, click the message box and paste (Ctrl+V). Then click step 2 and paste the caption into \u201cAdd a caption\u201d.');
+          setTimeout(function () { btn.textContent = '1. Copy picture'; }, 2600);
+        }).catch(function () { postBlob('image/jpeg', downloadImage); });
+      } else postBlob('image/jpeg', downloadImage);
     });
+    var shareBtn = document.getElementById('btnWaShare');
+    try {
+      if (shareBtn && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })) shareBtn.hidden = false;
+    } catch (e) {}
+    var shareFile = null;
+    function prepareShareFile() { postBlob('image/jpeg', function (b) { shareFile = new File([b], 'Healing_Sessions_Post.jpg', { type: 'image/jpeg' }); }); }
+    if (shareBtn) {
+      shareBtn.addEventListener('pointerdown', prepareShareFile);
+      shareBtn.addEventListener('focus', prepareShareFile);
+      shareBtn.addEventListener('click', function () {
+        var text = announcementText();
+        function go(file) {
+          navigator.share({ files: [file], text: text }).then(function () { setStatus('Shared.'); })
+            .catch(function (e) { if (e && e.name !== 'AbortError') setStatus('Sharing did not work here. Use steps 1 and 2 instead.'); });
+        }
+        if (shareFile) go(shareFile);
+        else postBlob('image/jpeg', function (b) { go(new File([b], 'Healing_Sessions_Post.jpg', { type: 'image/jpeg' })); });
+      });
+    }
     renderEmergency();
     setTimeout(renderEmergency, 600);
   })();
