@@ -1733,6 +1733,45 @@
   #btnFirstTime { margin-top:10px; }
   body.no-device-selected #stage { height:100vh; height:100dvh; }
   body.no-device-selected #belowStageControls { display:none !important; }
+  /* Record meditation + checklist fixes (2026-12-21) */
+  #checklistSummary { background:transparent !important; color:#dfbc6d !important; border:0 !important;
+    text-align:center; font-size:22px; font-weight:900; margin:8px 0 12px; padding:0; cursor:default; }
+  #checklistSummary::after { content:none !important; }
+  .med-one button { min-height:54px; }
+  .med-top-row,.med-camera-row,.med-record-row,.med-preview-row,.med-seek-row,
+  .med-balance-labels,.med-confirm-row,.med-save-actions { margin-top:14px; }
+  .med-camera-row { gap:12px; grid-template-columns:1.45fr 1fr; }
+  .med-camera-switch { display:flex; align-items:stretch; gap:6px; background:#2b2b2b; border:1px solid #555;
+    border-radius:12px; padding:5px; box-sizing:border-box; }
+  .med-camera-label { display:flex; align-items:center; gap:6px; color:#fff; font-weight:800; font-size:16px; padding:0 4px; }
+  .med-camera-label .med-cam-icon { color:#bbb; margin:0; }
+  .med-camera-label .med-cam-icon.on { color:#ff1744; }
+  .med-camera-switch button { flex:1; min-height:48px; font-size:17px; font-weight:800; background:#444; color:#fff;
+    border:1px solid #777; border-radius:9px; }
+  .med-camera-switch button[aria-pressed="true"] { background:#fff; color:#000; border-color:#fff; }
+  #medCameraOn[aria-pressed="true"] { background:#ff1744; color:#fff; border-color:#ff8fa3; }
+  .med-monitor-note { color:#ddd; font-size:14px; line-height:1.4; margin-top:8px; }
+  #medCamCanvas,#medVideoPlayback { width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .med-preview-row { text-align:center; }
+  .med-preview-row button { width:min(68%,340px); min-height:54px; font-size:16px; font-weight:800; }
+  .med-trim-head { justify-content:flex-start; flex-wrap:wrap; }
+  .med-trim-head b { font-size:17px; }
+  .med-trim-hint { color:#ccc; font-size:14px; }
+  .med-trim-btns { gap:14px; margin-top:12px; }
+  .med-trim-btns button { min-height:60px; font-size:17px; font-weight:800; }
+  .med-confirm-row button { min-height:68px; padding:14px 8px; font-size:21px; font-weight:900;
+    background:#f58220 !important; color:#000 !important; border:2px solid #ffb066 !important; border-radius:12px; }
+  .med-confirm-row button:disabled { opacity:.55; }
+  .med-save-actions { gap:12px; }
+  .med-save-actions button { min-height:60px; font-size:16.5px; font-weight:800; }
+  #medAddTrack { background:#1e9e4a !important; color:#fff !important; border:2px solid #57c878 !important; }
+  #medAddTrack:disabled { opacity:.55; color:#fff !important; }
+  @media (max-width:520px){
+    .med-camera-row { grid-template-columns:1.35fr 1fr; gap:8px; }
+    .med-camera-label { font-size:15px; }
+    .med-preview-row button { width:72%; }
+  }
+
 </style>
 </head>
 <body class="no-device-selected">
@@ -1839,7 +1878,7 @@
     <button type="button" class="infobox" id="btnFirstTime" aria-expanded="false"><span>Set up and tutorials here</span><span class="toggle-sign" aria-hidden="true">+</span></button>
     <div class="firsttime-panel hidden" id="firstTimePanel">
       <div id="deviceSubmenus" class="hidden">
-      <details class="learn-sub" id="learnChecklist"><summary id="checklistSummary">Quick checklist for hosting</summary><div class="learn-sub-body">
+      <section id="learnChecklist"><h3 id="checklistSummary">Checklist for hosting</h3><div class="learn-sub-body">
     <div class="nested-section" id="checklistPanel">
       <p class="quick-intro" id="checklistIntro">Go through this, checking each box &mdash; then you&rsquo;re good to go.</p>
       <div class="quickcheck" id="quickChecklist">
@@ -1942,11 +1981,16 @@
         <input type="range" id="medSongSeek" min="0" max="1000" step="1" value="0" disabled aria-label="Song position: slide forward or back">
       </div>
       <div class="med-camera-row">
-        <button type="button" id="medCameraToggle" aria-pressed="false"><svg class="med-cam-icon" width="22" height="16" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="3" width="15" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8 L23 4.5 V13.5 L16 10 Z" fill="currentColor"/></svg>Camera off</button>
+        <div class="med-camera-switch" role="group" aria-label="Camera off or on">
+          <span class="med-camera-label"><svg class="med-cam-icon" id="medCamIcon" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="3" width="15" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8 L23 4.5 V13.5 L16 10 Z" fill="currentColor"/></svg>Camera</span>
+          <button type="button" id="medCameraOff" aria-pressed="true">Off</button>
+          <button type="button" id="medCameraOn" aria-pressed="false">On</button>
+        </div>
         <label class="med-blur-check"><input type="checkbox" id="medBgEffect"> Blur background</label>
       </div>
+      <div class="med-monitor-note">Earphones on: you will hear your own voice with the song while recording. Without earphones it can feed back.</div>
       <video id="medCamVideo" playsinline muted autoplay style="display:none"></video>
-      <canvas id="medCamCanvas" width="1280" height="720" aria-label="Front camera preview — this is how you will look"></canvas>
+      <canvas id="medCamCanvas" width="960" height="540" aria-label="Front camera preview — this is how you will look"></canvas>
       <video id="medVideoPlayback" playsinline muted aria-label="Your recorded video meditation"></video>
       <div class="med-record-row">
         <button type="button" id="medRecord">&#9679; Record</button>
@@ -1959,21 +2003,21 @@
         <input type="range" id="medSeek" min="0" max="1000" step="1" value="0" disabled aria-label="Preview position: slide forward or back">
       </div>
       <div class="med-trim-row" id="medTrimRow">
-        <div class="med-trim-head"><b>Trim / fade at preview point</b><span id="medTrimCounter" aria-live="polite">00:00</span></div>
-        <input type="range" id="medTrimEnd" min="5" max="1000" step="1" value="1000" aria-label="Trim the end of the recording">
+        <div class="med-trim-head"><b>End at</b><span id="medTrimCounter" aria-live="polite">00:00</span><span class="med-trim-hint">play preview, tap Fade or Cut</span></div>
+        <input type="range" id="medTrimEnd" min="5" max="1000" step="1" value="1000" aria-label="Trim the end of the recording" style="display:none">
         <div class="med-trim-btns">
           <button type="button" id="medFadeOutHere">Fade</button>
-          <button type="button" id="medCutHere">Cut</button>
           <button type="button" id="medFadeOutClear">Clear</button>
+          <button type="button" id="medCutHere">Cut</button>
         </div>
-        <div id="medTrimLabel" style="margin-top:5px;">Full recording</div>
-        <div id="medFadeOutLabel" style="margin-top:2px;"></div>
+        <div id="medTrimLabel" style="margin-top:8px;">Full recording</div>
+        <div id="medFadeOutLabel" style="display:none"></div>
       </div>
       <div class="med-balance-labels" aria-hidden="true"><span>More music</span><span>More voice</span></div>
       <div class="med-balance-row">
-        <input type="range" id="medBalance" min="0" max="100" step="1" value="75" aria-label="Voice and music mix: voice and music percentages always add up to 100 percent">
+        <input type="range" id="medBalance" min="0" max="100" step="1" value="50" aria-label="Voice and music mix: voice and music percentages always add up to 100 percent">
       </div>
-      <div class="med-balance-val" id="medBalanceVal">Voice 75% / Music 25%</div>
+      <div class="med-balance-val" id="medBalanceVal">Voice 50% / Music 50%</div>
       <div id="medStatus" role="status">Upload a song or video if you wish, then press <b>Record</b>.</div>
       <div class="med-confirm-row">
         <button type="button" id="medConfirmMix" disabled>Confirm mix</button>
@@ -2002,6 +2046,7 @@
           <li><b>Keep it:</b> <b>Confirm mix</b> &rarr; <b>Save to device</b> for future use, or <b>Add to tonight&rsquo;s playlist</b> &mdash; hosted one time from this browser. Save before <b>Re-record</b>.</li>
         </ol>
         <p><b>Blur:</b> softens edges only &mdash; not green-screen. Sit centred, well lit.</p>
+        <p><b>Hear yourself:</b> wear <b>earphones</b> &mdash; your voice plays in your ears with the song while you record. On speakers it can feed back and echo.</p>
         <p><b>Camera save:</b> plays through once while preparing &mdash; 10 min takes ~10 min.</p>
       </div></details>
       <audio id="medPlayback" preload="metadata" aria-label="Your recorded voice" style="display:none"></audio>
@@ -2332,7 +2377,7 @@
 <button type="button" id="btnChecklistComplete">Close checklist</button>
       <div id="checklistCompleteStatus" role="status"></div>
     </div>
-</div></details>
+</div></section>
       </div>
     </div>
   </div>
@@ -2927,7 +2972,15 @@ Tap Return — your script begins.</textarea>
     ramp(d.gain, vol, rampSecs || 0);
   }
   function stopDeck(d) { d.el.pause(); ramp(d.gain, 0, 0); }
+  function ytVideoPlaying() {
+    if (typeof currentYt !== 'function') return false;
+    var cur = currentYt();
+    if (!cur) return false;
+    var fr = document.querySelector('#' + cur.layerId + ' .ytbox iframe');
+    return !!(fr && fr.getAttribute('src'));
+  }
   function playSelected() {
+    if (ytVideoPlaying()) return;
     if (!tracks.length) { pendingSlot = 0; document.getElementById('fileTrack').click(); return; }
     ensureAudio(); clearTimers(); transPreviewActive = false; transPreviewIdx = -1; resetTransPreviewButtons();
     if (!currentObj) currentObj = tracks[0];
@@ -2946,6 +2999,7 @@ Tap Return — your script begins.</textarea>
     later(function () { d.el.pause(); }, fadeSecs * 1000 + 60);
   }
   function goNext() {
+    if (ytVideoPlaying()) return;
     var i = curIdx();
     if (!tracks.length) { pendingSlot = 0; document.getElementById('fileTrack').click(); return; }
     var dcur = deck();
@@ -3293,6 +3347,10 @@ Tap Return — your script begins.</textarea>
     var id = '';
     try {
       if (storiesPlayer && storiesPlayer.getVideoData) id = storiesPlayer.getVideoData().video_id || '';
+      if (!id && storiesPlayer && storiesPlayer.getPlaylist && storiesPlayer.getPlaylistIndex) {
+        var pl = storiesPlayer.getPlaylist() || [];
+        id = pl[storiesPlayer.getPlaylistIndex()] || '';
+      }
       if (!id && storiesPlayer && storiesPlayer.getVideoUrl) {
         var m = String(storiesPlayer.getVideoUrl()).match(/[?&]v=([\w-]{6,})/);
         if (m) id = m[1];
@@ -3656,6 +3714,7 @@ Tap Return — your script begins.</textarea>
     });
   }
   function togglePlayStop() {
+    if (typeof currentYt === 'function' && currentYt()) { toggleCurrentYt(); return; }
     if (anyPlaying()) { stopAll(); renderList(); return; }
     playSelected();
   }
@@ -3717,58 +3776,81 @@ Tap Return — your script begins.</textarea>
       var iv = setInterval(function () { if (attach() || ++tries > 40) clearInterval(iv); }, 300);
     }
   }
+  // A YouTube page never autoplays and never shares sound with a song:
+  // entering it stops the song and shows the thumbnail + Play button;
+  // the presenter introduces it, then presses Play (the video's own Play
+  // button, or the main Play control) to start it. Leaving stops it.
+  function stopSongForVideo(instant) {
+    if (!anyPlaying()) return;
+    if (instant || !ctx) { stopAll(); renderList(); return; }
+    // Smooth fade on shifting to a YouTube page (the video is not playing
+    // yet, so the song can fade under the introduction). Pressing Play
+    // during the fade cuts the remainder instantly — never both together.
+    clearTimers();
+    decks.forEach(function (d) { if (d.el.src && !d.el.paused) ramp(d.gain, 0, fadeSecs); });
+    later(function () {
+      decks.forEach(function (d) { d.el.pause(); try { d.el.currentTime = 0; } catch (e) {} });
+      renderList();
+    }, fadeSecs * 1000 + 60);
+  }
+  function ytLayerReset(layerId) {
+    var layer = document.getElementById(layerId);
+    if (!layer) return;
+    var fr = layer.querySelector('.ytbox iframe');
+    if (fr && fr.getAttribute('src')) { fr.removeAttribute('src'); fr.__ytWatched = false; }
+    if (fr) fr.style.display = 'none';
+    var btn = layer.querySelector('.ytplay');
+    if (btn) btn.style.display = 'block';
+  }
+  function ytLayerStart(layerId, ytId) {
+    if (!ytId) return;
+    stopSongForVideo(true);
+    var layer = document.getElementById(layerId);
+    if (!layer) return;
+    if (!CAN_EMBED) { window.open('https://www.youtube.com/watch?v=' + ytId, '_blank'); return; }
+    var fr = layer.querySelector('.ytbox iframe');
+    var btn = layer.querySelector('.ytplay');
+    if (btn) btn.style.display = 'none';
+    fr.style.display = 'block';
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
+    ytStopAtEnd(fr);
+  }
+  function currentYt() {
+    if (scene === 'story' && window.storyYtId) return { layerId: 'layerStory', ytId: window.storyYtId };
+    var m = /^t([123])$/.exec(scene || '');
+    if (m && teach[+m[1]] && teach[+m[1]].type === 'yt') return { layerId: 'layerT' + m[1], ytId: teach[+m[1]].ytId };
+    return null;
+  }
+  function toggleCurrentYt() {
+    var cur = currentYt();
+    if (!cur) return;
+    var fr = document.querySelector('#' + cur.layerId + ' .ytbox iframe');
+    if (CAN_EMBED && fr && fr.getAttribute('src')) ytLayerReset(cur.layerId);
+    else ytLayerStart(cur.layerId, cur.ytId);
+  }
   function showScene(id) {
     var prev = scene; scene = id;
     ORDER.forEach(function (k) {
       document.getElementById(LAYERS[k]).classList.toggle('on', k === id);
     });
-    // stop any teaching video we are leaving; start the one we are entering
+    // Entering any video page stops the song first — never both together.
+    var enteringYt = (id === 'story' && !!window.storyYtId) ||
+      [1,2,3].some(function (n) { return id === 't' + n && teach[n].type === 'yt'; });
+    var enteringLocalVideo = [1,2,3].some(function (n) { return id === 't' + n && teach[n].type === 'video'; });
+    if (prev !== id && enteringYt) stopSongForVideo(false);
+    else if (prev !== id && enteringLocalVideo) stopSongForVideo(true);
+    // Local teaching videos: play on entry, pause on leaving.
     [1,2,3].forEach(function (n) {
       var vid = document.getElementById('layerT' + n).querySelector('.teachvideo');
       if (id === 't' + n) { if (teach[n].type === 'video') { var p = vid.play(); if (p) p.catch(function(){}); } }
       else if (!vid.paused) vid.pause();
     });
-    // YouTube cannot embed into a page opened from disk (Error 153: no Referer).
-    // Hosted at a web address it plays in the gold frame; from a local file it
-    // opens in a new tab when the show reaches it.
+    // YouTube teaching/story: thumbnail + Play button on entry (no autoplay,
+    // no auto-opened tab from a local file); leaving stops the video.
     [1,2,3].forEach(function (n) {
-      var t = teach[n];
-      var fr = document.getElementById('layerT' + n).querySelector('.ytbox iframe');
-      if (t.type !== 'yt') return;
-      if (CAN_EMBED) {
-        if (id === 't' + n && !fr.getAttribute('src')) {
-          fr.style.display = 'block';
-          fr.src = 'https://www.youtube-nocookie.com/embed/' + t.ytId + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
-          ytStopAtEnd(fr);
-        }
-        if (id !== 't' + n && fr.getAttribute('src')) { fr.removeAttribute('src'); fr.__ytWatched = false; fr.style.display = 'none'; }
-      } else if (id === 't' + n && prev !== id) {
-        var now = Date.now();
-        if (!t.lastOpen || now - t.lastOpen > 3000) {
-          t.lastOpen = now;
-          window.open('https://www.youtube.com/watch?v=' + t.ytId, '_blank');
-        }
-      }
+      if (id !== 't' + n || prev !== id) ytLayerReset('layerT' + n);
     });
-    // Story of change: its own scene, after teaching, before healees.
-    (function () {
-      var fr = document.querySelector('#layerStory .ytbox iframe');
-      if (!fr || !window.storyYtId) return;
-      if (CAN_EMBED) {
-        if (id === 'story' && !fr.getAttribute('src')) {
-          fr.style.display = 'block';
-          fr.src = 'https://www.youtube-nocookie.com/embed/' + window.storyYtId + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
-          ytStopAtEnd(fr);
-        }
-        if (id !== 'story' && fr.getAttribute('src')) { fr.removeAttribute('src'); fr.__ytWatched = false; fr.style.display = 'none'; }
-      } else if (id === 'story' && prev !== id) {
-        var now = Date.now();
-        if (!window.__storyLastOpen || now - window.__storyLastOpen > 3000) {
-          window.__storyLastOpen = now;
-          window.open('https://www.youtube.com/watch?v=' + window.storyYtId, '_blank');
-        }
-      }
-    })();
+    if (id !== 'story' || prev !== id) ytLayerReset('layerStory');
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
   }
   function nextImage() {
@@ -3835,6 +3917,7 @@ Tap Return — your script begins.</textarea>
     currentObj = tracks[0] || null;
     playedTracks = [];
     document.querySelectorAll('.teachvideo').forEach(function (v) { v.pause(); try { v.currentTime = 0; } catch (e) {} });
+    ['layerT1', 'layerT2', 'layerT3', 'layerStory'].forEach(ytLayerReset);
     healeePage = 0;
     renderFaces();
     showScene('opening');
@@ -4730,13 +4813,12 @@ Tap Return — your script begins.</textarea>
       var guide = document.getElementById('deviceGuideBody');
       if (guide) guide.innerHTML = '<ol class="device-guide-list"><li>' + info.guide.join('</li><li>') + '</li></ol>';
       var learnChecklist = document.getElementById('learnChecklist');
-      if (learnChecklist) learnChecklist.open = true;
       var dndInfo = document.getElementById('quickDndInfo');
       if (dndInfo) dndInfo.innerHTML = info.dnd;
       applyDeviceChecklist(device, info);
       if (selected.length === 2) {
         var checklistSummary = document.getElementById('checklistSummary');
-        if (checklistSummary) checklistSummary.textContent = labels.join(' + ') + ' dual-hosting checklist';
+        if (checklistSummary) checklistSummary.textContent = 'Checklist for ' + labels.join(' + ') + ' dual hosting';
         var checklistIntro = document.getElementById('checklistIntro');
         if (checklistIntro) checklistIntro.innerHTML = 'Your <b>dual-hosting</b> checklist for <b>' + labels.join(' + ') + '</b>. Go through this, checking each box &mdash; then you&rsquo;re good to go.';
       }
@@ -4827,11 +4909,8 @@ Tap Return — your script begins.</textarea>
     if (completeBtn) completeBtn.addEventListener('click', function () {
       var status = document.getElementById('checklistCompleteStatus');
       if (status) status.textContent = '';
-      var checklist = document.getElementById('learnChecklist');
-      if (checklist) {
-        checklist.open = false;
-        checklist.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      /* No inner checklist bar to close: the Set up bar owns closing. */
+      closePanel();
     });
     deviceButtons.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -5175,6 +5254,9 @@ Tap Return — your script begins.</textarea>
     el.className = 'teachtext col-' + (t.color === 'black' ? 'purple' : t.color === 'blue' ? 'navy' : t.color) + (t.text ? ' shown' : '');
   }
   function applyTeaching(n) {
+    /* Choosing a new video replaces the old one everywhere at once:
+       clear any loaded iframe so the old video can never show or play. */
+    ytLayerReset('layerT' + n);
     var layer = document.getElementById('layerT' + n);
     var bg = layer.querySelector('.scenebg'), vid = layer.querySelector('.teachvideo'),
         yt = layer.querySelector('.teachyt'), lab = layer.querySelector('.teachlabel');
@@ -5187,12 +5269,9 @@ Tap Return — your script begins.</textarea>
       yt.style.display = 'flex';
       yt.querySelector('img.thumb').src = 'https://i.ytimg.com/vi/' + t.ytId + '/hqdefault.jpg';
       var playBtn = yt.querySelector('.ytplay'), note = yt.querySelector('.ytnote');
-      playBtn.style.display = CAN_EMBED ? 'none' : 'block';
+      playBtn.style.display = 'block';
       note.style.display = CAN_EMBED ? 'none' : 'block';
-      playBtn.onclick = function () {
-        t.lastOpen = Date.now();
-        window.open('https://www.youtube.com/watch?v=' + t.ytId, '_blank');
-      };
+      playBtn.onclick = function () { ytLayerStart('layerT' + n, t.ytId); };
     }
     else lab.style.display = 'flex';
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
@@ -5200,6 +5279,9 @@ Tap Return — your script begins.</textarea>
   window.applyStory = function () {
     var layer = document.getElementById('layerStory');
     if (!layer) return;
+    /* Choose this video takes effect immediately, no Preview needed:
+       clear any loaded iframe so the old story can never show or play. */
+    ytLayerReset('layerStory');
     var bg = layer.querySelector('.scenebg'), yt = layer.querySelector('.teachyt');
     var healeeBg = document.getElementById('bgHealees');
     bg.style.backgroundImage = (healeeBg && healeeBg.style.backgroundImage) || ('url("' + DEFAULT_HEALEES + '")');
@@ -5207,12 +5289,9 @@ Tap Return — your script begins.</textarea>
     if (window.storyYtId) {
       yt.querySelector('img.thumb').src = 'https://i.ytimg.com/vi/' + window.storyYtId + '/hqdefault.jpg';
       var playBtn = yt.querySelector('.ytplay'), note = yt.querySelector('.ytnote');
-      playBtn.style.display = CAN_EMBED ? 'none' : 'block';
+      playBtn.style.display = 'block';
       note.style.display = CAN_EMBED ? 'none' : 'block';
-      playBtn.onclick = function () {
-        window.__storyLastOpen = Date.now();
-        window.open('https://www.youtube.com/watch?v=' + window.storyYtId, '_blank');
-      };
+      playBtn.onclick = function () { ytLayerStart('layerStory', window.storyYtId); };
     }
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
   };
@@ -5255,9 +5334,11 @@ Tap Return — your script begins.</textarea>
         }
         fi.value = '';
       });
-      url.addEventListener('change', function () {
-        var m = url.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
-        if (m) { teach[n] = { type: 'yt', url: null, ytId: m[1] }; teachNames[n] = ''; deleteFile('teach' + n); ln.textContent = '\u2713 YouTube video loaded'; ln.classList.add('on'); applyTeaching(n); }
+      ['input', 'change'].forEach(function (ev) {
+        url.addEventListener(ev, function () {
+          var m = url.value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);
+          if (m && !(teach[n].type === 'yt' && teach[n].ytId === m[1])) { teach[n] = { type: 'yt', url: null, ytId: m[1] }; teachNames[n] = ''; deleteFile('teach' + n); ln.textContent = '\u2713 YouTube video loaded'; ln.classList.add('on'); applyTeaching(n); }
+        });
       });
       d.querySelector('.teachwords').addEventListener('input', function () {
         teachText[n].text = this.value; renderTeachText(n);
@@ -5983,7 +6064,7 @@ Tap Return — your script begins.</textarea>
      Condensed one-screen recorder. Voice and music are kept as separate
      stems until saving, so the balance slider can be adjusted live while
      previewing and the saved meditation uses the balance finally chosen.
-     The microphone is never sent to the speakers (no feedback). */
+     Voice monitor plays only while recording; earphones prevent feedback. */
   (function () {
     var sec = document.getElementById('meditationSection');
     if (!sec) return;
@@ -5991,13 +6072,13 @@ Tap Return — your script begins.</textarea>
     ['medMusicBtn','medMusicFile','medMusicPreview','medSongSeek','medBalance','medBalanceVal',
      'medElapsed','medRecord','medFade','medStatus','medListen',
      'medSeek','medPlayback','medConfirmMix','medDownload',
-     'medAddTrack','medSaveStatus','medCameraToggle','medBgEffect',
+     'medAddTrack','medSaveStatus','medCameraOff','medCameraOn','medCamIcon','medBgEffect',
      'medCamVideo','medCamCanvas','medVideoPlayback','medTrimRow','medTrimEnd',
      'medTrimLabel','medFadeOutHere','medCutHere','medFadeOutClear','medFadeOutLabel','medTrimCounter']
       .forEach(function (id) { els[id] = document.getElementById(id); });
 
     var musicFile = null, musicUrl = '', musicDuration = 0;
-    var medCtx = null, musicGain = null, voiceGain = null, destNode = null, micSrc = null;
+    var medCtx = null, musicGain = null, voiceGain = null, monitorGain = null, destNode = null, micSrc = null;
     var micStream = null, recorder = null, chunks = [], recMime = '';
     var recording = false, counting = false, countTimer = null, countValue = 0;
     var faded = false, fadeEvents = [];
@@ -6021,7 +6102,7 @@ Tap Return — your script begins.</textarea>
     /* Mix slider: 0 = 100% song, 100 = 100% voice. While recording the
        song and voice are both full volume; this mix is chosen in preview
        and used in the final rendered file. */
-    function voicePct() { return Math.round(clampNum(els.medBalance.value, 0, 100, 75)); }
+    function voicePct() { return Math.round(clampNum(els.medBalance.value, 0, 100, 50)); }
     function musicPct() { return 100 - voicePct(); }
     function voiceVol() { return voicePct() / 100; }
     function musicVol() { return musicPct() / 100; }
@@ -6074,11 +6155,12 @@ Tap Return — your script begins.</textarea>
       els.medConfirmMix.textContent = mixConfirmed ? '\u2713 Mix confirmed' : 'Confirm mix';
       els.medDownload.disabled = !voiceBlob || !mixConfirmed || recording || counting || rendering;
       els.medAddTrack.disabled = !voiceBlob || !mixConfirmed || recording || counting || rendering;
-      els.medCameraToggle.disabled = recording || counting || rendering;
+      els.medCameraOff.disabled = recording || counting || rendering;
+      els.medCameraOn.disabled = recording || counting || rendering;
       els.medBgEffect.disabled = recording || counting || rendering;
-      els.medCameraToggle.innerHTML = '<svg class="med-cam-icon" width="22" height="16" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="3" width="15" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8 L23 4.5 V13.5 L16 10 Z" fill="currentColor"/></svg>' + (cameraOn ? 'Camera on' : 'Camera off');
-      els.medCameraToggle.classList.toggle('on', cameraOn);
-      els.medCameraToggle.setAttribute('aria-pressed', cameraOn ? 'true' : 'false');
+      els.medCameraOff.setAttribute('aria-pressed', cameraOn ? 'false' : 'true');
+      els.medCameraOn.setAttribute('aria-pressed', cameraOn ? 'true' : 'false');
+      if (els.medCamIcon) els.medCamIcon.classList.toggle('on', cameraOn);
     }
     function updateClock() {
       els.medElapsed.textContent = counting ? String(countValue) : fmt(elapsedSecs());
@@ -6098,14 +6180,17 @@ Tap Return — your script begins.</textarea>
       if (medCtx) { if (medCtx.state === 'suspended') medCtx.resume(); return; }
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      medCtx = new AC();
+      medCtx = new AC({ latencyHint: 'interactive' });
       destNode = medCtx.createMediaStreamDestination();
       musicGain = medCtx.createGain();
       musicGain.gain.value = 1;
       musicGain.connect(medCtx.destination); /* host hears music; it is not baked into the voice stem */
       voiceGain = medCtx.createGain();
       voiceGain.gain.value = 1;
-      voiceGain.connect(destNode);           /* voice stem only, never to speakers */
+      voiceGain.connect(destNode);           /* voice stem for the recording */
+      monitorGain = medCtx.createGain();
+      monitorGain.gain.value = 0;
+      monitorGain.connect(medCtx.destination); /* earphone monitor, on only while recording */
       var srcNode = medCtx.createMediaElementSource(els.medMusicPreview);
       srcNode.connect(musicGain);
       els.medMusicPreview.addEventListener('ended', function () {
@@ -6118,36 +6203,33 @@ Tap Return — your script begins.</textarea>
     }
 
     /* ----- front camera + background effect ----- */
+    var blurCanvas = document.createElement('canvas'); blurCanvas.width = 320; blurCanvas.height = 180;
     function drawCameraFrame() {
       var v = els.medCamVideo, c = els.medCamCanvas, ctx = c.getContext('2d');
       if (!v.videoWidth) return;
       var W = c.width, H = c.height;
-      var scale = Math.min(W / v.videoWidth, H / v.videoHeight); /* fit whole frame: widest view, no crop-zoom */
+      /* Landscape frame always, filled even from a portrait phone feed. */
+      var scale = Math.max(W / v.videoWidth, H / v.videoHeight);
       var dw = v.videoWidth * scale, dh = v.videoHeight * scale;
-      var dx = (W - dw) / 2, dy = (H - dh) / 2;
-      var effect = els.medBgEffect.checked ? 'blur' : 'none';
+      var dx = (W - dw) / 2, dy = (H - dh) * 0.28;
       ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      if (!els.medBgEffect.checked) { ctx.drawImage(v, dx, dy, dw, dh); return; }
+      /* Strong blur computed small (320x180) then scaled up: no freeze. */
+      var bctx = blurCanvas.getContext('2d');
+      bctx.filter = 'blur(14px) brightness(.82)';
+      bctx.drawImage(v, -18, -18, 356, 216);
+      bctx.filter = 'none';
+      ctx.drawImage(blurCanvas, 0, 0, W, H);
       ctx.save();
-      if (effect === 'blur') {
-        ctx.filter = 'blur(22px) brightness(.85)';
-        ctx.drawImage(v, dx - 30, dy - 30, dw + 60, dh + 60);
-        ctx.filter = 'none';
-      }
-      if (effect === 'none') {
-        ctx.drawImage(v, dx, dy, dw, dh);
-      } else {
-        /* Simple honest effect: sharp centred ellipse (you), treated edges.
-           Not true person segmentation — see More info. */
-        ctx.beginPath();
-        ctx.ellipse(W / 2, H * .54, W * .30, H * .52, 0, 0, 7);
-        ctx.clip();
-        ctx.drawImage(v, dx, dy, dw, dh);
-      }
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H * .54, W * .31, H * .54, 0, 0, 7);
+      ctx.clip();
+      ctx.drawImage(v, dx, dy, dw, dh);
       ctx.restore();
     }
     function startCameraDraw() {
       stopCameraDraw();
-      camDrawTimer = setInterval(drawCameraFrame, 1000 / 30);
+      camDrawTimer = setInterval(drawCameraFrame, els.medBgEffect.checked ? 1000 / 15 : 1000 / 24);
       drawCameraFrame();
     }
     function stopCameraDraw() {
@@ -6159,14 +6241,16 @@ Tap Return — your script begins.</textarea>
       els.medCamVideo.srcObject = null;
       els.medCamCanvas.classList.remove('show');
     }
-    els.medCameraToggle.addEventListener('click', function () {
+    els.medCameraOff.addEventListener('click', function () {
       if (cameraOn) {
         cameraOn = false;
         stopCamera();
         status('Camera off — audio meditation, exactly as before.');
         updateButtons();
-        return;
       }
+    });
+    els.medCameraOn.addEventListener('click', function () {
+      if (cameraOn) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         status('This browser cannot use the camera here. Open this program in Chrome (or a recent Safari) from its web link.');
         return;
@@ -6190,16 +6274,17 @@ Tap Return — your script begins.</textarea>
           els.medCamCanvas.classList.add('show');
           els.medVideoPlayback.classList.remove('show');
           startCameraDraw();
-          status('Camera on — this is how you will look. Hold the phone steady, then press Record.');
+          status('Camera on — you should see yourself above, in a landscape frame. Hold the phone steady, then press Record.');
+          try { els.medCamCanvas.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e) {}
           updateButtons();
         })
         .catch(function () {
           cameraOn = false;
-          status('Camera permission was not given, so the camera stays off. Allow the camera for this page, then tap Camera off again.');
+          status('Camera permission was not given, so the camera stays off. Allow the camera for this page, then tap Camera On again.');
           updateButtons();
         });
     });
-    els.medBgEffect.addEventListener('change', function () { drawCameraFrame(); });
+    els.medBgEffect.addEventListener('change', function () { if (cameraOn) startCameraDraw(); else drawCameraFrame(); });
 
     /* ----- music upload ----- */
     els.medMusicBtn.addEventListener('click', function () { els.medMusicFile.click(); });
@@ -6287,7 +6372,7 @@ Tap Return — your script begins.</textarea>
       var recStream = destNode.stream;
       if (recordedWithCamera) {
         drawCameraFrame();
-        var canvasStream = els.medCamCanvas.captureStream(30);
+        var canvasStream = els.medCamCanvas.captureStream(24);
         recStream = new MediaStream(canvasStream.getVideoTracks().concat(destNode.stream.getAudioTracks()));
         recMime = pickVideoMime();
       } else {
@@ -6310,6 +6395,7 @@ Tap Return — your script begins.</textarea>
         : (musicUrl ? '● Recording — speak over the music. Press Fade to conclude earlier.' : '● Recording your voice (no music chosen).'));
     }
     function releaseMic() {
+      if (monitorGain && medCtx) monitorGain.gain.setTargetAtTime(0, medCtx.currentTime, 0.02);
       if (micSrc) { try { micSrc.disconnect(); } catch (e) {} micSrc = null; }
       if (micStream) { micStream.getTracks().forEach(function (tr) { tr.stop(); }); micStream = null; }
     }
@@ -6337,10 +6423,15 @@ Tap Return — your script begins.</textarea>
           if (medCtx.state === 'suspended') medCtx.resume();
           micSrc = medCtx.createMediaStreamSource(stream);
           micSrc.connect(voiceGain);
+          if (monitorGain) {
+            micSrc.connect(monitorGain);
+            monitorGain.gain.cancelScheduledValues(medCtx.currentTime);
+            monitorGain.gain.setTargetAtTime(0.85, medCtx.currentTime, 0.03);
+          }
           counting = true;
           countValue = 3;
           updateClock(); updateButtons();
-          status('Silent countdown — get comfortable. Recording and music start together at zero.');
+          status('Silent countdown — earphones on, you can hear your voice. Recording and music start together at zero.');
           countTimer = setInterval(function () {
             countValue -= 1;
             if (countValue > 0) { updateClock(); return; }
@@ -6427,12 +6518,10 @@ Tap Return — your script begins.</textarea>
 
     function updateTrimLabels() {
       var full = finalElapsed || previewDuration();
-      els.medTrimLabel.textContent = (full && trimEnd < full - 0.5)
+      els.medTrimLabel.textContent = ((full && trimEnd < full - 0.5)
         ? 'Cut: ends at ' + fmt(trimEnd) + ' (from ' + fmt(full) + ')'
-        : 'Full recording (' + fmt(full) + ')';
-      els.medFadeOutLabel.textContent = fadeOutAt == null
-        ? 'No fade set.'
-        : 'Fade from ' + fmt(fadeOutAt) + ' (3 seconds).';
+        : 'Full recording (' + fmt(full) + ')') +
+        (fadeOutAt == null ? ' \u00b7 no fade' : ' \u00b7 fade from ' + fmt(fadeOutAt));
     }
     els.medTrimEnd.addEventListener('input', function () {
       var full = finalElapsed || previewDuration();
