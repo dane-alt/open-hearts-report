@@ -618,25 +618,25 @@
   .zoomguide li { margin:7px 0; }
   .zoomguide .pace { background:#242424; border-left:4px solid #dfbc6d; border-radius:8px;
     padding:11px 14px; margin:12px 0; line-height:1.6; }
-  .zoomguide .mock { background:#111; border:1.5px solid #777; border-radius:12px;
+  :is(.zoomguide, .moreinfo-body) .mock { background:#111; border:1.5px solid #777; border-radius:12px;
     padding:14px; margin:14px 0; }
-  .zoomguide .mock-title { font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+  :is(.zoomguide, .moreinfo-body) .mock-title { font-size:13px; letter-spacing:.08em; text-transform:uppercase;
     color:#aaa; margin-bottom:10px; }
-  .zoomguide .mockbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  :is(.zoomguide, .moreinfo-body) .mockbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
     background:#2b2b2b; border:1px solid #555; border-radius:10px; padding:10px; }
-  .zoomguide .mockbtn { display:inline-block; background:#3a3a3a; color:#fff; border:1px solid #888;
+  :is(.zoomguide, .moreinfo-body) .mockbtn { display:inline-block; background:#3a3a3a; color:#fff; border:1px solid #888;
     border-radius:8px; padding:8px 11px; font-size:14.5px; line-height:1.25; text-align:center; }
-  .zoomguide .mockbtn.hot { border:3px solid #dfbc6d; color:#fff; font-weight:bold; }
-  .zoomguide .mockbtn.green { background:#1f7a3d; border-color:#35b35f; font-weight:bold; }
-  .zoomguide .mockbtn.red { background:#8f2626; border-color:#d66; }
-  .zoomguide .mockmenu { max-width:430px; background:#242424; border:1.5px solid #888;
+  :is(.zoomguide, .moreinfo-body) .mockbtn.hot { border:3px solid #dfbc6d; color:#fff; font-weight:bold; }
+  :is(.zoomguide, .moreinfo-body) .mockbtn.green { background:#1f7a3d; border-color:#35b35f; font-weight:bold; }
+  :is(.zoomguide, .moreinfo-body) .mockbtn.red { background:#8f2626; border-color:#d66; }
+  :is(.zoomguide, .moreinfo-body) .mockmenu { max-width:430px; background:#242424; border:1.5px solid #888;
     border-radius:10px; overflow:hidden; }
-  .zoomguide .mockmenu div { padding:11px 14px; border-bottom:1px solid #444; }
-  .zoomguide .mockmenu div:last-child { border-bottom:none; }
-  .zoomguide .mockmenu .hotrow { outline:3px solid #dfbc6d; outline-offset:-3px; font-weight:bold; }
-  .zoomguide .mockcheck { display:flex; gap:11px; align-items:center; background:#242424;
+  :is(.zoomguide, .moreinfo-body) .mockmenu div { padding:11px 14px; border-bottom:1px solid #444; }
+  :is(.zoomguide, .moreinfo-body) .mockmenu div:last-child { border-bottom:none; }
+  :is(.zoomguide, .moreinfo-body) .mockmenu .hotrow { outline:3px solid #dfbc6d; outline-offset:-3px; font-weight:bold; }
+  :is(.zoomguide, .moreinfo-body) .mockcheck { display:flex; gap:11px; align-items:center; background:#242424;
     border:3px solid #dfbc6d; border-radius:10px; padding:13px 14px; font-size:17px; }
-  .zoomguide .mockcheck .box { width:27px; height:27px; flex:0 0 auto; border:2.5px solid #fff;
+  :is(.zoomguide, .moreinfo-body) .mockcheck .box { width:27px; height:27px; flex:0 0 auto; border:2.5px solid #fff;
     border-radius:5px; display:flex; align-items:center; justify-content:center;
     color:#7ee08f; font-size:23px; font-weight:bold; line-height:1; }
   .zoomguide .screenmock { border:2px solid #777; border-radius:10px; overflow:hidden; background:#000; }
@@ -651,7 +651,7 @@
   @media (max-width:760px) {
     .zoomguide { padding:15px 13px 6px; }
     .zoomguide .twocol { grid-template-columns:1fr; }
-    .zoomguide .mockbtn { font-size:13.5px; padding:8px 9px; }
+    :is(.zoomguide, .moreinfo-body) .mockbtn { font-size:13.5px; padding:8px 9px; }
   }
   /* ---------- MANAGING SOUND GUIDE (2026-12-17 night) ---------- */
   #btnSoundGuide { font-size:18px; padding:15px 16px; margin-top:14px; }
@@ -2035,6 +2035,33 @@
   .moreinfo-body li,.learn-sub-body li,.adminguide li,.bottombox li,.step-more li{margin:0 0 10px;line-height:1.45}
   .moreinfo-body li:last-child,.learn-sub-body li:last-child,.adminguide li:last-child,.bottombox li:last-child{margin-bottom:0}
   @supports (-webkit-touch-callout:none){ input:not([type=range]):not([type=checkbox]),textarea,select{font-size:max(16px,1em) !important} }
+  .otherdev { margin:4px 0 12px; } .otherdev > summary { cursor:pointer; color:#dfbc6d; font-weight:700; padding:8px 0; }
+  .optional-item .otherdev > summary { color:#7a3d00; }
+  .phone-hosting .forComputer, .laptop-hosting .forPhone { display:none !important; }
+  /* Dane, 06:26: the song volume sits half a centimeter lower, clear of the buttons, with one small white line under it */
+  #belowStageControls #masterVolWrap { padding-top:43px; }
+  body.laptop-hosting { --below:259px; }
+  @media (max-width:1100px) { body.laptop-hosting { --below:285px; } }
+  @media (max-width:900px) { body.laptop-hosting { --below:309px; } }
+  body.laptop-hosting.script-on { --below:322px; }
+  @media (max-width:900px) { body.laptop-hosting.script-on { --below:376px; } }
+  #belowStageControls #volHelp, #stripMiniBarSlot #volHelp { color:#fff; font-size:15px; }
+  /* Dane, 06:29 and 06:31: one computer, full screen: one row on the lower part of the picture, a small gray volume to the right of Reset */
+  body.fs-computer #stage #miniBar { flex-wrap:nowrap; max-width:99%; gap:6px; }
+  body.fs-computer #stage #miniBar::after { display:none; }
+  body.fs-computer #stage #miniBar button { width:min(126px, calc((100vw - 300px) / 7)) !important; font-size:clamp(11px, 1.12vw, 14.5px) !important; }
+  body.fs-computer #stage #masterVolWrap { display:flex !important; flex:0 0 auto; align-items:center !important; gap:7px; padding:0 0 0 10px; font-size:13px !important; line-height:20px; color:#b0b0b0; text-shadow:0 1px 4px #000; }
+  body.fs-computer #stage #masterVolWrap > span:first-child { font-size:0; }
+  body.fs-computer #stage #masterVolWrap > span:first-child::after { content:"Volume"; font-size:13px; }
+  body.fs-computer #stage #masterVolSlider { flex:0 0 auto; width:clamp(70px, 8vw, 120px); min-width:0; }
+  body.fs-computer #stage #masterVolMarks { display:none; }
+  body.fs-computer #stage #masterVolVal { min-width:36px; }
+  body.fs-computer #stage #masterVol { height:24px !important; }
+  body.fs-computer #stage #masterVol::-webkit-slider-runnable-track { height:5px; background:linear-gradient(90deg, #9a9a9a var(--v,100%), #4a4a4a var(--v,100%)); }
+  body.fs-computer #stage #masterVol::-moz-range-track { height:5px; background:linear-gradient(90deg, #9a9a9a var(--v,100%), #4a4a4a var(--v,100%)); }
+  body.fs-computer #stage #masterVol::-webkit-slider-thumb { width:15px; height:15px; margin-top:-5px; background:#ababab; border:0; }
+  body.fs-computer #stage #masterVol::-moz-range-thumb { width:15px; height:15px; background:#ababab; border:0; }
+  body.fs-computer #layerHealees .content { padding-bottom:64px !important; }
   /* the dog video sits on top of the words */
   .infovideo { position:relative; z-index:1; margin:10px 0 6px; }
   .quick-item > details.moreinfo > .infovideo { margin-right:-42px; }
@@ -2109,7 +2136,7 @@
         <span id="masterVolSlider"><input type="range" id="masterVol" min="0" max="100" step="1" value="100" aria-label="Song volume percent">
         <span id="masterVolMarks"><button type="button" data-vol="25" style="left:25%" aria-pressed="false" aria-label="Song volume 25 percent">25%</button><button type="button" data-vol="50" style="left:50%" aria-pressed="false" aria-label="Song volume 50 percent">50%</button><button type="button" data-vol="75" style="left:75%" aria-pressed="false" aria-label="Song volume 75 percent">75%</button><button type="button" data-vol="100" style="left:100%" aria-pressed="true" aria-label="Song volume 100 percent">100%</button></span></span>
         <span id="masterVolVal">100%</span></div>
-      <div id="volHelp">Your voice stays at 100%. This lowers only the song, so it&rsquo;s easier to talk over your music.</div>
+      <div id="volHelp">Lower the song volume for live meditations over music, so your voice is easy to hear.</div>
       <button id="miniFull">Full Screen</button>
       <button id="miniPrevSeq">Previous image</button>
       <button id="miniNextSeq">Next image</button>
@@ -2158,31 +2185,24 @@
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set Do Not Disturb.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickDndInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter Zoom meeting.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickZoomInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Turn on mic and camera.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickCameraInfo"></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share screen with Zoom.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickScreenInfo"><p><b>1. Full screen,</b> the simplest. No script and no volume slider:</p><ul><li>In Zoom click <b>Share</b> and choose this program.</li><li>Tick <b>Share sound</b>, bottom left, then click <b>Share</b>.</li><li>Here, press <b>Full Screen</b>. <b>Exit Full Screen</b> brings you back to the same place.</li></ul><p><b>2. Part of the screen,</b> with the script or the volume slider:</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of Screen</b>.</li><li>Tick <b>Share sound</b>, bottom left, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of Screen is</div><div class="mockmenu"><div>Basic &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span> &nbsp;|&nbsp; Files</div><div class="hotrow">Portion of Screen &larr; click this</div></div></div><p>Guests can&rsquo;t see Zoom&rsquo;s chat or controls, unless you turned on <b>Show my Zoom Workplace Application and meeting windows</b> in Zoom <b>Settings &rarr; Share Screen</b>.</p></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share screen with Zoom.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickScreenInfo"></div></details></div>
 <div class="quick-item hidden" data-checklist-devices="android iphone"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Phone landscape mode.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickLandscapeInfo"></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share sound with Zoom.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickShareInfo"><div class="musician"><p><b>Also turn on Original sound for musicians, if you plan to talk over music.</b> Without it, Zoom can cut a soft voice.</p><ol><li>Open Zoom <b>Settings &rarr; Audio</b>.</li><li>Under <b>Microphone modes</b>, choose <b>Original sound for musicians</b>.</li><li>Untick <b>Automatically adjust microphone volume</b>.</li><li>In the meeting, press the arrow beside <b>Audio</b>. <b>Original sound for musicians</b> shows a check mark.</li></ol>
-<div class="zoomwin" role="img" aria-label="Picture of Zoom Settings, Audio: under Microphone modes, Original sound for musicians is chosen and circled in red, and Automatically adjust microphone volume is unticked.">
-  <div class="zoomwin-head"><span>Zoom Settings &mdash; Audio</span><span class="zw-x" aria-hidden="true">&times;</span></div>
-  <div class="zoomwin-rows" aria-hidden="true">
-    <div class="zoomwin-row"><span>Microphone modes</span></div>
-    <div class="zoomwin-row"><span class="zw-circled"><span class="zw-box">&#10003;</span>Original sound for musicians</span><span>(chosen)</span></div>
-    <div class="zoomwin-row"><span class="zw-plain"><span class="zw-box" style="color:transparent">&#10003;</span>Automatically adjust microphone volume</span><span>(unticked)</span></div>
-  </div>
-</div></div><p><b>Now share the sound:</b></p><ol><li>Tick <b>Share sound</b> at the bottom left of Zoom&rsquo;s share window. Without it, guests hear no music.</li><li><b>Already sharing?</b> Click <b>More &rarr; Share Sound</b> in Zoom&rsquo;s bar.</li><li>Ask: &ldquo;Can everyone hear the music?&rdquo;</li></ol>
-<div class="zoomwin" role="img" aria-label="Picture of the Zoom Share Screen window: screen thumbnails at the top, and at the bottom left the Share sound checkbox ticked and circled in red, with the blue Share button at the bottom right.">
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share sound with Zoom.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickShareInfo"><ul><li><b>Why:</b> without it, guests hear no music.</li><li>Did you tick <b>Share sound</b> when you shared? It&rsquo;s under <b>Share options</b>, or at the bottom left in older Zoom.</li><li><b>Already sharing without it?</b> Click <b>More &rarr; Share sound</b> in Zoom&rsquo;s bar.</li><li>Leave <b>Optimize for video</b> unticked. Zoom says it can blur the picture.</li></ul>
+<div class="zoomwin" role="img" aria-label="Picture of the Zoom Share Screen window: screen thumbnails at the top, and under Share options the Share sound box ticked and circled in red, with the blue Share button at the bottom right.">
   <div class="zoomwin-head"><span>Share Screen</span><span class="zw-x" aria-hidden="true">&times;</span></div>
-  <div class="zoomwin-tabs" aria-hidden="true"><span class="on">Basic</span><span>Advanced</span><span>Files</span></div>
+  <div class="zoomwin-tabs" aria-hidden="true"><span class="on">Screens</span><span>Documents</span><span>Advanced</span></div>
   <div class="zoomwin-thumbs" aria-hidden="true">
     <div class="zoomwin-thumb"><div class="zw-pic">Desktop</div><div class="zw-cap">Desktop</div></div>
     <div class="zoomwin-thumb sel"><div class="zw-pic">Hosting Coherent Healings</div><div class="zw-cap">This program</div></div>
   </div>
   <div class="zoomwin-foot" aria-hidden="true">
-    <span class="zw-circled"><span class="zw-box">&#10003;</span>Share sound</span>
-    <span class="zw-plain"><span class="zw-box">&#10003;</span>Optimize for video</span>
-    <span class="zw-sharebtn">Share</span>
+    <span>Share options:</span><span class="zw-circled"><span class="zw-box">&#10003;</span>Share sound</span>
+        <span class="zw-sharebtn">Share</span>
   </div>
 </div>
 </div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Turn on Original sound in Zoom.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickOriginalInfo"></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Test your sound.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickSoundTestInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Turn volume to 100%.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickVolumeInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter healee photos.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickHealeeInfo"></div></details></div>
 <div class="quick-item" id="quickLiveItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Hear your voice over the music.</b></span></label>
@@ -2190,12 +2210,10 @@
 <button type="button" class="go-btn" id="liveStart">My earbuds are in. Start</button>
 <label class="liverow"><span>Song volume</span><input type="range" id="liveVol" min="0" max="100" step="1" value="100" aria-label="Song volume percent, live test"><span id="liveVolVal">100%</span></label>
 <div id="liveMsg" role="status"></div>
-<p>Your voice stays at 100%. The song keeps the volume you choose here. Nothing is recorded or sent.</p>
-<p><b>Wired earbuds are best.</b> Wireless ones can play your voice back a little late and make the song sound dull.</p>
-<p><b>Then check Zoom.</b> Guests hear you through Zoom, so turn on <b>Original sound for musicians</b> there (see <b>Share sound with Zoom</b> below). Then record a one-minute test meeting and listen to it.</p></div></div>
+<ul><li>Your voice stays at 100%. The song keeps the volume you choose here. Nothing is recorded or sent.</li><li><b>Wired earbuds are best.</b> Wireless ones can play your voice back a little late and make the song sound dull.</li><li><b>Guests hear you through Zoom,</b> so do the next step too. Then record a one-minute test meeting and listen to it.</li></ul></div></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Upload soundtracks.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickSoundtrackInfo"></div></details></div>
-<div class="quick-item" id="quickSizeBrowserItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Size your browser.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li>Drag the edges of your browser window so this program sits in the <b>middle of your screen</b>.</li><li>Leave room for <b>faces</b> above, and for <b>Participants</b> and <b>Chat</b> at the side. The picture is under <b>Set up scrolling</b>, just below.</li><li><b>Want it to open the same way every time?</b> Make a hosting window: <b>Bonus options &rarr; Save this program</b>.</li></ul></div></details></div>
-<div class="quick-item" id="quickScrollItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set up scrolling.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><b>Turn your script on and load it here, before you host.</b><div class="scrollchoice" role="group" aria-label="Scrolling script on or off"><button type="button" data-scroll="scroller" aria-pressed="false">Script on</button><button type="button" data-scroll="adlib" aria-pressed="true">Script off</button></div><button type="button" class="infobox scriptUploadBtn">Upload your script (a text file)</button><div class="scriptUploadStatus" role="status" style="text-align:center; margin:4px 0 8px;"></div><label for="quickScrollText">Or paste your scrolling text here</label><textarea class="script-edit" id="quickScrollText" rows="4" aria-label="Your scrolling text"></textarea><div style="margin-top:6px;">The <b>space bar</b> or <b>Enter</b> moves the script up one line. In Zoom, share part of the screen (see <b>Share screen with Zoom</b>). More choices are under <b>Text scrolling</b> below.</div>
+<div class="quick-item" id="quickSizeBrowserItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Size your browser.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Hosting in full screen?</b> Skip this.</li><li><b>Why:</b> you see faces and chat while guests see only the picture.</li><li>Drag the edges of this window until the program sits in the <b>middle of your screen</b>.</li><li>Leave room for <b>faces</b> above, and for <b>Participants</b> and <b>Chat</b> at the side.</li><li><b>Check:</b> it looks like the picture in the next step.</li><li><b>Same size every time?</b> Make a hosting window: <b>Bonus options &rarr; Save this program</b>.</li></ul></div></details></div>
+<div class="quick-item" id="quickScrollItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set up your script.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Your script</b> is the words you say. They scroll under the picture, and only you see them.</li><li><b>Turn it on here,</b> before you host. A script is already written for you.</li></ul><div class="scrollchoice" role="group" aria-label="Script on or off"><button type="button" data-scroll="scroller" aria-pressed="false">Script on</button><button type="button" data-scroll="adlib" aria-pressed="true">Script off</button></div><button type="button" class="infobox scriptUploadBtn">Upload your script (a text file)</button><div class="scriptUploadStatus" role="status" style="text-align:center; margin:4px 0 8px;"></div><label for="quickScrollText">Or paste your script here</label><textarea class="script-edit" id="quickScrollText" rows="4" aria-label="Your script"></textarea><ul><li><b>Your own words?</b> Upload or paste them above. Pasted words come first, then the ready-made script. To use only yours, see <b>Bonus options &rarr; Script options</b>.</li><li><b>While you host:</b> the <b>space bar</b>, <b>Enter</b> or <b>down arrow</b> moves it up one line. The <b>up arrow</b> goes back. Start music with the <b>Play</b> button.</li><li><b>In Zoom,</b> share part of the screen, so guests don&rsquo;t see it (see <b>Share screen with Zoom</b>).</li><li><b>Check:</b> your screen looks like this picture.</li></ul>
 <div class="screen-setup-diagram" role="img" aria-label="Ideal host screen diagram: Zoom toolbar at the top, guest and healee faces as thumbnails across the top, the stage picture in the centre inside a green box labelled viewers see this, group chat down the right side, program buttons below the stage, then the scrolling text and the song volume, all outside the green box except the stage.">
   <div class="screen-setup-title">Your screen while you host</div>
   <div class="screen-setup-grid">
@@ -2213,14 +2231,13 @@
       <div class="diagram-volume-marks" aria-hidden="true"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
     </div>
   </div>
-  <p style="margin:10px 0 0;"><b>Test it:</b> one person watching should see only the picture.</p>
 </div></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Know your controls.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickControlsInfo"></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b id="quickFullscreenTitle">Optional full screen.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickFullscreenInfo"><ul><li><b>One computer:</b> press <b>Full Screen</b> if you host without the script or the volume slider.</li><li><b>With the script or slider:</b> share part of the screen instead (see <b>Share screen with Zoom</b>).</li></ul></div></details></div>
-<div class="quick-item hidden" id="quickDualHeadphonesItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Plug in headphones.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li>Keep headphones plugged into the phone all session, at full volume. You don&rsquo;t have to wear them.</li><li>This silences the phone&rsquo;s speaker, so the laptop doesn&rsquo;t echo.</li><li>Listen through the laptop at the volume you like.</li></ul></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Optional: post event.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><details class="learn-sub learn-nested post-session-checklist" id="postSessionChecklistDropdown"><summary>Share your event</summary><div class="learn-sub-body"><div id="postSessionChecklistSlot"></div></div></details>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b id="quickFullscreenTitle">Optional full screen.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickFullscreenInfo"><ul><li><b>Without your script:</b> press <b>Full Screen</b>. All the buttons and a small gray volume sit on the picture, so you can run the whole session there. Guests see them too.</li><li><b>Exit Full Screen</b> brings you back to the same place.</li><li><b>With your script:</b> skip this and share part of the screen (see <b>Share screen with Zoom</b>).</li></ul></div></details></div>
+<div class="quick-item hidden" id="quickDualHeadphonesItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Plug in headphones.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> they silence the phone&rsquo;s speaker, so the computer doesn&rsquo;t echo.</li><li>Keep them plugged into the phone all session, with the phone at full volume. You don&rsquo;t have to wear them.</li><li><b>Listen</b> through the computer, at the volume you like.</li></ul></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Optional: post event.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>What it is:</b> one WhatsApp post with your picture, the time and the links.</li><li>Open <b>Share your event</b> below. Check the date and type the time.</li><li>Paste your Zoom link the first time. It&rsquo;s remembered.</li><li>Tap <b>Share to WhatsApp</b>, pick your group and press <b>Send</b>.</li></ul><details class="learn-sub learn-nested post-session-checklist" id="postSessionChecklistDropdown"><summary>Share your event</summary><div class="learn-sub-body"><div id="postSessionChecklistSlot"></div></div></details>
 </div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Preview presentation.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickTestInfo"><ul><li>Press <b>Play</b>, then <b>Next song</b> through every song. Speak softly over one to check that your voice stays clear.</li><li>Press <b>Next image</b> through every picture. Check that the names, pictures and videos are today&rsquo;s.</li><li>Press <b>Reset</b>, come back here and check the box.</li></ul><button type="button" id="testPreviewNow" class="test-preview-btn">Test now, from the beginning</button><p><b>Best test:</b> a friend joins as a guest and tells you what they see and hear. Or record your screen and watch it all the way through.</p><details class="moreinfo"><summary>How to record your screen</summary><div class="moreinfo-body"><ul><li><b>In Zoom:</b> click <b>Record</b> in a test meeting (phone: <b>More &rarr; Record</b>). This is closest to what guests get.</li><li><i data-os="windows"></i><b>Windows:</b> press <b>Windows key + Alt + R</b> to start and stop.</li><li><i data-os="mac"></i><b>Mac:</b> press <b>Shift + Command + 5</b>, then <b>Record Entire Screen &rarr; Record</b>. Stop from the menu bar.</li><li><i data-os="android"></i><b>Android:</b> swipe down twice, then tap <b>Screen record &rarr; Start</b>.</li><li><i data-os="iphone"></i><b>iPhone:</b> open Control Centre and tap the <b>record button</b>, a circle in a circle. The video goes to Photos.</li></ul></div></details></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Preview presentation.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickTestInfo"><ul><li><b>Why:</b> you hear and see what guests will, before they come.</li><li>Press <b>Play</b>, then <b>Next song</b> through every song. <span data-only="windows mac">Speak softly over one to check that your voice stays clear.</span></li><li>Press <b>Next image</b> through every picture. Check that the names, pictures and videos are today&rsquo;s.</li><li>Press <b>Reset</b>, then come back here and check the box.</li><li data-only="mac"><b>On a Mac,</b> share once in Zoom before the day. If the Mac asks, allow Zoom to record the screen, then reopen Zoom.</li></ul><button type="button" id="testPreviewNow" class="test-preview-btn">Test now, from the beginning</button><ul><li><b>Best test:</b> run every step once, with a friend as your guest. Or record your screen and watch it through.</li></ul><details class="moreinfo"><summary>How to record your screen</summary><div class="moreinfo-body"><ul class="bydevice"><li><b>In Zoom on a computer, the closest to what guests get:</b> click <b>Record</b> in a test meeting.</li><li data-n="1" data-os="windows"><b>Windows:</b> press <b>Windows key + Alt + R</b> to start, and again to stop. It&rsquo;s saved in <b>Videos &rarr; Captures</b>.</li><li data-n="2" data-os="mac"><b>Mac:</b> press <b>Shift + Command + 5</b>, then <b>Record Entire Screen &rarr; Record</b>. Stop from the bar at the top.</li><li data-n="3" data-os="android"><b>Android:</b> swipe down from the top right and tap <b>Screen recorder</b> or <b>Screen record</b>. For the music, choose the <b>Media</b> or <b>Device audio</b> sound. Tap <b>Stop</b> to end.</li><li data-n="4" data-os="iphone"><b>iPhone:</b> open Control Centre and tap the <b>record button</b>, a circle in a circle. Tap the red mark at the top to stop. It&rsquo;s saved in Photos.</li></ul><details class="otherdev"><summary>Another device</summary><ul></ul></details></div></details></div></details></div>
       </div>
       <div class="optional-section"><h3 class="optional-heading">Bonus options:</h3>
 <details class="meditation-full" id="meditationDetails"><summary><input type="checkbox" class="quick-box" aria-label="Record your own meditation done"><span>Record meditation</span></summary><div id="meditationSection" class="collapsewrap">
@@ -2300,42 +2317,33 @@
           <div class="med-diagram-row"><div class="med-diagram-box"><b>Audio only</b><br>voice + music</div><div class="med-diagram-arrow">&rarr;</div><div class="med-diagram-box"><b>Healees shown</b><br>default picture</div></div>
           <div class="med-diagram-row"><div class="med-diagram-box"><b>Camera on</b><br>front-facing</div><div class="med-diagram-arrow">&rarr;</div><div class="med-diagram-box"><b>You on screen</b><br>front-facing</div></div>
         </div>
-        <ul><li><b>Upload</b> a song or video to talk over (optional).</li><li><b>Record:</b> press the red button. After 3, 2, 1, the song and the recording start together.</li><li><b>Finish:</b> press <b>Stop</b>. To end early, press <b>Fade</b> first.</li><li><b>Mix:</b> listen back and slide <b>More music / More voice</b>.</li><li><b>Trim:</b> play the preview and press <b>Fade</b> or <b>Cut</b> where it should end. <b>Clear</b> undoes it.</li><li><b>Harmonies:</b> open <b>Create voice harmonies</b> and record another layer over what you hear. Add or remove as many as you like.</li><li><b>Spacious room:</b> adds echo to your voice. 0% is none.</li><li><b>Keep it:</b> press <b>Confirm mix</b>, then <b>Save to device</b> or <b>Add to tonight&rsquo;s playlist</b> (this browser, one time). Save before you <b>Re-record</b>.</li></ul>
-        <p>A camera recording takes as long to save as it lasts.</p>
+<ul><li><b>Upload</b> a song or video to talk over, if you like. Wear earphones.</li><li><b>Record:</b> press the red button. After 3, 2, 1, the song and the recording start together. Press <b>Stop</b> to finish.</li><li><b>Mix:</b> listen back and slide <b>More music / More voice</b>. <b>Spacious room</b> adds echo to your voice.</li><li><b>Shorten it:</b> play the preview and press <b>Fade</b> or <b>Cut</b> where it should end. <b>Clear</b> undoes it.</li><li><b>Sing with yourself:</b> open <b>Create voice harmonies</b> and record another layer over what you hear.</li><li><b>Keep it:</b> press <b>Confirm mix</b>, then <b>Save to device</b> or <b>Add to tonight&rsquo;s playlist</b>. The playlist keeps it in this browser, one time. Save before you <b>Re-record</b>.</li><li>A camera recording takes as long to save as it lasts.</li></ul>
       </div></details>
       <audio id="medPlayback" preload="metadata" aria-label="Your recorded voice" style="display:none"></audio>
     </div>
   </div>
 </details>
-<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Teaching material.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">Most people skip this. Add slides or videos below; empty pages are skipped.</div></details></div>
+<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Teaching material.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body"><ul><li><b>What it is:</b> up to three slides or videos, shown before the healing. Most people skip this.</li><li>Add them under <b>Optional Teaching Slides</b>, lower on this page. Empty pages are skipped.</li><li><b>Check:</b> press <b>Next image</b> after Welcome.</li></ul></div></details></div>
 <div class="quick-item optional-item" id="quickZoomBackdropItem"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Zoom background.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body" id="quickBackdropInfo"></div></details></div>
-<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Text scrolling.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-            <div class="scrollerswitch" role="group" aria-label="Turn scrolling on or off for this session">
-        <div class="hostswitch-label">Turn scrolling on/off for this session</div>
-        <div class="hostswitch-row">
-          <button type="button" id="btnScrollerOn" aria-pressed="false">Scrolling on</button>
-          <button type="button" id="btnScrollerOff" aria-pressed="true">Scrolling off</button>
-        </div>
-        <div class="hostswitch-note" id="scrollerSwitchNote">Scrolling is off. When it is on, only you see it.</div>
-      </div>
-      <label for="hostOwnScriptText" style="display:block; margin-top:14px; font-weight:bold;">Put your text here</label>
-      <textarea class="script-edit" id="hostOwnScriptText" rows="7" aria-label="Put your scrolling text here" aria-label="Your text"></textarea>
-      <p style="margin:8px 0 4px;"><b>Space bar</b>, <b>Enter</b> or <b>down arrow:</b> up one line. <b>Up arrow:</b> back. While the script is open, start music with the <b>Play</b> button.</p>
+<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Script options.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
+<ul><li class="forComputer">Turn your script on under <b>Set up your script</b>, above. Choose what it holds here.</li><li class="forPhone">The script needs a computer to scroll. On a phone, print it, read it on a second device, or speak freely.</li></ul>
+      <label class="forPhone" for="hostOwnScriptText" style="display:block; margin-top:14px; font-weight:bold;">Your own words</label>
+      <textarea class="script-edit forPhone" id="hostOwnScriptText" rows="7" aria-label="Your own words"></textarea>
       <div class="scroll-options">
         <label><input type="checkbox" id="scrollAddChecklist" checked> <span><b>Add your checklist at the top</b></span></label>
-        <label><input type="checkbox" id="scrollUseDefaultScript" checked> <span><b>Use default script</b><br><span style="color:#aaa;">Untick it to use only your own text.</span></span></label>
+        <label><input type="checkbox" id="scrollUseDefaultScript" checked> <span><b>Use the ready-made script</b><br><span style="color:#aaa;">Untick it to use only your own words.</span></span></label>
       </div>
-      <button type="button" class="infobox scriptUploadBtn">Upload your script (a text file)</button>
+      <button type="button" class="infobox scriptUploadBtn forPhone">Upload your script (a text file)</button>
       <div class="scriptUploadStatus" role="status" style="text-align:center; margin-top:6px;"></div>
-      <button type="button" class="infobox" id="btnPreviewScript">Preview the scrolling script</button>
+      <button type="button" class="infobox forComputer" id="btnPreviewScript">Preview the script</button>
       <div class="scriptUploadStatus" id="previewScriptStatus" role="status" style="text-align:center; margin-top:6px;"></div>
-      <button type="button" class="infobox" id="btnCopyScript">Copy the scrolling text</button>
+      <button type="button" class="infobox" id="btnCopyScript">Copy the script</button>
       <div class="scriptUploadStatus" id="copyScriptStatus" role="status" style="text-align:center; margin-top:6px;"></div>
       <button type="button" class="infobox" id="btnPrintChecklist">Print the checklist and script</button>
       <button type="button" class="infobox" style="display:none" id="btnHostScript" aria-expanded="false">Scrolling is off &mdash; click to turn it on for this session</button>
-      <div class="infobox script-laptop-note">The script does not show on a phone-sized screen. Print it, or read it on a second device.</div></div></details></div>
+</div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share this setup.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-<ul><li>Tap <b>Share / email setup file</b> and send it to the other device.</li><li>Open this program there and tap <b>Import setup file</b>.</li><li>Choose that device in <b>Step 1</b>. Your device choice does not travel with the file.</li></ul><p>The file holds your healees, photos, music, pictures, teachings, story and settings.</p>
+<ul><li><b>What it is:</b> your healees, photos, music, pictures, teachings, story and settings in one file, for another device or host.</li><li>Tap <b>Share / email setup file</b> and send it.</li><li><b>There,</b> open this program and choose the device in <b>Step 1</b>. Then tap <b>Bonus options &rarr; Share this setup &rarr; Import setup file</b>.</li><li><b>Check:</b> your healees and songs show there.</li></ul>
 <button type="button" class="infobox" id="btnExportSetup">Download setup file</button>
 <button type="button" class="infobox" id="btnShareSetup">Share / email setup file</button>
 <button type="button" class="infobox" id="btnImportSetup">Import setup file</button>
@@ -2343,36 +2351,24 @@
 <div class="scriptUploadStatus" id="transferSetupStatus" role="status" style="text-align:center; margin-top:6px;"></div>
 </div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Save this program.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-<p>Your photos, music and settings load again when you open the same link in the same browser.</p>
-      <ul><li><b>Copy the link</b> with the button below.</li><li><b>Send it to yourself</b> on WhatsApp (&ldquo;Message yourself&rdquo;) and tap it next time.</li><li><b>Or make an icon</b> on your desktop or home screen.</li></ul>
-      <button type="button" class="infobox copyProgramUrlBtn" data-status="copyUrlStatusTop">Copy this program&rsquo;s link</button>
+<ul><li>Your photos, music and settings are saved in this browser. The same link in the same browser brings them back.</li><li><b>Keep the link:</b> copy it here and send it to yourself on WhatsApp.</li></ul>      <button type="button" class="infobox copyProgramUrlBtn" data-status="copyUrlStatusTop">Copy this program&rsquo;s link</button>
       <div class="scriptUploadStatus" id="copyUrlStatusTop" role="status" style="text-align:center; margin-top:6px;"></div>
-      <button type="button" class="infobox" id="btnSaveHelp" aria-expanded="false">How to make an icon for this program</button>
-      <div class="savehelp hidden" id="saveHelp">
-      <button type="button" class="closex" id="saveHelpClose" aria-label="Close">&times;</button>
-      <h3>Computer (Chrome)</h3>
-      <ul><li>Click the &#8942; menu at the top right.</li><li>Choose <b>Save and share &rarr; Create shortcut&hellip;</b></li></ul><p>Or press <b>Ctrl+D</b> (<b>Cmd+D</b> on a Mac) to bookmark it.</p>
-      <h3>Android phone (Chrome)</h3>
-      <ul><li>Tap the &#8942; menu at the top right.</li><li>Tap <b>Add to Home screen</b>, then <b>Add</b>.</li></ul>
-      <h3>iPhone / iPad (Safari)</h3>
-      <ul><li>Tap <b>Share</b>, the square with an arrow pointing up.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ul>
-    </div>      <details class="learn-sub" id="learnDedicatedChrome"><summary>Make a Chrome window just for hosting</summary><div class="learn-sub-body">
-      <p>A <b>Chrome profile</b> is a separate Chrome window with its own settings. It opens this program at the same size and in the same place every time. Set it up once, following the red circles.</p>
-      <h4>1 &mdash; Create the hosting profile</h4>
-      <ol><li>In Chrome, click your <b>profile picture</b> at the top right, beside the three dots.</li><li>Click <b>Add</b> (or <b>+ Add Chrome profile</b>).</li><li>Name it <b>Hosting</b>. Sign in with the account that has YouTube Premium, if you use it, or continue without an account.</li><li>A new window opens. This is your hosting window.</li></ol>
+      <p><b>Or make an icon:</b></p><ul class="bydevice"><li data-n="1" data-os="windows mac"><b>Computer:</b> in Chrome click <b>&#8942;</b> at the top right, then <b>Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li><li data-n="2" data-os="android"><b>Android:</b> in Chrome tap <b>&#8942;</b> at the top right, then <b>Add to Home screen</b> or <b>Install and create shortcut</b>, and <b>Create shortcut</b>.</li><li data-n="3" data-os="iphone"><b>iPhone or iPad:</b> in Safari tap <b>Share</b>, the square with an arrow, then <b>Add to Home Screen &rarr; Add</b>. Then always open it from the icon, because the icon keeps its own photos and music.</li></ul><details class="otherdev"><summary>Another device</summary><ul></ul></details>
+      <details class="learn-sub forComputer" id="learnDedicatedChrome"><summary>Optional extra: a Chrome window just for hosting</summary><div class="learn-sub-body">
+      <ul><li>It opens this program at the same size, in the same place, every time.</li><li>Set it up once, following the red circles.</li></ul>
+      <h4>1. Make the window</h4>
+      <ul><li>Click your <b>profile picture</b> at the top right, then <b>Add Chrome profile</b>.</li><li>Name it <b>Hosting</b>. Sign in only if you use YouTube Premium.</li></ul>
 
-      <div class="chrome-diagram" role="img" aria-label="Chrome top right corner with the round profile picture circled in red, then the profile menu with Add circled in red.">
-        <div class="chrome-diagram-title">Click your profile picture, then Add</div>
+      <div class="chrome-diagram" role="img" aria-label="Chrome top right corner with the round profile picture circled in red, then the profile menu with Add Chrome profile circled in red.">
         <div class="chrome-window">
           <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile circled" title="Profile picture"></span><span class="click-label">click here</span><span class="chrome-icon">&#8942;</span></div>
-          <div class="chrome-menu"><div>Your profile</div><div>Manage Chrome profiles</div><div class="hotrow">+ Add <span class="click-label">then here</span></div></div>
+          <div class="chrome-menu"><div>Your profile</div><div>Manage Chrome profiles</div><div class="hotrow">+ Add Chrome profile <span class="click-label">then here</span></div></div>
         </div>
       </div>
-      <h4>2 &mdash; Open this program in it, and make it the startup page</h4>
-      <ol><li>Open this program&rsquo;s link in the new window.</li><li>Click the three dots <b>&#8942; &rarr; Settings &rarr; On startup</b>.</li><li>Choose <b>Open a specific page or set of pages &rarr; Add a new page</b>, and paste the link. It saves by itself.</li></ol>
+      <h4>2. Make it open this program</h4>
+      <ul><li>In the new window, click <b>&#8942; &rarr; Settings &rarr; On startup</b>.</li><li>Choose <b>Open a specific page or set of pages &rarr; Add a new page</b>, and paste this program&rsquo;s link.</li></ul>
 
       <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Settings circled in the menu, then Chrome Settings with On startup and Add a new page circled in red.">
-        <div class="chrome-diagram-title">Three dots, Settings, then On startup</div>
         <div class="chrome-window">
           <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
           <div class="chrome-menu"><div>New tab</div><div>History</div><div class="hotrow">Settings <span class="click-label">then here</span></div></div>
@@ -2382,22 +2378,20 @@
           </div>
         </div>
       </div>
-      <h4>3 &mdash; Give it a desktop shortcut</h4>
-      <ol><li>In the hosting window, click the three dots <b>&#8942; &rarr; Save and share &rarr; Create shortcut&hellip;</b></li><li>Click <b>Create</b>. An icon appears on your desktop.</li></ol>
+      <h4>3. Give it an icon</h4>
+      <ul><li>Open this program there, then click <b>&#8942; &rarr; Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li></ul>
 
-      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Save and share and Create shortcut circled in the menu, then the Create shortcut box with Create circled.">
-        <div class="chrome-diagram-title">Three dots, Save and share, Create shortcut</div>
+      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Cast, save, and share and Create shortcut circled in the menu, then the Create shortcut box with Create circled.">
         <div class="chrome-window">
           <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
-          <div class="chrome-menu"><div>Bookmarks and lists</div><div class="hotrow">Save and share <span class="click-label">then here</span></div><div class="hotrow">Create shortcut&hellip; <span class="click-label">then here</span></div></div>
+          <div class="chrome-menu"><div>Bookmarks and lists</div><div class="hotrow">Cast, save, and share <span class="click-label">then here</span></div><div class="hotrow">Create shortcut&hellip; <span class="click-label">then here</span></div></div>
           <div class="chrome-dialog"><h5>Create shortcut?</h5><div class="chrome-field">Hosting Coherent Healings</div><div class="chrome-actions"><span class="chrome-button">Cancel</span><span class="chrome-button primary circled">Create</span></div></div>
         </div>
       </div>
-      <h4>4 &mdash; Size and position the window once</h4>
-      <ol><li>Drag the edges to the size you want, and drag the top bar to the place you want.</li><li>Close the window with its <b>&times;</b>. Chrome remembers both.</li><li>Open it from your desktop icon to check.</li></ol>
+      <h4>4. Size it once</h4>
+      <ul><li>Drag the edges and the top bar to where you want it, then close it. Chrome remembers.</li><li><b>Always open it from this icon.</b> Your photos and music are saved in this window only.</li></ul>
 
       <div class="chrome-diagram" role="img" aria-label="A Chrome window in the middle of the screen with its right edge and bottom right corner circled in red and arrows showing drag outward to resize.">
-        <div class="chrome-diagram-title">Drag the edges and corner to size it</div>
         <div class="chrome-dragstage">
           <span class="drag-arrow left">&#8592;</span><span class="drag-arrow right">&#8594;</span>
           <div class="chrome-dragwindow">
@@ -2407,24 +2401,21 @@
           <span class="drag-edge rightedge"></span><span class="drag-edge corneredge"></span><span class="drag-arrow corner">&#8594;</span>
         </div>
       </div>
-      <p>Your photos and music are saved in this window only, so always open it from the same icon.</p>
       </div></details>
-      <details class="learn-sub" id="learnPhone"><summary>Open this program on your phone</summary><div class="learn-sub-body">
+      <details class="learn-sub forComputer" id="learnPhone"><summary>Open this program on your phone</summary><div class="learn-sub-body">
       <div class="qrwrap">
         <canvas id="programQr" width="190" height="190" aria-label="QR code linking to this program"></canvas>
         <div class="qrurl" id="programUrl"></div>
-        <button type="button" id="btnCopyProgramUrl" class="copyProgramUrlBtn" data-status="copyUrlStatus">Copy this program&rsquo;s link</button>
-        <div class="scriptUploadStatus" id="copyUrlStatus" role="status"></div>
       </div>
       </div></details>
 </div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Dual hosting.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
       <h3>Dual Device Hosting</h3><div class="dual-stand-diagram" role="img" aria-label="Ideal dual hosting setup: a landscape phone on a stand at easy button-press level showing the program full screen, beside a laptop filled with faces and group chat."><div class="dual-stand-scene"><div class="dual-stand-phone">PROGRAM<br>Full screen</div><div class="dual-stand-laptop"><div class="faces"><span>Host</span><span>Guest</span><span>Healee</span><span>Guest</span><span>Guest</span><span>Guest</span></div><div class="chat">Group chat</div></div></div><div class="dual-stand-caption"><b>Optional stand:</b> sturdy, adjustable, landscape, at press-button level. <a href="https://shop.app/search?q=adjustable+phone+tablet+stand+landscape" target="_blank" rel="noopener">Search Shopify for an adjustable phone or tablet stand</a>.</div></div>
-      <ul><li><b>Prepare on the phone.</b> Your photos and music stay on the device where you add them.</li><li><b>Before:</b> plug the phone in, turn on <b>Do Not Disturb</b> on both, and open the same Zoom link on both.</li><li><b>Phone:</b> turn it sideways, tap <b>Full Screen</b>, and join Zoom with no video and no audio. Then <b>Share &rarr; Screen</b> with sound, at 100% volume.</li><li><b>Laptop:</b> join with camera and microphone on, chat open, and <b>Gallery view</b> to see every face.</li><li><b>End:</b> say goodbye from the laptop, stop sharing on the phone, and leave on both.</li></ul>
+      <ul><li><b>Why:</b> the phone runs the picture and music, and the computer shows every face and the chat.</li><li><b>Prepare on the phone.</b> Your photos and music stay on the device where you add them.</li><li><b>In Step 1,</b> check the phone and the computer. Your checklist then covers both.</li><li><b>Phone:</b> join Zoom with no video and no audio, then share its screen and sound.</li><li><b>Computer:</b> join with camera and microphone on. Open the chat and <b>Gallery view</b>.</li><li><b>End:</b> say goodbye on the computer, stop sharing on the phone, and leave on both.</li></ul>
       <p><b>If something is off</b></p>
-      <ul><li><b>Echo:</b> the phone&rsquo;s microphone or audio is on. Turn it off.</li><li><b>No music:</b> check <b>Share sound</b> and the phone&rsquo;s volume.</li><li><b>You appear twice:</b> stop the phone&rsquo;s video.</li></ul></div></details></div>
+      <ul><li><b>Echo:</b> turn off the phone&rsquo;s microphone and Zoom audio.</li><li><b>No music:</b> check that the phone shares its sound, at full volume.</li><li><b>Your face shows twice:</b> stop the phone&rsquo;s video.</li></ul></div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Program tutorial.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-      <h3>Learn to host</h3>
+      <ul><li>One video that shows the whole program.</li></ul>
       <button type="button" class="infobox" id="btnHostTutorial">Detailed tutorial to use this program</button>
       <div class="infobox tutorialnote hidden" id="hostTutorialNote" role="status">
         <span>Tutorial video coming soon</span>
@@ -4666,21 +4657,6 @@ Press the space bar. Your script begins.</textarea>
     });
   });
   (function () {
-    var help = document.getElementById('saveHelp');
-    var btn = document.getElementById('btnSaveHelp');
-    function setHelp(open) {
-      help.classList.toggle('hidden', !open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      try { localStorage.setItem('ohp_savehelp_closed', open ? '0' : '1'); } catch (e) {}
-    }
-    /* stays closed on reopen once closed; only the learn bar reopens it */
-    try { if (localStorage.getItem('ohp_savehelp_closed') === '1') setHelp(false); } catch (e) {}
-    btn.addEventListener('click', function () {
-      setHelp(help.classList.contains('hidden'));
-    });
-    document.getElementById('saveHelpClose').addEventListener('click', function () { setHelp(false); });
-  })();
-  (function () {
     function wire(btnId, secId, closeId) {
       var btn = document.getElementById(btnId), sec = document.getElementById(secId);
       if (!sec) return;
@@ -4957,13 +4933,13 @@ Press the space bar. Your script begins.</textarea>
     var deviceButtons = Array.prototype.slice.call(document.querySelectorAll('.device-choice'));
     var deviceInfo = {
       windows: { label:'Windows', mode:'laptop', checklist:'Windows checklist',
-        dnd:'<ul><li>Press <b>Windows key + N</b>, then click <b>Do not disturb</b>. No panel? Open <b>Settings &rarr; System &rarr; Notifications</b>.</li><li>Quit WhatsApp: right-click its icon, then <b>Quit</b>.</li></ul><p>Guests hear every ring your device makes. Turn it off again after the session.</p>' },
+        dnd:'<ul><li>Press <b>Windows key + N</b>, then click the <b>bell with zZ</b>. No bell? Open <b>Settings &rarr; System &rarr; Notifications</b> and turn on <b>Do not disturb</b>.</li><li><b>Quit WhatsApp:</b> right-click its icon at the bottom right, then <b>Quit</b>.</li><li><b>Check:</b> the bell by the clock shows <b>zZ</b>.</li></ul>' },
       mac: { label:'Mac', mode:'laptop', checklist:'Mac checklist',
-        dnd:'<ul><li>Click <b>Control Centre</b> at the top right, then <b>Focus &rarr; Do Not Disturb</b>.</li><li>Quit WhatsApp.</li></ul><p>Guests hear every ring your device makes. Turn it off again after the session.</p>' },
+        dnd:'<ul><li>Click <b>Control Centre</b> at the top right, then <b>Focus &rarr; Do Not Disturb</b>.</li><li><b>Quit WhatsApp:</b> click its window, then press <b>Command + Q</b>.</li><li><b>Check:</b> the Do Not Disturb icon shows in the bar at the top.</li></ul>' },
       android: { label:'Android', mode:'phone', checklist:'Android checklist',
-        dnd:'<ul><li>Swipe down from the top and tap <b>Do Not Disturb</b>.</li></ul><p>Guests hear every ring your device makes. Turn it off again after the session.</p>' },
+        dnd:'<ul><li>Swipe down from the top and tap <b>Do Not Disturb</b>.</li><li><b>Check:</b> its button is lit.</li></ul>' },
       iphone: { label:'iPhone', mode:'phone', checklist:'iPhone checklist',
-        dnd:'<ul><li>Open <b>Control Centre</b>, then tap <b>Focus &rarr; Do Not Disturb</b>.</li></ul><p>Guests hear every ring your device makes. Turn it off again after the session.</p>' }
+        dnd:'<ul><li>Swipe down from the top right corner. Press and hold <b>Focus</b>, then tap <b>Do Not Disturb</b>.</li><li><b>Check:</b> a moon shows at the top of the screen.</li></ul>' }
     };
     /* Each selected device gets its own checklist wording and items. */
     function checklistHtml(id) { var el=document.getElementById(id); return el ? el.innerHTML : ''; }
@@ -4984,48 +4960,53 @@ Press the space bar. Your script begins.</textarea>
       var phone=info.mode==='phone';
       var browser=device==='iphone'?'Safari':'Chrome';
       setChecklistInfo('quickZoomInfo', (window.__hostingDevices && window.__hostingDevices.length===2) ?
-        '<ul><li><b>Computer:</b> open your Zoom link, the one you sent to your group, and click <b>Join with Computer Audio</b>.</li><li><b>Phone:</b> open the same link. Join with no audio and no video.</li><li>Keep this program open on the phone, in <b>'+browser+'</b>.</li><li>When guests arrive, click <b>Admit</b>.</li></ul>' : phone ?
-        '<ul><li>Open your Zoom link, the one you sent to your group.</li><li>Tap <b>Join Audio</b>, then <b>Wi-Fi or Cellular Data</b>. Allow the camera and microphone if Zoom asks.</li><li>Keep this program open in <b>'+browser+'</b>.</li><li>When guests arrive, tap <b>Admit</b>.</li></ul>' :
-        '<ul><li>Open your Zoom link, the one you sent to your group.</li><li>Click <b>Join with Computer Audio</b>, or nobody hears you. Allow the camera and microphone if Zoom asks.</li><li>Keep this program open in <b>Chrome</b>.</li><li>When guests arrive, click <b>Admit</b>.</li></ul><p><b>New to Zoom?</b> Install the Zoom app and click <b>New Meeting</b> to practise on your own.</p><div class="mock"><div class="mock-title">Zoom&rsquo;s bottom toolbar</div><div class="mockbar"><span class="mockbtn hot">&#127908; Mute</span><span class="mockbtn hot">&#127909; Video</span><span class="mockbtn">Participants</span><span class="mockbtn">Chat</span><span class="mockbtn green">&#8593; Share</span><span class="mockbtn">&#8943; More</span></div></div>');
+        '<ul><li><b>Computer:</b> sign in to Zoom, so you are the host. Open your Zoom link, the one you sent to your group, and click <b>Join with Computer Audio</b>.</li><li><b>Phone:</b> open the same link. Join with no audio and no video.</li><li>Keep this program open on the phone, in <b>'+browser+'</b>.</li><li>When guests arrive, click <b>Admit</b> on the computer.</li><li><b>Check:</b> Zoom&rsquo;s <b>Participants</b> lists you twice, once for each device.</li></ul>' : phone ?
+        '<ul><li><b>Sign in to Zoom first,</b> so you are the host. Then open your Zoom link, the one you sent to your group.</li><li>Tap <b>Join Audio</b>, then <b>Wi-Fi or Cellular Data</b>. Allow the camera and microphone if Zoom asks.</li><li>Keep this program open in <b>'+browser+'</b>.</li><li>Let guests in with <b>Admit</b> before you share your screen.</li><li><b>Check:</b> the microphone button says <b>Mute</b> or <b>Unmute</b>. If it says <b>Join Audio</b>, tap it.</li></ul>' :
+        '<ul><li><b>Sign in to Zoom first,</b> so you are the host. Then open your Zoom link, the one you sent to your group.</li><li>Click <b>Join with Computer Audio</b>, or nobody hears you. Allow the camera and microphone if Zoom asks.</li><li>Keep this program open in <b>Chrome</b>.</li><li>When guests arrive, click <b>Admit</b>.</li><li><b>Check:</b> the bar at the bottom looks like this picture.</li><li><b>New to Zoom?</b> Install the Zoom app and click <b>New Meeting</b> to practise on your own.</li></ul><div class="mock"><div class="mock-title">Zoom&rsquo;s bottom toolbar</div><div class="mockbar"><span class="mockbtn hot">&#127908; Mute</span><span class="mockbtn hot">&#127909; Video</span><span class="mockbtn">Participants</span><span class="mockbtn">Chat</span><span class="mockbtn green">&#8593; Share</span><span class="mockbtn">&#8943; More</span></div></div>');
       var dualHosting = window.__hostingDevices && window.__hostingDevices.length===2;
       setChecklistInfo('quickCameraInfo', dualHosting ?
-        '<ul><li><b>Computer:</b> click <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Phone:</b> camera and microphone off, so there is no echo.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li>Say a few words to check that people hear you.</li></ul>' : phone ?
-        '<ul><li>Tap <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li>Say a few words to check that people hear you.</li></ul>' :
-        '<ul><li>Click <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li>Say a few words to check that people hear you.</li><li><b>Wrong microphone or camera?</b> Click the small <b>^</b> beside the button and choose another.</li></ul>');
+        '<ul><li><b>Computer:</b> click <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Phone:</b> camera and microphone off, so there is no echo.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones on the computer, so its microphone hears only you.</li><li><b>Check:</b> say a few words and ask if people hear you.</li></ul>' : phone ?
+        '<ul><li>Tap <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li><b>Check:</b> say a few words and ask if people hear you.</li></ul>' :
+        '<ul><li>Click <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li><b>Check:</b> say a few words and ask if people hear you.</li><li><b>Wrong microphone or camera?</b> Click the small <b>^</b> beside the button and choose another.</li></ul>');
       setChecklistInfo('quickScreenInfo', dualHosting ?
-        '<ul><li>On the <b>phone</b>, in Zoom tap <b>Share &rarr; Screen</b>, then <b>'+(device==='iphone'?'Start Broadcast':'Start now')+'</b>.</li><li>Next, share the sound.</li></ul><p>Guests see everything you tap on the phone, so use the computer for chat.</p>' : phone ?
-        '<ul><li>In Zoom tap <b>Share &rarr; Screen</b>, then <b>'+(device==='iphone'?'Start Broadcast':'Start now')+'</b>.</li><li>Next, share the sound.</li></ul><p>Guests see your whole phone, chat included, so stay in this program. To end, tap <b>Stop Share</b> in Zoom.</p>' :
-        '<p><b>1. Full screen,</b> the simplest. No script and no volume slider:</p><ul><li>In Zoom click <b>Share</b> and choose this program.</li><li>Tick <b>Share sound</b>, bottom left, then click <b>Share</b>.</li><li>Here, press <b>Full Screen</b>. <b>Exit Full Screen</b> brings you back to the same place.</li></ul><p><b>2. Part of the screen,</b> with the script or the volume slider:</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of Screen</b>.</li><li>Tick <b>Share sound</b>, bottom left, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of Screen is</div><div class="mockmenu"><div>Basic &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span> &nbsp;|&nbsp; Files</div><div class="hotrow">Portion of Screen &larr; click this</div></div></div><p>Guests can&rsquo;t see Zoom&rsquo;s chat or controls, unless you turned on <b>Show my Zoom Workplace Application and meeting windows</b> in Zoom <b>Settings &rarr; Share Screen</b>.</p>');
-      setChecklistInfo('quickLandscapeInfo', '<ul><li>Turn your phone sideways and plug it in.</li><li>Prop it where you can tap the buttons without holding it.</li></ul>');
+        '<ul><li>On the <b>phone</b>, in Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see everything you tap on the phone, so use the computer for chat.</li><li><b>Check:</b> the computer shows this program in Zoom.</li></ul>' : phone ?
+        '<ul><li>In Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see your whole phone, chat included, so stay in this program.</li><li><b>Check:</b> ask a guest what they see.</li><li><b>To end:</b> tap <b>Stop Share</b> in Zoom.</li></ul>' :
+        '<p><b>Choose one way.</b></p><p><b>1. Full screen:</b> the simplest, when you host without your script.</p><ul><li>In Zoom click <b>Share</b> and choose the Chrome window with this program.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Press <b>Full Screen</b> last, after the sound test below.</li></ul><p><b>2. Part of the screen:</b> with your script, or to keep the buttons off the picture.</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of screen</b>.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of screen is</div><div class="mockmenu"><div>Screens &nbsp;|&nbsp; Documents &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span></div><div class="hotrow">Portion of screen &larr; click this</div></div></div><ul><li><b>Check:</b> ask a guest what they see. Zoom&rsquo;s chat and controls stay hidden, unless you tick <b>Show Zoom windows</b> when you share.</li><li><b>To end:</b> click <b>Stop Share</b> in Zoom.</li></ul>');
+      setChecklistInfo('quickLandscapeInfo', '<ul><li>Turn your phone sideways, so the picture fills it.</li><li>'+(device==='iphone'?'<b>Picture stays upright?</b> Swipe down from the top right corner and turn off the <b>lock with an arrow</b>.':'<b>Picture stays upright?</b> Swipe down from the top and turn on <b>Auto rotate</b>.')+'</li><li>'+(dualHosting?'Charge it fully first':'Plug it in')+', and prop it where you can tap the buttons without holding it.</li></ul>');
       setChecklistInfo('quickBackdropInfo', phone && !(window.__hostingDevices && window.__hostingDevices.length===2) ?
-        '<ul><li>Tap <b>More &rarr; Background and effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>' :
-        '<ul><li>Click the small <b>^</b> beside <b>Start Video</b>, then <b>Background &amp; effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul><p><b>Before the meeting:</b> your profile picture &rarr; <b>Settings &rarr; Background &amp; effects</b>.</p>');
-      /* the voice comes from the laptop when two devices host, and from the phone when it hosts alone */
-      var musician=(desktopChecklistInfo.share.match(/<div class="musician">[\s\S]*?<\/div><p><b>Now share the sound:<\/b><\/p>/)||[''])[0];
-      if (phone) musician=dualHosting ? musician.replace('Original sound for musicians, if','Original sound for musicians in your laptop\u2019s Zoom, if') :
-        '<p><b>Also turn on Original sound for musicians, if you plan to talk over music.</b> In Zoom tap your picture, then <b>Settings &rarr; Audio &rarr; Microphone modes &rarr; Original sound for musicians</b>.</p><p><b>Now share the sound:</b></p>';
-      setChecklistInfo('quickShareInfo', (phone ? musician : '') + (phone ?
-        (device==='android' ?
-        '<ol><li>A small Zoom bar floats on the screen. Tap its arrow to open it.</li><li>Tap <b>Share Audio</b>. It sits between <b>Annotate</b> and <b>Stop Share</b>.</li><li>Come back to this program and press <b>Test the sound</b>. Ask: \u201cDid you hear three notes?\u201d</li></ol><p><b>No Share Audio button?</b> People report that it needs Android 10 or newer. Update Zoom, or play the music from your laptop.</p><button type="button" class="go-btn" data-soundtest="1">\u266a Test the sound</button>' :
-        '<ul><li>When Zoom offers to share your phone&rsquo;s sound, turn it on.</li><li>Tap <b>Start Broadcast</b> and wait for the countdown.</li><li>Come back to this program in <b>Safari</b> and press <b>Test the sound</b>. Ask: &ldquo;Did you hear three notes?&rdquo;</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button>') :
-        desktopChecklistInfo.share));
+        '<ul><li><b>Why:</b> guests see you, not your room.</li><li>In the meeting tap <b>More &rarr; Background and effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>' :
+        '<ul><li><b>Why:</b> guests see you, not your room.</li><li><b>Before the meeting:</b> in Zoom click your profile picture, then <b>Settings &rarr; Background &amp; effects</b>.</li><li><b>In the meeting:</b> click the small <b>^</b> beside <b>Video</b>, then <b>Background &amp; effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>');
+      setChecklistInfo('quickShareInfo', device==='android' ? '<ul><li><b>Why:</b> without it, guests hear no music.</li><li>A small Zoom bar floats on the screen. Tap its arrow to open it.</li><li>Tap <b>Share Audio</b>, between <b>Annotate</b> and <b>Stop Share</b>.</li><li><b>No Share Audio button?</b> Update Zoom. It may need Android 10 or newer. Or play the music from a computer.</li></ul>' : device==='iphone' ? '<ul><li><b>Why:</b> without it, guests hear no music.</li><li><b>Microphone On</b> in the last step shares your phone&rsquo;s sound too.</li><li><b>Missed it?</b> Open Zoom and tap <b>Share Device Audio</b>.</li></ul>' : desktopChecklistInfo.share);
+      setChecklistInfo('quickOriginalInfo', dualHosting ? '<ul><li>Do this on the <b>computer</b>, because guests hear its microphone.</li></ul><ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li>In Zoom click your profile picture, then <b>Settings &rarr; Audio</b>. Under <b>Microphone modes</b>, choose <b>Original sound for musicians</b>.</li><li>Untick <b>Automatically adjust microphone volume</b>.</li><li><b>Once is enough:</b> Zoom keeps it for your next meetings.</li><li><b>Check:</b> in a meeting, press the arrow beside <b>Audio</b>. <b>Original sound for musicians</b> has a check mark.</li></ul> <div class="zoomwin" role="img" aria-label="Picture of Zoom Settings, Audio: under Microphone modes, Original sound for musicians is chosen and circled in red, and Automatically adjust microphone volume is unticked.">   <div class="zoomwin-head"><span>Zoom Settings &mdash; Audio</span><span class="zw-x" aria-hidden="true">&times;</span></div>   <div class="zoomwin-rows" aria-hidden="true">     <div class="zoomwin-row"><span>Microphone modes</span></div>     <div class="zoomwin-row"><span class="zw-circled"><span class="zw-box">&#10003;</span>Original sound for musicians</span><span>(chosen)</span></div>     <div class="zoomwin-row"><span class="zw-plain"><span class="zw-box" style="color:transparent">&#10003;</span>Automatically adjust microphone volume</span><span>(unticked)</span></div>   </div> </div>' : phone ? '<ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li><b>Before the meeting:</b> in Zoom tap your profile picture, then <b>Settings &rarr; Audio &rarr; Microphone modes &rarr; Original sound for musicians</b>.</li><li><b>In the meeting:</b> tap <b>More &rarr; Audio settings</b>, choose it there too, and tap <b>Done</b>.</li></ul>' : '<ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li>In Zoom click your profile picture, then <b>Settings &rarr; Audio</b>. Under <b>Microphone modes</b>, choose <b>Original sound for musicians</b>.</li><li>Untick <b>Automatically adjust microphone volume</b>.</li><li><b>Once is enough:</b> Zoom keeps it for your next meetings.</li><li><b>Check:</b> in a meeting, press the arrow beside <b>Audio</b>. <b>Original sound for musicians</b> has a check mark.</li></ul> <div class="zoomwin" role="img" aria-label="Picture of Zoom Settings, Audio: under Microphone modes, Original sound for musicians is chosen and circled in red, and Automatically adjust microphone volume is unticked.">   <div class="zoomwin-head"><span>Zoom Settings &mdash; Audio</span><span class="zw-x" aria-hidden="true">&times;</span></div>   <div class="zoomwin-rows" aria-hidden="true">     <div class="zoomwin-row"><span>Microphone modes</span></div>     <div class="zoomwin-row"><span class="zw-circled"><span class="zw-box">&#10003;</span>Original sound for musicians</span><span>(chosen)</span></div>     <div class="zoomwin-row"><span class="zw-plain"><span class="zw-box" style="color:transparent">&#10003;</span>Automatically adjust microphone volume</span><span>(unticked)</span></div>   </div> </div>');
+      setChecklistInfo('quickSoundTestInfo', dualHosting ? '<ul><li>On the phone, come back to this program and press <b>Test the sound</b>.</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Hear it as a guest:</b> listen on the computer, with headphones. You hear exactly what guests do.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : phone ? '<ul><li>Come back to this program and press <b>Test the sound</b>. Ask: &ldquo;Did you hear three notes?&rdquo;</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Hear it as a guest:</b> join your own meeting from a second device, microphone muted, headphones on. You hear and see exactly what guests do.</li><li>Take the headphones off to speak, because your voice comes back a moment late.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : '<ul><li>Press <b>Play</b> here and ask: &ldquo;Can everyone hear the music?&rdquo;</li><li><b>Hear it as a guest:</b> join your own meeting from your phone, microphone muted, headphones on. You hear and see exactly what guests do.</li><li>Take the headphones off to speak, because your voice comes back a moment late.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>');
       setChecklistInfo('quickVolumeInfo', phone ?
-        '<ul><li>Press <b>volume up</b> until the music (media) volume is <b>100%</b>. At 50%, guests hear 50%.</li><li>Each guest can turn their own volume down.</li></ul>' :
-        '<ul><li>Set your <b>'+info.label+' volume to 100%</b>. At 50%, guests hear 50%.</li><li>Each guest can turn their own volume down.</li><li>Too loud for you? Use the slider on your headphone cable.</li></ul>');
-      setChecklistInfo('quickHealeeInfo', phone ?
-        'Healees are the people receiving the healing. Upload each photo, then type each name.' :
-        'Healees are the people receiving the healing. Paste photos with <b>'+(device==='mac'?'Cmd+V':'Ctrl+V')+'</b>, drag them in, or upload them. Then type each name.');
-      setChecklistInfo('quickSoundtrackInfo', 'Upload songs or choose from the public library. Then choose how each song leads into the next.');
+        '<ul><li><b>Why:</b> at 50%, guests hear 50%.</li><li>Play a song here and press <b>volume up</b> until the bar is full.</li></ul>' :
+        '<ul><li><b>Why:</b> at 50%, guests hear 50%.</li><li>'+(device==='mac'?'Press the <b>volume up</b> key until the bar is full.':'Click the <b>speaker</b> at the bottom right and slide it to <b>100</b>.')+'</li><li><b>Too loud for you?</b> Use the slider on your headphone cable.</li></ul>');
+      setChecklistInfo('quickHealeeInfo', '<ul><li><b>Healees</b> are the people receiving the healing.</li><li><b>Add each photo:</b> '+(phone ? 'tap <b>Upload</b> beside each healee.' : 'click <b>Upload</b>, paste with <b>'+(device==='mac'?'Cmd+V':'Ctrl+V')+'</b>, or drag several in together.')+'</li><li><b>Type each name</b> under its photo button. No photo? A name alone shows with a light.</li><li><b>Check:</b> press <b>Preview</b>.</li></ul>');
+      setChecklistInfo('quickSoundtrackInfo', '<ul><li><b>Songs are ready to use.</b> Keep them, or change any: upload your own, or choose one from the public library.</li><li><b>Between songs,</b> choose a pause, or a crossfade that blends one into the next.</li><li><b>Check:</b> press <b>Preview transition</b> to hear them meet.</li></ul>');
       setChecklistInfo('quickControlsInfo', phone ?
-        '<ul><li><b>Play:</b> starts your first song. It becomes <b>Stop</b>.</li><li><b>Fade song:</b> fades it out slowly.</li><li><b>Next song:</b> goes to your next song.</li><li><b>Next image:</b> Welcome, teaching, story, healees, Thank You.</li><li><b>Videos:</b> fade the song, then press play on the picture.</li><li><b>Previous image:</b> goes back.</li><li><b>Full Screen:</b> fills your sideways phone.</li><li><b>Reset:</b> back to Welcome and the first song.</li></ul><p>Guests see these buttons too, small and plain.</p>' :
-        '<ul><li><b>Play:</b> starts your first song. It becomes <b>Stop</b>.</li><li><b>Fade song:</b> fades it out slowly.</li><li><b>Next song:</b> goes to your next song.</li><li><b>Next image:</b> Welcome, teaching, story, healees, Thank You.</li><li><b>Videos:</b> fade the song, then press play on the picture.</li><li><b>Previous image:</b> goes back.</li><li><b>Song volume:</b> lowers only the song, so you can talk over it.</li><li><b>Reset:</b> back to Welcome and the first song.</li></ul><p>Guests see these buttons in full screen, small and plain. When you share part of the screen, they don&rsquo;t.</p>');
+        '<ul><li><b>Play:</b> starts your first song, then becomes <b>Stop</b>.</li><li><b>Fade song:</b> fades it out slowly.</li><li><b>Next song:</b> goes to your next song.</li><li><b>Next image:</b> goes from Welcome to teaching, story, healees and Thank You.</li><li><b>Previous image:</b> goes back.</li><li><b>Videos:</b> fade the song first, then press play on the picture.</li><li><b>Full Screen:</b> fills your sideways phone.</li><li><b>Reset:</b> back to Welcome and the first song.</li><li><b>A red button</b> needs you. Tap it to see what is missing. <b>Reset</b> is red until you press it once, before you begin.</li><li>Guests see these buttons too, small and plain.</li></ul>' :
+        '<ul><li><b>Play:</b> starts your first song, then becomes <b>Stop</b>.</li><li><b>Fade song:</b> fades it out slowly.</li><li><b>Next song:</b> goes to your next song.</li><li><b>Next image:</b> goes from Welcome to teaching, story, healees and Thank You.</li><li><b>Previous image:</b> goes back.</li><li><b>Videos:</b> fade the song first, then press play on the picture.</li><li><b>Song volume:</b> lowers only the song, so you can talk over it.</li><li><b>Full Screen:</b> fills your screen with the picture, the buttons and a small gray volume. Guests see them too.</li><li><b>Reset:</b> back to Welcome and the first song.</li><li><b>A red button</b> needs you. Tap it to see what is missing. <b>Reset</b> is red until you press it once, before you begin.</li></ul>');
       setChecklistInfo('quickTestInfo', desktopChecklistInfo.test);
-      document.querySelectorAll('#quickTestInfo [data-os]').forEach(function (m) { m.parentElement.style.display = (window.__hostingDevices || [device]).indexOf(m.getAttribute('data-os')) >= 0 ? '' : 'none'; });
+      sortByDevice();
       var fsTitle=document.getElementById('quickFullscreenTitle');
       if (fsTitle) fsTitle.textContent=phone?'Use full screen.':'Optional full screen.';
       setChecklistInfo('quickFullscreenInfo', phone ?
-        (device==='iphone' ? 'Tap <b>Full Screen</b>. If your iPhone has no full screen for web pages, hold it sideways and scroll until the picture fills the screen.' : 'Tap <b>Full Screen</b>.') :
+        (device==='iphone' ? '<ul><li>Tap <b>Full Screen</b>, so the picture fills your phone.</li><li><b>Nothing happens?</b> Some iPhones have no full screen for web pages. Hold it sideways and scroll until the picture fills the screen.</li></ul>' : '<ul><li>Tap <b>Full Screen</b>, so the picture fills your phone.</li><li><b>Exit Full Screen</b> brings you back to the same place.</li></ul>') :
         desktopChecklistInfo.fullscreen);
+    }
+    /* lists with data-os lines show the host's own device; the rest wait under Another device */
+    function sortByDevice() {
+      var mine = (window.__hostingDevices && window.__hostingDevices.length) ? window.__hostingDevices : [window.__hostingDevice];
+      document.querySelectorAll('[data-only]').forEach(function (e) { e.style.display = e.getAttribute('data-only').split(' ').some(function (o) { return mine.indexOf(o) >= 0; }) ? '' : 'none'; });
+      document.querySelectorAll('.bydevice').forEach(function (list) {
+        var more = list.nextElementSibling, rest = more.querySelector('ul');
+        var lines = [].concat(Array.prototype.slice.call(list.querySelectorAll('[data-os]')), Array.prototype.slice.call(rest.querySelectorAll('[data-os]')));
+        lines.sort(function (a, b) { return a.getAttribute('data-n') - b.getAttribute('data-n'); }).forEach(function (li) {
+          var own = li.getAttribute('data-os').split(' ').some(function (o) { return mine.indexOf(o) >= 0; });
+          (own ? list : rest).appendChild(li);
+        });
+      });
     }
     window.__hostingMode = 'laptop';
     window.__hostingDevice = '';
@@ -5059,13 +5040,13 @@ Press the space bar. Your script begins.</textarea>
       if (summary) summary.textContent = 'Instructions for ' + labels.join(' + ');
       var learnChecklist = document.getElementById('learnChecklist');
       var dndInfo = document.getElementById('quickDndInfo');
-      if (dndInfo) dndInfo.innerHTML = selected.length === 2 ? selected.map(function (d) { return '<p><b>' + deviceInfo[d].label + ':</b></p>' + deviceInfo[d].dnd.split('<p>')[0]; }).join('') + '<p>' + info.dnd.split('<p>')[1] : info.dnd;
+      if (dndInfo) dndInfo.innerHTML = '<ul><li><b>Why:</b> guests hear every ring your device makes.</li></ul>' + selected.map(function (d) { return (selected.length === 2 ? '<p><b>' + deviceInfo[d].label + ':</b></p>' : '') + deviceInfo[d].dnd; }).join('') + '<ul><li><b>Afterwards:</b> turn it off again.</li></ul>';
       applyDeviceChecklist(device, info);
       if (selected.length === 2) {
         var checklistSummary = document.getElementById('checklistSummary');
         if (checklistSummary) checklistSummary.textContent = 'Checklist for ' + labels.join(' + ') + ' dual hosting';
         var checklistIntro = document.getElementById('checklistIntro');
-        if (checklistIntro) checklistIntro.innerHTML = 'Check each box, and you&rsquo;re good to go. If your screen looks different from a step, take a screenshot and ask an AI, such as Muse.';
+        if (checklistIntro) checklistIntro.innerHTML = 'Check each box, and you&rsquo;re good to go. If your screen looks different from a step, take a screenshot and ask an AI, such as Muse. <b>Do these steps on the phone,</b> unless a step says computer.';
       }
       var dualInfo = document.getElementById('quickDualInfo');
       var dualItem = dualInfo && dualInfo.closest ? dualInfo.closest('.quick-item') : null;
@@ -5329,6 +5310,8 @@ Press the space bar. Your script begins.</textarea>
        outside the Zoom Portion of Screen green box (script strip below
        them when open). Phone: controls overlay the stage as before. */
     function placeMiniBar() {
+      /* one computer in full screen: the song volume shows on the picture too, in gray */
+      document.body.classList.toggle('fs-computer', !!(document.fullscreenElement || document.webkitFullscreenElement) && (window.__hostingDevices || []).length === 1 && window.__hostingMode !== 'phone');
       var bar = document.getElementById('miniBar');
       var below = document.getElementById('belowStageControls');
       var computer = !(document.fullscreenElement || document.webkitFullscreenElement) && (window.__hostingDevices || []).length > 0 &&
@@ -7489,8 +7472,8 @@ Press the space bar. Your script begins.</textarea>
 <script>
 (function(){
  var list=document.getElementById('quickChecklist'); if(!list)return;
- var groups=[['Advance preparation',['Enter healee photos','Upload soundtracks','Hear your voice over the music','Optional: post event','Size your browser','Set up scrolling','Know your controls','Preview presentation']],
- ['15 minutes before your session',['Set Do Not Disturb','Turn volume to 100%','Plug in headphones','Phone landscape mode','Enter Zoom meeting','Turn on mic and camera','Share screen with Zoom','Share sound with Zoom','Optional full screen','Use full screen']]];
+ var groups=[['Advance preparation',['Enter healee photos','Upload soundtracks','Hear your voice over the music','Turn on Original sound in Zoom','Optional: post event','Size your browser','Set up your script','Know your controls','Preview presentation']],
+ ['15 minutes before your session',['Set Do Not Disturb','Plug in headphones','Turn volume to 100%','Phone landscape mode','Enter Zoom meeting','Turn on mic and camera','Share screen with Zoom','Share sound with Zoom','Test your sound','Optional full screen','Use full screen']]];
  var items=Array.prototype.slice.call(list.querySelectorAll(':scope > .quick-item'));
  function titleOf(el){var t=el.querySelector('.quick-text b');return t?t.textContent.trim():'';}
  groups.forEach(function(g){var h=document.createElement('h3');h.className='checklist-group-heading';h.textContent=g[0];list.appendChild(h);
@@ -7615,18 +7598,11 @@ Press the space bar. Your script begins.</textarea>
    Re-applies after device-specific rewrites replace a body. */
 (function(){
   var CTX = {
-    'Set up scrolling':'Your script scrolls below the picture. Only you see it, because it stays outside Zoom&rsquo;s green border.',
-    'Optional: post event':'One WhatsApp post: your picture, with the time and links under it.',
     'Record meditation':'Record a meditation before the session, for any day or for today&rsquo;s healees by name.',
-    'Text scrolling':'Your words scroll under the picture, for your eyes only. It needs a computer. On a phone, speak freely or print your script.',
-    'Share this setup':'Send your whole setup to another device or host in one file.',
-    'Dual hosting':'The phone runs the program. The laptop shows faces and chat.',
     'Share your event':''
   };
   var DIAGRAM = {
-    'Dual hosting':['Phone: program','Laptop: faces + chat'],
-    'Optional: post event':['Enter the time','Share','Pick your group'],
-    'Share this setup':['Download setup file','Send it','Import there']
+    'Dual hosting':['Phone: program','Computer: faces + chat']
   };
   function titleOf(body){
     if(body.classList.contains('med-moreinfo-body')) return 'Record meditation';
