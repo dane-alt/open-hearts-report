@@ -1913,6 +1913,9 @@
     #layerHealees #facesRow .framewrap img, #layerHealees.rows3 #facesRow .framewrap img, #layerHealees.rows4 #facesRow .framewrap img { max-height:27cqh; }
     #layerHealees #topText, #layerHealees #extraText { font-size:5.6cqw; }
  }
+  /* a slimmer gold edge where the photos are small */
+  #layerHealees.smallgold #facesRow .framewrap { padding:4px; border-width:2px; box-shadow:0 0 0 1px #5e3f0a, 0 0 0 3px #f6e27a, 0 0 0 4px #7a4d0f, inset 0 0 0 1px #ffeeb0, 0 4px 16px rgba(0,0,0,.5); }
+  #layerHealees.smallgold figcaption { margin-top:8px; }
   /* 9 light instead of an empty photo */
   .framewrap .ph.light { height:48cqh; width:auto; max-width:100%; min-width:0; min-height:0; aspect-ratio:5/6; padding:0; background:radial-gradient(circle at 50% 46%, #fff6d8 0%, #f3cf86 26%, #a4643f 58%, #3b1c3f 100%); }
   .ph.light svg { width:46%; filter:drop-shadow(0 0 18px rgba(255,255,255,.9)); }
@@ -4170,10 +4173,19 @@ Press the space bar. Your script begins.</textarea>
     return { left: (W - w) / 2, top: (H - h) * yFrac, width: w, height: h,
              scaleX: w / (iw || 1600), scaleY: h / (ih || 900) };
   }
+  /* The pond picture on a tall screen (Dane, 2026-12-24): shown up to a tenth larger, never stretched.
+     Only the outer edges leave the screen; both big crystal groups stay in view. */
+  function lakeRect(W, H) {
+    var r = sceneBgRect(W, H, 1600, 900);
+    if (document.body.classList.contains('laptop-hosting') || W / H >= 16 / 9) return r;
+    var h = Math.min(H, W * 9 / 16 * 1.1), w = h * 16 / 9;
+    return { left: (W - w) / 2, top: (H - h) * (W / H <= 0.75 ? 0.30 : 0.5), width: w, height: h, scaleX: w / 1600, scaleY: h / 900 };
+  }
   function fitSceneBg(el) {
     var st = document.getElementById('stage');
     if (!st || !el) return;
-    var r = sceneBgRect(st.clientWidth, st.clientHeight,
+    var r = el.dataset.bgUrl === DEFAULT_HEALEES ? lakeRect(st.clientWidth, st.clientHeight)
+          : sceneBgRect(st.clientWidth, st.clientHeight,
                         parseFloat(el.dataset.bgIw) || 1600,
                         parseFloat(el.dataset.bgIh) || 900);
     var size = r.width + 'px ' + r.height + 'px';
@@ -4184,6 +4196,7 @@ Press the space bar. Your script begins.</textarea>
     if (el.id === 'bgHealees') { /* the lit crystals and the twinkles share the picture's own size and place */
       document.querySelectorAll('.crystals').forEach(function (c) { c.style.backgroundSize = size; c.style.backgroundPosition = pos; });
       document.querySelector('.healee-glow').style.cssText = 'inset:auto;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      placeHealees();
     }
     if (el.id === 'bgOpening') {
       /* Welcome text lives inside the fitted picture rectangle, so in a
@@ -4229,7 +4242,7 @@ Press the space bar. Your script begins.</textarea>
     if (typeof applyLogo === 'function') applyLogo();
   }
   window.addEventListener('resize', function () { requestAnimationFrame(refitStagePictures); });
-  window.addEventListener('orientationchange', function () { setTimeout(refitStagePictures, 60); });
+  window.addEventListener('orientationchange', function () { setTimeout(refitStagePictures, 60); setTimeout(refitStagePictures, 400); }); /* some phones report the new size late */
   /* 12B: refit whenever the stage itself changes size */
   if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(refitStagePictures); }).observe(document.getElementById('stage'));
   document.addEventListener('fullscreenchange', function () { requestAnimationFrame(refitStagePictures); });
@@ -4370,19 +4383,19 @@ Press the space bar. Your script begins.</textarea>
   }
   document.getElementById('inOpenText').addEventListener('input', renderOpenText);
   renderOpenText();
-  document.getElementById('inTopText').addEventListener('input', function () { document.getElementById('topText').textContent = this.value; fitTopRows(); });
+  document.getElementById('inTopText').addEventListener('input', function () { document.getElementById('topText').textContent = this.value; turnHealees(); });
   function renderExtraText() {
     var v = document.getElementById('inExtraText').value;
     var el = document.getElementById('extraText');
     el.textContent = v;
     el.style.display = v ? 'block' : 'none';
   }
-  document.getElementById('inExtraText').addEventListener('input', function () { renderExtraText(); fitTopRows(); });
+  document.getElementById('inExtraText').addEventListener('input', function () { renderExtraText(); turnHealees(); });
   /* Visual Preview buttons: jump to the stage showing that page as it will appear */
   document.querySelectorAll('[data-preview]').forEach(function (b) {
     b.addEventListener('click', function () {
       renderOpenText(); renderExtraText();
-      document.getElementById('topText').textContent = document.getElementById('inTopText').value; fitTopRows();
+      document.getElementById('topText').textContent = document.getElementById('inTopText').value; turnHealees();
       if (b.dataset.preview === 'healees') { healeePage = 0; if (typeof renderFaces === 'function') renderFaces(); }
       applyLogo();
       showScene(b.dataset.preview);
@@ -4528,7 +4541,7 @@ Press the space bar. Your script begins.</textarea>
       fig.style.width = (pageItems.length === 1) ? 'min(36.8%, 432px)' : widths[pageItems.length];
       var fr = document.createElement('div');
       fr.className = 'framewrap';
-      if (h.photo) { var img = document.createElement('img'); img.src = h.photo; img.alt = ''; fr.appendChild(img); }
+      if (h.photo) { var img = document.createElement('img'); img.onload = turnHealees; img.src = h.photo; img.alt = ''; fr.appendChild(img); }
       else { var ph = document.createElement('div'); ph.className = 'ph light'; ph.innerHTML = '<svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#fff" d="M12 21S1 14.2 1 7.1C1 3.6 3.7 1 6.9 1 9 1 11 2.200 12 4c1-1.800 3-3 5.100-3C20.300 1 23 3.600 23 7.100 23 14.200 12 21 12 21z"/></svg>'; fr.appendChild(ph); }
       var cap = document.createElement('figcaption');
       var nm = document.createElement('div'); nm.textContent = h.name || '';
@@ -4538,15 +4551,111 @@ Press the space bar. Your script begins.</textarea>
     });
     if (typeof renderPresence === 'function') renderPresence();
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
+    turnHealees();
+    requestAnimationFrame(turnHealees);
+  }
+  /* The photos always sit in the lake (Dane, 2026-12-24): on every screen shape the words, frames and
+     names stay inside the pond picture, and the frames between the two big crystal groups.
+     Where the usual sizes already do that, nothing changes; otherwise the block moves onto the lake
+     and gets smaller until it fits. On an upright screen it is sized from the lake itself. */
+  function placeHealees() {
+    var st = document.getElementById('stage'), layer = document.getElementById('layerHealees');
+    if (!st || !layer || !st.clientWidth || !st.clientHeight) return;
+    var W = st.clientWidth, H = st.clientHeight, box = layer.querySelector('.content'), row = document.getElementById('facesRow');
+    var top = document.getElementById('topText'), ex = document.getElementById('extraText'), bg = document.getElementById('bgHealees');
+    var figs = [].slice.call(row.children), frames = figs.map(function (f) { return f.querySelector('.framewrap'); });
+    var pics = frames.map(function (f) { return f.firstElementChild; }), caps = figs.map(function (f) { return f.querySelector('figcaption'); });
+    var own = !!bg.dataset.bgUrl && bg.dataset.bgUrl !== DEFAULT_HEALEES;
+    var r = own ? sceneBgRect(W, H, parseFloat(bg.dataset.bgIw) || 1600, parseFloat(bg.dataset.bgIh) || 900) : lakeRect(W, H);
+    /* back to the usual sizes */
+    box.removeAttribute('style'); row.removeAttribute('style'); top.style.fontSize = ''; ex.style.fontSize = ''; top.style.marginBottom = '';
+    layer.classList.remove('smallgold');
+    figs.forEach(function (f, i) { f.style.width = f.dataset.w || f.style.width; f.dataset.w = f.style.width; pics[i].style.maxHeight = ''; if (pics[i].tagName !== 'IMG') pics[i].style.height = ''; caps[i].style.fontSize = ''; });
     fitTopRows();
-    /* Intro-to-frame gap = frame-to-name gap, exactly. */
-    requestAnimationFrame(function () {
-      var cap = row.querySelector('figcaption');
-      var fr = row.querySelector('.framewrap');
-      var top = document.getElementById('topText');
-      if (cap && fr && top) top.style.marginBottom =
-        Math.max(0, cap.getBoundingClientRect().top - fr.getBoundingClientRect().bottom) + 'px';
-    });
+    var bar = document.getElementById('miniBar'), barTop = bar && st.contains(bar) && bar.offsetHeight ? bar.offsetTop : H;
+    var seenL = Math.max(0, r.left), seenR = Math.min(W, r.left + r.width);
+    var Z = { t: r.top + r.height * 0.03, b: Math.min(r.top + r.height * 0.93, barTop - 6),
+              l: Math.max(seenL + 6, r.left + r.width * (own ? 0.03 : 0.164)), r: Math.min(seenR - 6, r.left + r.width * (own ? 0.97 : 0.836)),
+              wl: seenL + (seenR - seenL) * 0.025, wr: seenR - (seenR - seenL) * 0.025 };
+    var o = st.getBoundingClientRect(), k = o.width / W || 1;
+    function gap() { if (caps[0]) top.style.marginBottom = Math.max(0, (caps[0].getBoundingClientRect().top - frames[0].getBoundingClientRect().bottom) / k) + 'px'; }
+    function ink(el) { var g = document.createRange(); g.selectNodeContents(el); var q = g.getBoundingClientRect(); return { l: (q.left - o.left) / k, r: (q.right - o.left) / k, t: (q.top - o.top) / k, b: (q.bottom - o.top) / k, w: q.width }; }
+    function inside() {
+      gap();
+      var e = 0.75, gold = layer.classList.contains('smallgold') ? 4 : 7, ok = true;
+      [ex, top].forEach(function (t) { if (t.style.display === 'none') return; var q = ink(t); if (q.w && (q.t < Z.t - e || q.b > Z.b + e || q.l < Z.wl - e || q.r > Z.wr + e)) ok = false; });
+      figs.forEach(function (f, i) {
+        var q = frames[i].getBoundingClientRect(), n = ink(caps[i]);
+        if ((q.left - o.left) / k - gold < Z.l - e || (q.right - o.left) / k + gold > Z.r + e || (q.bottom - o.top) / k + gold > Z.b + e || (q.top - o.top) / k - gold < Z.t - e) ok = false;
+        if (n.w && (n.l < Z.l - e || n.r > Z.r + e || n.b > Z.b + e)) ok = false;
+      });
+      return ok;
+    }
+    function set(M, width, cap) {
+      figs.forEach(function (f, i) { if (width) f.style.width = width; pics[i].style.maxHeight = M + 'px'; if (pics[i].tagName !== 'IMG') pics[i].style.height = M + 'px'; if (cap) caps[i].style.fontSize = cap + 'px'; });
+      if (!cap) return;
+      /* a name is never cut in the middle of a word: all names get a little smaller together */
+      caps.forEach(function (c) { c.style.overflowWrap = 'normal'; });
+      for (var z = cap; z > 9.5 && caps.some(function (c) { return c.scrollWidth > c.clientWidth; });) { z *= 0.94; caps.forEach(function (c) { c.style.fontSize = z * 0.985 + 'px'; }); }
+      caps.forEach(function (c) { c.style.overflowWrap = ''; });
+    }
+    var upright = W / H <= 0.75, n = figs.length, lakeW = Z.r - Z.l;
+    if (!upright && inside()) return;
+    /* small photos rest on the water instead of floating at the skyline */
+    function settle() {
+      var fb = 0, low = 0;
+      figs.forEach(function (f, i) { var q = frames[i].getBoundingClientRect(), e = ink(caps[i]); fb = Math.max(fb, (q.bottom - o.top) / k); low = Math.max(low, (q.bottom - o.top) / k + 8, e.w ? e.b : 0); });
+      var d = Math.min(Z.b - low, r.top + r.height * 0.74 - fb);
+      if (d > 1) box.style.top = Z.t + d + 'px';
+    }
+    /* put the block on the lake */
+    box.style.cssText = 'left:' + seenL + 'px;right:auto;width:' + (seenR - seenL) + 'px;top:' + Z.t + 'px;bottom:auto;height:' + (Z.b - Z.t) + 'px;';
+    box.style.setProperty('padding', '0', 'important');
+    fitTopRows();
+    var words = parseFloat(getComputedStyle(top).fontSize), ws = 1, M, i;
+    function sizeWords() { top.style.fontSize = ex.style.fontSize = words * ws + 'px'; }
+    if (!n) { for (i = 0; i < 20 && !inside(); i++) { ws *= 0.95; sizeWords(); } return; }
+    if (upright || lakeW < 420) layer.classList.add('smallgold');
+    if (upright) {
+      top.classList.remove('onerow'); words = Math.min(words, r.height * 0.092);
+      var big = Math.max(13, Math.min(r.height * 0.075, 30)), good = r.height * (n > 3 ? 0.2 : 0.34), best = null;
+      var lay = function (c) { /* one arrangement, with the largest photos that fit */
+        var cols = Math.ceil(n / c.rows), g = Math.max(8, lakeW * 0.03), fw = Math.floor((lakeW - g * (cols - 1)) / cols) - 1 + 'px';
+        row.style.cssText = 'gap:' + (r.height * 0.02) + 'px ' + g + 'px;width:' + lakeW + 'px;flex-wrap:wrap;margin-left:' + (Z.l + Z.r - seenL - seenR) + 'px';
+        ws = c.ws; sizeWords();
+        if (c.M) { set(c.M, fw, c.cap); gap(); return; }
+        var lo = 12, hi = r.height * 0.62;
+        for (var j = 0; j < 7; j++) { M = (lo + hi) / 2; set(M, fw, c.cap); if (inside()) lo = M; else hi = M; }
+        set(lo, fw, c.cap); c.M = lo; c.ok = inside();
+        c.photo = Math.min.apply(null, pics.map(function (p) { return p.getBoundingClientRect().height / k; }));
+      };
+      search: for (var ri = n > 3 ? 2 : 1; ri > 0; ri--) for (var wi = 0; wi < 4; wi++) for (var ci = 0; ci < 2; ci++) {
+        var c = { rows: ri, ws: [1, 0.85, 0.72, 0.6][wi], cap: ci ? Math.max(12, big * 0.72) : big };
+        lay(c);
+        if (c.ok && (!best || c.photo > best.photo * 1.12)) best = c;
+        if (best && best.photo >= good) break search;
+      }
+      if (best) { lay(best); settle(); }
+      return;
+    }
+    /* usual look, a little smaller: photos first, then the words */
+    M = parseFloat(getComputedStyle(pics[0]).maxHeight) || H * 0.48;
+    if (parseFloat(getComputedStyle(pics[0]).height) && pics[0].tagName !== 'IMG') M = parseFloat(getComputedStyle(pics[0]).height);
+    var share = parseFloat({ 1: 36.8, 2: 28, 3: 22.4, 4: 17.6, 5: 14.4, 6: 12 }[n]) / 100 * (seenR - seenL), gp = 0.04 * (seenR - seenL);
+    var fit = Math.min(1, (lakeW - 16) / (n * share + (n - 1) * gp));
+    var names = parseFloat(getComputedStyle(caps[0]).fontSize);
+    row.style.width = lakeW + 'px'; row.style.marginLeft = (Z.l + Z.r - seenL - seenR) + 'px';
+    /* the words first, by themselves, so a wide line never makes the photos or names smaller */
+    var wide = function () { return [ex, top].some(function (t) { if (t.style.display === 'none') return false; var q = ink(t); return q.w && (q.l < Z.wl || q.r > Z.wr); }); };
+    while (ws > 0.7 && wide()) { ws *= 0.985; sizeWords(); }
+    var ws0 = ws;
+    for (var s = 1; s > 0.3; s *= 0.97) {
+      row.style.gap = gp * Math.min(fit, 1) + 'px';
+      set(M * s, share * fit + 'px', names * Math.max(0.55, 1 - (1 - s) * 1.6));
+      if (s < 0.86) { ws = ws0 * Math.max(0.7, s / 0.86); sizeWords(); }
+      if (inside()) break;
+    }
+    settle();
   }
   /* 7B: two rows above one photo, one row above two or more. If a wrapped optional line leaves
      no room, or the row would be too small to read (a phone held upright), it adapts. */
@@ -4571,15 +4680,10 @@ Press the space bar. Your script begins.</textarea>
     var rows = exRows + textRows(top);
     layer.classList.toggle('rows3', rows === 3); layer.classList.toggle('rows4', rows > 3);
   }
-  if (window.ResizeObserver) new ResizeObserver(function () { fitTopRows(); }).observe(document.getElementById('stage'));
-  window.addEventListener('resize', function () {
-    fitTopRows();
-    var cap = document.querySelector('#facesRow figcaption');
-    var fr = document.querySelector('#facesRow .framewrap');
-    var top = document.getElementById('topText');
-    if (cap && fr && top) top.style.marginBottom =
-      Math.max(0, cap.getBoundingClientRect().top - fr.getBoundingClientRect().bottom) + 'px';
-  });
+  /* the lake is always fitted first, then the photos on it, so when a phone is turned they move together, at once */
+  function turnHealees() { fitSceneBg(document.getElementById('bgHealees')); }
+  if (window.ResizeObserver) new ResizeObserver(turnHealees).observe(document.getElementById('stage'));
+  window.addEventListener('resize', turnHealees);
   chipGroup('pageChips', 'pages', function (v) { perPage = Math.min(+v, maxHealees); healeePage = 0; renderFaces(); });
   document.querySelector('#pageChips [data-pages="2"]').classList.add('on');
   document.getElementById('maxHealees').addEventListener('change', function () {
@@ -5513,7 +5617,7 @@ Press the space bar. Your script begins.</textarea>
     }
     var fp = parseFloat(getComputedStyle(frame).paddingLeft) + 10; /* frame and its gold edge */
     var w = Math.max(40, Math.min(W * 0.96 - 2 * fp, (H - pad - low - words - 2 * fp) * a)), h = w / a;
-    var total = words + h + 2 * fp, lake = sceneBgRect(W, H, 1600, 900);
+    var total = words + h + 2 * fp, lake = lakeRect(W, H);
     var mid = portrait ? lake.top + lake.height / 2 : (pad + H - low) / 2;
     var top = Math.max(portrait ? Math.min(lake.top + 12, H - low - total) : pad, Math.min(mid - total / 2, H - low - total));
     tx.style.top = top + 'px';
@@ -5848,7 +5952,7 @@ Press the space bar. Your script begins.</textarea>
       else el.value = st.fields[id];
     });
     renderOpenText();
-    document.getElementById('topText').textContent = document.getElementById('inTopText').value; fitTopRows();
+    document.getElementById('topText').textContent = document.getElementById('inTopText').value; turnHealees();
     renderExtraText();
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
       var sl = document.getElementById('vol' + (i + 1));
