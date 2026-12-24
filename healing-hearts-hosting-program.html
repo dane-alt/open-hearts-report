@@ -1891,13 +1891,13 @@
   #stage { container-type:size; }
   #layerHealees .content { padding:2cqh 3% 2cqh !important; }
   body.phone-hosting #layerHealees .content { padding-bottom:3cqh !important; }
-  #layerHealees #topText, #layerHealees #extraText { font-size:min(3.4cqw, 6.2cqh); line-height:1.14; letter-spacing:.5px; max-width:19em; text-wrap:balance; margin-top:0;
+  #layerHealees #topText, #layerHealees #extraText { font-size:min(2.55cqw, 4.65cqh); line-height:1.14; letter-spacing:.5px; max-width:19em; text-wrap:balance; margin-top:0;
     text-shadow:0 2px 14px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.85); }
   /* 7A was taken back: the name keeps its smaller, lighter lettering */
   #layerHealees figcaption { margin-top:max(12px, 2.6cqh); }
   #layerHealees #facesRow .framewrap { padding:min(13px, 2cqh); }
   #layerHealees #facesRow .framewrap img { max-height:48cqh; }
-  /* 7B: one photo has the line above it on two rows; two or more photos have it on one row.
+  /* 7B: the line above the photos has two rows; with the host's own line above it, one row over two or more photos.
      The photo gives up height only when three rows or more stand above it. */
   #layerHealees #extraText { max-width:100%; margin-bottom:1.2cqh; }
   #layerHealees #topText.onerow { max-width:none; white-space:nowrap; }
@@ -1911,7 +1911,7 @@
   @media (max-aspect-ratio:3/4) {
     #layerHealees .content { padding:3cqh 4% 132px !important; }
     #layerHealees #facesRow .framewrap img, #layerHealees.rows3 #facesRow .framewrap img, #layerHealees.rows4 #facesRow .framewrap img { max-height:27cqh; }
-    #layerHealees #topText, #layerHealees #extraText { font-size:5.6cqw; }
+    #layerHealees #topText, #layerHealees #extraText { font-size:4.2cqw; }
  }
   /* a slimmer gold edge where the photos are small */
   #layerHealees.smallgold #facesRow .framewrap { padding:4px; border-width:2px; box-shadow:0 0 0 1px #5e3f0a, 0 0 0 3px #f6e27a, 0 0 0 4px #7a4d0f, inset 0 0 0 1px #ffeeb0, 0 4px 16px rgba(0,0,0,.5); }
@@ -4566,10 +4566,14 @@ Press the space bar. Your script begins.</textarea>
     var pics = frames.map(function (f) { return f.firstElementChild; }), caps = figs.map(function (f) { return f.querySelector('figcaption'); });
     var own = !!bg.dataset.bgUrl && bg.dataset.bgUrl !== DEFAULT_HEALEES;
     var r = own ? sceneBgRect(W, H, parseFloat(bg.dataset.bgIw) || 1600, parseFloat(bg.dataset.bgIh) || 900) : lakeRect(W, H);
+    var mb = document.getElementById('miniBar'), key = [W, H, mb && mb.offsetTop, mb && mb.offsetHeight, r.left, r.top, r.width, r.height, st.offsetWidth, layer.classList.contains('on'), document.body.className, top.textContent, ex.textContent, ex.style.display, document.fonts ? document.fonts.status : '']
+      .concat(pics.map(function (p, i) { return p.naturalWidth + 'x' + p.naturalHeight + caps[i].textContent; })).join('|');
+    var same = placeHealees.key === key && placeHealees.best;
+    placeHealees.key = key; placeHealees.best = null;
     /* back to the usual sizes */
     box.removeAttribute('style'); row.removeAttribute('style'); top.style.fontSize = ''; ex.style.fontSize = ''; top.style.marginBottom = '';
     layer.classList.remove('smallgold');
-    figs.forEach(function (f, i) { f.style.width = f.dataset.w || f.style.width; f.dataset.w = f.style.width; pics[i].style.maxHeight = ''; if (pics[i].tagName !== 'IMG') pics[i].style.height = ''; caps[i].style.fontSize = ''; });
+    figs.forEach(function (f, i) { f.style.width = f.dataset.w || f.style.width; f.dataset.w = f.style.width; pics[i].style.maxHeight = ''; if (pics[i].tagName !== 'IMG') pics[i].style.height = ''; caps[i].style.fontSize = ''; caps[i].style.marginTop = ''; });
     fitTopRows();
     var bar = document.getElementById('miniBar'), barTop = bar && st.contains(bar) && bar.offsetHeight ? bar.offsetTop : H;
     var seenL = Math.max(0, r.left), seenR = Math.min(W, r.left + r.width);
@@ -4592,14 +4596,18 @@ Press the space bar. Your script begins.</textarea>
     }
     function set(M, width, cap) {
       figs.forEach(function (f, i) { if (width) f.style.width = width; pics[i].style.maxHeight = M + 'px'; if (pics[i].tagName !== 'IMG') pics[i].style.height = M + 'px'; if (cap) caps[i].style.fontSize = cap + 'px'; });
-      if (!cap) return;
+      if (cap) fitNames(cap);
+    }
+    function fitNames(cap) {
       /* a name is never cut in the middle of a word: all names get a little smaller together */
       caps.forEach(function (c) { c.style.overflowWrap = 'normal'; });
-      for (var z = cap; z > 9.5 && caps.some(function (c) { return c.scrollWidth > c.clientWidth; });) { z *= 0.94; caps.forEach(function (c) { c.style.fontSize = z * 0.985 + 'px'; }); }
+      for (var z = cap; z > 9.5 && caps.some(function (c) { c.style.width = 'min-content'; var w = c.getBoundingClientRect().width; c.style.width = ''; return w > c.parentNode.getBoundingClientRect().width - 0.5 * k; });) { z *= 0.94; caps.forEach(function (c) { c.style.fontSize = z * 0.985 + 'px'; }); }
       caps.forEach(function (c) { c.style.overflowWrap = ''; });
     }
     var upright = W / H <= 0.75, n = figs.length, lakeW = Z.r - Z.l;
-    if (!upright && inside()) return;
+    var side = !upright && H <= 520 && document.body.classList.contains('phone-hosting'), pair = side && n === 2,
+        stack = !upright && (n === 6 || (n === 4 && !side)); /* on a phone held sideways four stay in one row, where they are larger */
+    if (!upright && !stack && !pair && inside()) { if (n) fitNames(parseFloat(getComputedStyle(caps[0]).fontSize)); return; }
     /* small photos rest on the water instead of floating at the skyline */
     function settle() {
       var fb = 0, low = 0;
@@ -4616,8 +4624,8 @@ Press the space bar. Your script begins.</textarea>
     if (!n) { for (i = 0; i < 20 && !inside(); i++) { ws *= 0.95; sizeWords(); } return; }
     if (upright || lakeW < 420) layer.classList.add('smallgold');
     if (upright) {
-      top.classList.remove('onerow'); words = Math.min(words, r.height * 0.092);
-      var big = Math.max(13, Math.min(r.height * 0.075, 30)), good = r.height * (n > 3 ? 0.2 : 0.34), best = null;
+      top.classList.remove('onerow'); words = Math.min(words, r.height * 0.069);
+      var big = Math.max(13, Math.min(r.height * 0.075, 30)), good = r.height * (n > 3 ? (n === 4 && r.height < 350 ? 0.235 : 0.2) : 0.34), best = null;
       var lay = function (c) { /* one arrangement, with the largest photos that fit */
         var cols = Math.ceil(n / c.rows), g = Math.max(8, lakeW * 0.03), fw = Math.floor((lakeW - g * (cols - 1)) / cols) - 1 + 'px';
         row.style.cssText = 'gap:' + (r.height * 0.02) + 'px ' + g + 'px;width:' + lakeW + 'px;flex-wrap:wrap;margin-left:' + (Z.l + Z.r - seenL - seenR) + 'px';
@@ -4628,14 +4636,48 @@ Press the space bar. Your script begins.</textarea>
         set(lo, fw, c.cap); c.M = lo; c.ok = inside();
         c.photo = Math.min.apply(null, pics.map(function (p) { return p.getBoundingClientRect().height / k; }));
       };
+      if (same) lay(same);
+      if (same && inside()) { settle(); placeHealees.best = same; return; }
       search: for (var ri = n > 3 ? 2 : 1; ri > 0; ri--) for (var wi = 0; wi < 4; wi++) for (var ci = 0; ci < 2; ci++) {
-        var c = { rows: ri, ws: [1, 0.85, 0.72, 0.6][wi], cap: ci ? Math.max(12, big * 0.72) : big };
+        var c = { rows: ri, ws: (ri < 2 ? [1, 0.85, 0.72, 0.6] : r.height < 350 ? [0.72, 0.6, 0.5, 0.42] : [0.85, 0.72, 0.6, 0.5])[wi], cap: ci ? Math.max(12, big * 0.72) : big };
         lay(c);
-        if (c.ok && (!best || c.photo > best.photo * 1.12)) best = c;
+        if (c.ok && (!best || c.photo > best.photo * (c.ws < 0.7 ? 1.3 : 1.12))) best = c;
         if (best && best.photo >= good) break search;
       }
-      if (best) { lay(best); settle(); }
+      if (best) { lay(best); settle(); placeHealees.best = best; }
       return;
+    }
+    /* four photos 2 over 2, six 3 over 3 (Dane, 2026-12-24), and two on a phone held sideways:
+       close together, with the largest photos that fit */
+    if (stack || pair) {
+      var cols = stack ? n / 2 : 2, room = (lakeW - 16) / cols, top0 = null;
+      var grid = function (c) {
+        var gx = r.width * (pair ? 0.05 : 0.04);
+        ws = c.ws; sizeWords();
+        var put = function (m) {
+          row.style.cssText = 'display:grid;justify-content:center;align-items:start;gap:' + r.height * (pair ? 0 : 0.016) + 'px ' + gx + 'px;width:' + lakeW + 'px;margin-left:' + (Z.l + Z.r - seenL - seenR) + 'px;grid-template-columns:repeat(' + cols + ',' + Math.floor(room - gx) + 'px)';
+          set(m, '100%', c.cap);
+          caps.forEach(function (p) { p.style.marginTop = Math.max(8, r.height * 0.012) + (layer.classList.contains('smallgold') ? 0 : 3) + 'px'; });
+          var w = 0; frames.forEach(function (f, i) { var e = ink(caps[i].firstElementChild); w = Math.max(w, f.getBoundingClientRect().width / k, e.r - e.l + 2); });
+          row.style.gridTemplateColumns = 'repeat(' + cols + ',' + Math.min(room - gx, Math.ceil(w)) + 'px)';
+        };
+        if (c.M) { put(c.M); gap(); return; }
+        var lo = 12, hi = r.height * 0.62;
+        for (var j = 0; j < 8; j++) { M = (lo + hi) / 2; put(M); if (inside()) lo = M; else hi = M; }
+        put(lo); c.M = lo; c.ok = inside();
+        c.photo = Math.min.apply(null, pics.map(function (p) { return p.getBoundingClientRect().height / k; }));
+      };
+      var usual = parseFloat(getComputedStyle(caps[0]).fontSize), tall = r.height * (pair ? 0.075 : 0.034), cap0 = Math.max(12, Math.min(usual, tall));
+      if (same) grid(same);
+      if (same && inside()) { settle(); placeHealees.best = same; return; }
+      pick: for (var a = 0; a < 4; a++) for (var b = 0; b < 2; b++) {
+        var t = { ws: [1, 0.88, 0.76, 0.64][a], cap: b ? Math.max(11, cap0 * 0.8) : cap0 };
+        grid(t);
+        if (t.ok && (!top0 || t.photo > top0.photo * 1.12)) top0 = t;
+        if (top0 && top0.photo >= r.height * (pair ? 0.4 : 0.2)) break pick;
+      }
+      if (top0) { grid(top0); settle(); placeHealees.best = top0; return; }
+      row.removeAttribute('style'); caps.forEach(function (p) { p.style.marginTop = ''; });
     }
     /* usual look, a little smaller: photos first, then the words */
     M = parseFloat(getComputedStyle(pics[0]).maxHeight) || H * 0.48;
@@ -4656,8 +4698,8 @@ Press the space bar. Your script begins.</textarea>
     }
     settle();
   }
-  /* 7B: two rows above one photo, one row above two or more. If a wrapped optional line leaves
-     no room, or the row would be too small to read (a phone held upright), it adapts. */
+  /* 7B: two rows above the photos (Dane, 2026-12-24). One row only when the host's own line stands above it
+     and there are two or more photos. If a wrapped optional line leaves no room, or the row would be too small to read (a phone held upright), it adapts. */
   function textRows(el) {
     var g = document.createRange(); g.selectNodeContents(el);
     var tops = []; [].forEach.call(g.getClientRects(), function (q) { if (q.width && !tops.some(function (t) { return Math.abs(t - q.top) < 4; })) tops.push(q.top); });
@@ -4668,13 +4710,15 @@ Press the space bar. Your script begins.</textarea>
     if (!layer || !top || !layer.clientWidth) return;
     top.classList.remove('onerow'); top.style.fontSize = '';
     var exRows = ex && ex.style.display !== 'none' && ex.textContent.trim() ? textRows(ex) : 0;
-    if (document.querySelectorAll('#facesRow .healee').length > 1 || exRows > 1) {
+    var many = document.querySelectorAll('#facesRow .healee').length > 1;
+    if (many || exRows > 1) {
       top.classList.add('onerow');
       var g = document.createRange(); g.selectNodeContents(top);
       var base = parseFloat(getComputedStyle(top).fontSize), w = g.getBoundingClientRect().width;
-      var size = Math.min(base, base * layer.clientWidth * 0.94 / Math.max(1, w));
-      if (size < Math.max(15, base * 0.7)) top.classList.remove('onerow');
-      else if (size < base) top.style.fontSize = (size / layer.clientWidth * 100).toFixed(3) + 'cqw';
+      var size = Math.min(base, base * layer.clientWidth * 0.705 / Math.max(1, w));
+      if (size < Math.max(11, base * 0.7)) { size = base; top.classList.remove('onerow'); }
+      else if (!exRows) top.classList.remove('onerow');
+      if (size < base) top.style.fontSize = (size / layer.clientWidth * 100).toFixed(3) + 'cqw';
     }
     var rows = exRows + textRows(top);
     layer.classList.toggle('rows3', rows === 3); layer.classList.toggle('rows4', rows > 3);
