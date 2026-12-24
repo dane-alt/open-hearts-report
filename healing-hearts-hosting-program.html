@@ -2553,10 +2553,10 @@
     <div class="rowline"><button type="button" id="btnHealeeLink">Copy for healees</button></div>
   </div>
   <div class="panel">
-    <h2>For anyone who&rsquo;d like to share</h2>
+    <h2>For everyone else who&rsquo;d like to share</h2>
     <p class="hint" style="margin-top:0">Optional. Paste this in the Zoom chat on the Thank You page. It opens a short form.</p>
-    <textarea id="postText" rows="4" style="width:100%" readonly aria-label="Message for everyone"></textarea>
-    <div class="rowline"><button type="button" id="btnLink">Copy for everyone</button></div>
+    <textarea id="postText" rows="4" style="width:100%" readonly aria-label="Message for everyone else"></textarea>
+    <div class="rowline"><button type="button" id="btnLink">Copy for everyone else</button></div>
   </div>
   <div class="panel bigform">
     <h2>Your host report</h2>
@@ -2586,7 +2586,6 @@
       <p id="hostSay" class="hint" role="status" style="text-align:center; font-size:17px;"></p>
       <textarea id="hostCopy" class="hidden" rows="8" readonly aria-label="Your report, to copy"></textarea>
       <button type="button" id="hostByMail" class="hidden" style="display:block; margin:10px auto 0;">Send it by email</button>
-      <p class="hint" style="text-align:center;"><a href="https://dane-alt.github.io/open-hearts-report/report-a-session.html#first" target="_blank" rel="noopener" style="color:#9fc3ee;">First time? Tell us about yourself, once</a></p>
     </div>
   </div>
   </div><!-- /scienceSection -->
@@ -2710,7 +2709,7 @@
       <p style="margin-top:14px;" class="healeeMsg"><b>Message for healees.</b> Keep <b>{LINK}</b> where the form link should appear.</p>
       <textarea class="healeeMsg" id="healeeTemplate" rows="4" style="width:100%" aria-label="Message for healees">Healees, thank you. Rest first. Then, in the next 30 minutes, tap here and tell us how it was. It takes a minute: {LINK}</textarea>
       <p style="margin-top:14px;"><b>Message for everyone else.</b></p>
-      <textarea id="postTemplate" rows="4" style="width:100%">If you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!</textarea>
+      <textarea id="postTemplate" rows="4" style="width:100%">Everyone else, if you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!</textarea>
       <h3 style="margin-top:22px;">Tutorial videos</h3>
       <p>Paste your own YouTube links. Each button shows once you add its video.</p>
       <div class="tutorialfield">
@@ -4691,7 +4690,7 @@ Press the space bar. Your script begins.</textarea>
   });
   applyMaxHealees();
   var PAGES = 'https://dane-alt.github.io/open-hearts-report/';
-  var SCIENCE_URL = ''; /* the private sheet's address, filled in when it goes live */
+  var SCIENCE_URL = 'https://script.google.com/macros/s/AKfycbxPRhi_ddI6A_qbGhI3St-vk5MqwAOcvn_RJOM1AQWpfVLBQmidJz3JmPstx6ZUdzoixA/exec'; /* the private sheet: it only takes reports in, nobody can read it from here */
   /* one code for the night, so every report from it can be counted together */
   function sessionCode() {
     var d = new Date(), day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), was = '';
@@ -5947,6 +5946,7 @@ Press the space bar. Your script begins.</textarea>
       if (!el || el.type === 'file') return;
       if (id === 'masterVol' || id === 'liveVol') return; /* the song volume always opens at 100%, so the slider and the sound agree */
       if (id === 'postTemplate' && String(st.fields[id]).trim() === 'Please take some time after the group chat to share your experience in the science link in the group chat. To open the form click here: {LINK} Thanks so much for bringing light into the world!') return; /* never edited: use the shorter words */
+      if (id === 'postTemplate' && String(st.fields[id]).trim() === 'If you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!') return; /* never edited: healees have their own message now */
       if (id === 'hostChecklistText' && String(st.fields[id]).replace(/\r/g, '').trim() === OLD_CHECKLIST) return; /* never edited by the host: use the new steps */
       if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st.fields[id];
       else el.value = st.fields[id];

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Share your story | Open Hearts Healing Group</title>
+<style>*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.45}
+main{max-width:620px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:32px;line-height:1.2;font-weight:400;text-align:center;color:#dfbc6d;margin:6px 0 12px}
+h2{font-size:23px;line-height:1.3;font-weight:700;margin:30px 0 10px}
+p{margin:0 0 12px}
+.lead{text-align:center}
+.soft{color:#cfcfcf;font-size:17px}
+label{display:block;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=number],textarea,select{width:100%;padding:13px;font:inherit;font-size:19px;color:#000;background:#fff;border:2px solid #999;border-radius:12px}
+textarea{min-height:104px;resize:vertical}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{color:#a9cdf5}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.chips button,.two button{min-height:50px;border-radius:12px;border:1px solid #777;background:#1f1f1f;color:#fff;font-size:18px}
+.chips button[aria-pressed=true],.two button[aria-pressed=true]{background:#dfbc6d;border-color:#dfbc6d;color:#1c150e;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gold,.plain,.rec{display:block;width:100%;min-height:58px;padding:12px 16px;border-radius:14px;font-size:21px;font-weight:700}
+.gold{background:#dfbc6d;color:#1c150e;border:0}
+.plain{background:#1f1f1f;color:#fff;border:1px solid #777;font-weight:400;font-size:19px;min-height:52px}
+.rec{background:#a81d1d;color:#fff;border:0;min-height:68px;font-size:23px}
+.rec.on{background:#1f1f1f;border:3px solid #d33}
+.gold+.plain,.plain+.plain,.rec+*{margin-top:10px}
+button[disabled]{opacity:.55;cursor:default}
+.box{border:1px solid #555;border-radius:16px;padding:16px;margin:12px 0}
+.or{text-align:center;color:#cfcfcf;margin:14px 0 8px}
+.time{font-size:30px;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0}
+.meter{height:12px;border-radius:9px;background:#333;overflow:hidden;margin:8px 0 14px}
+.meter i{display:block;height:100%;width:0;background:#5fbf77}
+.bar{height:14px;border-radius:9px;background:#333;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#dfbc6d}
+.say{margin:14px 0;padding:14px;border-radius:14px;border:2px solid #dfbc6d;text-align:center}
+.say.bad{border-color:#e06a5a}
+.agree{font-size:16px;color:#dcdcdc;margin:20px 0 12px}
+video{display:block;width:100%;max-height:62vh;background:#111;border-radius:16px}
+video.mirror{transform:scaleX(-1)}
+.checks label{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.checks input{width:26px;height:26px;margin:2px 0 0;accent-color:#dfbc6d;flex:none}
+summary{cursor:pointer;padding:12px 0;font-weight:700;color:#dfbc6d}
+.hp{position:absolute;left:-9999px;height:1px;overflow:hidden}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div id="story">
+<h1>Share your story</h1>
+<p class="lead">It doesn't have to be amazing. We'd love to see how you're doing.</p>
+
+<div id="waiting" class="say hidden" role="status"><p>Your last video is still on this phone. It hasn't been sent.</p><button type="button" class="gold" id="useOld">Watch it</button><button type="button" class="plain" id="dropOld">Delete it</button></div>
+
+<div id="start">
+  <button type="button" class="rec" id="open">Open the camera</button>
+  <button type="button" class="plain" id="choose">Choose a video from my phone</button>
+  <input type="file" id="file" accept="video/*" class="hidden">
+  <p class="soft lead" style="margin-top:14px">Up to 5 minutes. Good Wi-Fi helps.</p>
+</div>
+<div id="cam" class="hidden">
+  <video id="live" class="mirror" autoplay muted playsinline aria-label="Your camera"></video>
+  <p class="time" id="time" role="timer">0:00</p>
+  <button type="button" class="rec" id="rec">Record</button>
+  <button type="button" class="plain" id="camBack">Go back</button>
+</div>
+<div id="review" class="hidden">
+  <video id="watch" controls playsinline aria-label="Your video"></video>
+  <p class="soft lead" id="size" style="margin-top:10px"></p>
+  <button type="button" class="plain" id="again">Record again</button>
+  <div id="who">
+    <label for="first">First name</label><input type="text" id="first" autocomplete="given-name" maxlength="60">
+    <label for="email">Email</label><input type="email" id="email" autocomplete="email" maxlength="120">
+  </div>
+  <p class="lead" style="margin:22px 0 12px">By sending this, you're happy for us to share it.</p>
+  <button type="button" class="gold" id="send">Send</button>
+</div>
+<div id="state" class="say hidden" role="status" aria-live="polite"><p id="stateText"></p><div class="bar hidden" id="bar"><i></i></div>
+<button type="button" class="gold hidden" id="retry">Try again</button><button type="button" class="plain hidden" id="saveFile">Keep a copy of my video</button></div>
+</div>
+
+<div id="done" class="hidden" tabindex="-1">
+<h1>Thank you. We have it.</h1>
+<p class="lead">Changed your mind, now or later? Tap below, or reply to our email, and we'll take it down.</p>
+<button type="button" class="plain" id="undo">Take it back</button>
+<p id="undoSay" class="soft" role="status"></p>
+</div>
+
+<div id="stop" class="hidden">
+<h1>No more emails?</h1>
+<button type="button" class="gold" id="stopBtn">Stop the emails</button>
+<p id="stopSay" class="lead" role="status" style="margin-top:14px"></p>
+</div>
+</main>
+<script>/* Shared by the healee form, the video page and the member form */
+var OH = (function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxPRhi_ddI6A_qbGhI3St-vk5MqwAOcvn_RJOM1AQWpfVLBQmidJz3JmPstx6ZUdzoixA/exec';                       /* the private sheet's address, filled in when it goes live */
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var INBOX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.get('e') || '') ? q.get('e') : 'openheartsscience@gmail.com';
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function newId() {
+    var a = new Uint8Array(12); crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+  }
+  function session() {
+    var s = q.get('s') || '';
+    if (/^\d{4}-\d\d-\d\d(-[a-z0-9]{3,6})?$/.test(s)) return s;
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  /* one message to the sheet; gives back its answer, or throws */
+  function post(o, ms) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms || 60000);
+    return fetch(URL_, { method: 'POST', body: JSON.stringify(o), signal: c.signal })
+      .then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); })
+      .then(function (r) { clearTimeout(t); if (!r.ok) { var e = new Error(r.why || 'no'); e.said = true; throw e; } return r; },
+            function (e) { clearTimeout(t); throw e; });
+  }
+  /* four tries; sending the same thing twice is safe, because each report has its own number */
+  async function sure(o, ms) {
+    var gaps = [1500, 4000, 9000];
+    for (var i = 0; ; i++) {
+      try { return await post(o, ms); }
+      catch (e) { if (e.said || i >= gaps.length) throw e; await wait(OH.fast ? 5 : gaps[i]); }
+    }
+  }
+  function b64(blob) {
+    return new Promise(function (ok, no) {
+      var f = new FileReader();
+      f.onload = function () { ok(f.result.slice(f.result.indexOf(',') + 1)); };
+      f.onerror = function () { no(f.error); };
+      f.readAsDataURL(blob);
+    });
+  }
+  /* a recording goes in pieces and carries on from the last piece that arrived */
+  async function upload(id, blob, info, step, tell) {
+    var r = await sure({ a: 'start', id: id, mime: (blob.type || info.mime || '').split(';')[0], size: blob.size, secs: info.secs || 0 });
+    var got = r.got || 0;
+    while (!r.done) {
+      tell(got / blob.size);
+      var piece = await b64(blob.slice(got, got + step));
+      r = await sure({ a: 'piece', id: id, from: got, data: piece }, 180000);
+      if (!r.done && !(r.got >= 0)) throw new Error('net');
+      got = r.got;
+    }
+    tell(1);
+  }
+  /* what is recorded or typed also stays on this phone until it has arrived */
+  var keep = (function () {
+    var db = null, ok = true, line = Promise.resolve();
+    function open() {
+      if (db) return Promise.resolve(db);
+      return new Promise(function (y, n) {
+        var r = indexedDB.open('openHeartsScience', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('info'); r.result.createObjectStore('parts', { autoIncrement: true }); };
+        r.onsuccess = function () { db = r.result; y(db); };
+        r.onerror = function () { n(r.error); };
+      });
+    }
+    function run(names, mode, work) {
+      line = line.catch(function () {}).then(open).then(function (d) {
+        return new Promise(function (y, n) {
+          var t = d.transaction(names, mode), out = work(t);
+          t.oncomplete = function () { y(out && out.result); }; t.onerror = t.onabort = function () { n(t.error); };
+        });
+      });
+      return line.catch(function (e) { ok = false; return undefined; });
+    }
+    return {
+      working: function () { return ok; },
+      info: function (k, v) { return run(['info'], 'readwrite', function (t) { t.objectStore('info').put(v, k); }); },
+      get: function (k) { return run(['info'], 'readonly', function (t) { return t.objectStore('info').get(k); }); },
+      part: function (k, blob) { return run(['parts'], 'readwrite', function (t) { t.objectStore('parts').put({ k: k, blob: blob }); }); },
+      parts: function (k) { return run(['parts'], 'readonly', function (t) { return t.objectStore('parts').getAll(); }).then(function (a) { return (a || []).filter(function (p) { return p.k === k; }).map(function (p) { return p.blob; }); }); },
+      clear: function (k) {
+        return run(['info', 'parts'], 'readwrite', function (t) {
+          t.objectStore('info').delete(k);
+          t.objectStore('parts').openCursor().onsuccess = function (e) { var c = e.target.result; if (c) { if (c.value.k === k) c.delete(); c.continue(); } };
+        });
+      }
+    };
+  })();
+  function kind(list) {
+    for (var i = 0; i < list.length; i++) if (MediaRecorder.isTypeSupported(list[i])) return list[i];
+    return '';
+  }
+  /* Android records WebM, iPhone records MP4 */
+  var AUDIO = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'];
+  if (/Apple/.test(navigator.vendor || '')) AUDIO = AUDIO.slice(2).concat(AUDIO.slice(0, 2));
+  var VIDEO = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  /* the recorder; o = {k, video, max, stream(s), tick(secs, level), end(blob, secs, why)} */
+  function Recorder(o) {
+    var mr, stream, t0, timer, parts = [], ac, an, buf, lock, why = '', me = this;
+    me.open = async function () {
+      if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('none');
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true },
+        video: o.video ? { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } } : false
+      });
+      if (o.stream) o.stream(stream);
+    };
+    me.start = async function () {
+      if (!stream) await me.open();
+      await keep.clear(o.k);
+      var type = kind(o.video ? VIDEO : AUDIO);
+      /* mono voice: 32 kbps, or 48 kbps where the phone records AAC; video: 720p at 3 Mbps */
+      mr = new MediaRecorder(stream, { mimeType: type || undefined, audioBitsPerSecond: o.video ? 96000 : (/mp4/.test(type) ? 48000 : 32000), videoBitsPerSecond: 3000000 });
+      parts = []; why = '';
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) { parts.push(e.data); keep.part(o.k, e.data); } };
+      mr.onstop = finish;
+      stream.getTracks().forEach(function (t) { t.onended = function () { why = 'cut'; me.stop(); }; }); /* a phone call takes the microphone */
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 512; buf = new Uint8Array(an.fftSize); ac.createMediaStreamSource(stream).connect(an); } catch (e) { an = null; }
+      try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      mr.start(2000); t0 = Date.now();
+      keep.info(o.k, { mime: mr.mimeType || type, t0: t0, id: newId() });
+      timer = setInterval(function () {
+        var secs = (Date.now() - t0) / 1000, lev = 0;
+        if (an) { an.getByteTimeDomainData(buf); for (var i = 0; i < buf.length; i++) lev = Math.max(lev, Math.abs(buf[i] - 128) / 128); }
+        o.tick(secs, lev);
+        if (secs >= o.max) { why = 'max'; me.stop(); }
+      }, 120);
+    };
+    me.stop = function () { if (mr && mr.state !== 'inactive') mr.stop(); };
+    me.on = function () { return !!mr && mr.state !== 'inactive'; };
+    me.close = function () { if (stream) stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); stream = null; };
+    async function finish() {
+      clearInterval(timer);
+      var secs = (Date.now() - t0) / 1000, type = mr.mimeType || 'audio/webm';
+      if (ac) { try { ac.close(); } catch (e) {} ac = null; }
+      if (lock) { try { lock.release(); } catch (e) {} lock = null; }
+      me.close();
+      var info = await keep.get(o.k); if (info) { info.secs = secs; info.mime = type; keep.info(o.k, info); }
+      o.end(new Blob(parts, { type: type }), secs, why);
+    }
+  }
+  function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  /* one choice in a row of buttons */
+  function pick(box, items, on) {
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = it[1]; b.setAttribute('aria-pressed', 'false');
+      b.onclick = function () {
+        var was = b.getAttribute('aria-pressed') === 'true';
+        box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (!was) b.setAttribute('aria-pressed', 'true');
+        on(was ? '' : it[0]);
+      };
+      box.appendChild(b);
+    });
+  }
+  var BOOST = []; for (var n = 0; n <= 100; n += 10) BOOST.push([String(n), n + '%']);
+  function mail(subject, body) { location.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  /* give the person their own file when nothing else works */
+  async function hand(blob, name) {
+    var f = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  }
+  function micHelp(e) {
+    if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return 'no';
+    return 'none';
+  }
+  return { $: $, q: q, live: function () { return /^https:/.test(OH.url); }, get url() { return URL_; }, set url(u) { URL_ = u; }, INBOX: INBOX,
+    newId: newId, session: session, sure: sure, upload: upload, keep: keep, Recorder: Recorder, clock: clock, pick: pick, BOOST: BOOST, mail: mail, hand: hand, micHelp: micHelp, fast: false };
+})();
+</script>
+<script>
+(function () {
+  var $ = OH.$, id = OH.newId(), blob = null, secs = 0, sending = false, K = 'video', MAX = 300, BIG = 500 * 1048576;
+  var person = /^[a-f0-9]{24}$/.test(OH.q.get('p') || '') ? OH.q.get('p') : '';
+  if (/^[a-f0-9]{24}$/.test(OH.q.get('stop') || '')) {
+    $('story').classList.add('hidden'); $('stop').classList.remove('hidden');
+    $('stopBtn').onclick = async function () {
+      this.disabled = true;
+      try { await OH.sure({ a: 'stop', p: OH.q.get('stop') }); $('stopSay').textContent = 'Done. We won\'t email you again.'; this.classList.add('hidden'); }
+      catch (e) { $('stopSay').textContent = 'That didn\'t go through. Please tap again, or reply Stop to our email.'; this.disabled = false; }
+    };
+    return;
+  }
+  if (person) $('who').classList.add('hidden');
+  function view(v) { ['start', 'cam', 'review'].forEach(function (x) { $(x).classList.toggle('hidden', x !== v); }); if (v !== 'review') $('state').classList.add('hidden'); }
+  function say(t, bad, bar) { $('state').classList.remove('hidden'); $('state').classList.toggle('bad', !!bad); $('stateText').textContent = t; $('bar').classList.toggle('hidden', !bar); if (!bad) { $('retry').classList.add('hidden'); $('saveFile').classList.add('hidden'); } }
+  function show(b, s) {
+    blob = b; secs = s || 0; view('review'); $('watch').src = URL.createObjectURL(b);
+    $('size').textContent = (secs ? OH.clock(secs) + ', ' : '') + 'about ' + Math.max(1, Math.round(b.size / 1048576)) + ' MB';
+  }
+  var rec = new OH.Recorder({ k: K, video: true, max: MAX, stream: function (s) { $('live').srcObject = s; },
+    tick: function (s) { $('time').textContent = OH.clock(s) + ' of 5:00'; },
+    end: function (b, s, why) {
+      $('rec').textContent = 'Record'; $('rec').classList.remove('on'); $('camBack').classList.remove('hidden');
+      if (!b.size) { view('start'); say('Nothing was recorded. Please try again.', true); return; }
+      show(b, s);
+      if (why) say(why === 'max' ? 'That was 5 minutes, the longest it records. It is all kept.' : 'The recording stopped, maybe for a call. Everything up to then is kept.');
+    } });
+  $('open').onclick = async function () {
+    $('state').classList.add('hidden');
+    try { await rec.open(); view('cam'); $('time').textContent = '0:00 of 5:00'; $('rec').focus(); }
+    catch (e) { rec.close(); say(OH.micHelp(e) === 'no' ? 'The camera is off for this page. Turn it on in your browser\'s settings for this page, or choose a video from your phone.' : 'This app can\'t open the camera here. Open this page in Chrome or Safari, or choose a video from your phone.', true); }
+  };
+  $('rec').onclick = async function () {
+    if (rec.on()) { rec.stop(); return; }
+    await rec.start(); this.textContent = 'Stop'; this.classList.add('on'); $('camBack').classList.add('hidden');
+  };
+  $('camBack').onclick = function () { rec.close(); view('start'); };
+  $('choose').onclick = function () { $('file').click(); };
+  $('file').onchange = function () {
+    var f = this.files[0]; this.value = ''; if (!f) return;
+    if (!/^video\//.test(f.type)) { say('That file isn\'t a video.', true); return; }
+    if (f.size > BIG) { say('That video is too big to send here (over 500 MB). Please choose a shorter one, or tap Open the camera.', true); return; }
+    $('state').classList.add('hidden'); OH.keep.clear(K); show(f, 0);
+  };
+  $('watch').onloadedmetadata = function () { if (!secs && isFinite(this.duration)) { secs = this.duration; $('size').textContent = OH.clock(secs) + ', ' + $('size').textContent; } };
+  $('again').onclick = async function () { $('watch').pause(); await OH.keep.clear(K); blob = null; id = OH.newId(); view('start'); };
+  OH.keep.get(K).then(async function (i) {
+    if (!i) return;
+    var p = await OH.keep.parts(K); if (!p.length) { OH.keep.clear(K); return; }
+    $('waiting').classList.remove('hidden');
+    $('useOld').onclick = function () { $('waiting').classList.add('hidden'); id = i.id || id; if (i.form) { $('first').value = i.form.first || ''; $('email').value = i.form.email || ''; } show(new Blob(p, { type: i.mime }), i.secs || p.length * 2); };
+    $('dropOld').onclick = function () { $('waiting').classList.add('hidden'); OH.keep.clear(K); };
+  });
+  async function send() {
+    if (sending || !blob) return;
+    var f = { first: $('first').value.trim(), email: $('email').value.trim() };
+    if (!person && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { say('Please add your email, so you can take it back later.', true); $('email').focus(); return; }
+    if (!OH.live()) { say('This page isn\'t connected yet.', true); return; }
+    sending = true; $('send').disabled = $('again').disabled = true; $('watch').pause();
+    var i = await OH.keep.get(K); if (i) { i.form = f; i.id = id; OH.keep.info(K, i); }
+    var lock; try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+    say('Sending. Please keep this page open.', false, true);
+    try {
+      await OH.sure({ a: 'video', id: id, p: person, first: f.first, email: f.email, size: blob.size, secs: Math.round(secs), agreed: 'By sending this, you\'re happy for us to share it.' });
+      await OH.upload(id, blob, { secs: Math.round(secs) }, 5242880, function (x) { $('bar').firstChild.style.width = Math.round(x * 100) + '%'; say('Sending: ' + Math.round(x * 100) + '%. Please keep this page open.', false, true); });
+      await OH.keep.clear(K); $('story').classList.add('hidden'); $('done').classList.remove('hidden'); $('done').focus(); window.scrollTo(0, 0);
+    } catch (e) {
+      say('It didn\'t arrive yet. ' + (i && OH.keep.working() ? 'Your video is safe on this phone. Try again, or come back to this page on Wi-Fi.' : 'Keep this page open and try again on Wi-Fi.'), true);
+      $('retry').classList.remove('hidden'); $('saveFile').classList.toggle('hidden', !i);
+    }
+    if (lock) try { lock.release(); } catch (e) {}
+    sending = false; $('send').disabled = $('again').disabled = false;
+  }
+  $('send').onclick = $('retry').onclick = send;
+  $('saveFile').onclick = function () { OH.hand(blob, 'My story' + (/mp4/.test(blob.type) ? '.mp4' : '.webm')); };
+  window.addEventListener('online', function () { if (!$('retry').classList.contains('hidden')) send(); });
+  window.addEventListener('beforeunload', function (e) { if (sending || rec.on()) { e.preventDefault(); e.returnValue = ''; } });
+  $('undo').onclick = async function () {
+    this.disabled = true; $('undoSay').textContent = 'Taking it back.';
+    try { await OH.sure({ a: 'takeback', id: id }); $('undoSay').textContent = 'Done. Your video is removed.'; this.classList.add('hidden'); }
+    catch (e) { $('undoSay').textContent = 'That didn\'t go through. Please tap again, or write to ' + OH.INBOX + '.'; this.disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>
