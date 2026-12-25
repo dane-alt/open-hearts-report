@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="program-version" content="2026-12-25T02:23Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -1226,8 +1227,13 @@
   .tslot-choose::after { content:''; flex:1 1 0; min-width:0; }
   .tslot-choose .tslot-libsel { flex:4 1 0; width:auto; max-width:none; min-width:0; }
   body.phone-hosting .tslot-libsel { order:initial; flex:4 1 0; width:auto; max-width:none; }
-  .tslot-previewrow { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; }
-  .tslot-preview, .tslot-clear, #storiesPreview, #storiesClear, .teachpreview, .teachclear {
+  .tslot-previewrow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tslot-renamebtn:disabled { opacity:.45; }
+  .tslot-rename { width:min(100%, 420px); font-size:17px; padding:9px 12px; margin:0 8px 6px 0; }
+  #programVersion { text-align:center; color:#8c8c8c; font-size:14px; margin-top:14px; }
+  #newerBar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; border:2px solid #dfbc6d; border-radius:12px; padding:14px 16px; margin:0 0 18px; font-size:18px; text-align:center; }
+  #newerBar button, #newerBar a { background:#dfbc6d; color:#1c150e; border:0; border-radius:10px; padding:11px 20px; font-size:18px; font-weight:bold; text-decoration:none; }
+  .tslot-preview, .tslot-clear, .tslot-renamebtn, #storiesPreview, #storiesClear, .teachpreview, .teachclear {
     white-space:nowrap; padding:7px 12px; font-size:15px; line-height:1.25; }
   #slots .slothead .clearimage { margin-left:auto; flex:0 0 auto; }
   .teachtop { flex-wrap:nowrap; gap:7px; }
@@ -2162,6 +2168,7 @@
   </div>
 
 <div class="wrap">
+  <div id="newerBar" class="hidden" role="status"><span id="newerText"></span></div>
   <h1>Hosting Coherent Healings</h1>
   <div class="infoboxes">
   <section class="device-step" aria-label="Step 1: select your hosting devices">
@@ -2570,6 +2577,7 @@
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
 
   <div class="bottombox donebox">Done hosting? Close this tab. Your setup is here when you open the link again in the same browser.</div>
+  <div id="programVersion"></div>
 
   <button type="button" class="orangebtn" id="btnScienceToggle" aria-expanded="false"><span>Gather science data for this healing</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="scienceSection" class="collapsewrap hidden">
@@ -2869,6 +2877,9 @@ Press the space bar. Your script begins.</textarea>
       src.connect(g); g.connect(master);
       decks.push({ el: el, gain: g });
     });
+    decks.forEach(function (d) { d.el.addEventListener('error', function () { songLost(d); }); });
+    ctx.onstatechange = wakeSound;
+    setInterval(watchSound, 1000);
     decks.forEach(function (d) {
       d.el.addEventListener('ended', function () {
         if (transPreviewActive) return;
@@ -2886,6 +2897,52 @@ Press the space bar. Your script begins.</textarea>
         if (tb && tb.mode === 'blend' && gainNow(d.gain) > 0.01 && d.el.duration - d.el.currentTime <= tb.dur + 0.1) goNext();
       }, 100);
     });
+  }
+  /* ---- a song never looks as if it plays while it is silent (Dane, 2026-12-25) ----
+     Sound put to sleep by the device wakes by itself. A song that stops arriving is asked for again from the same place,
+     and when it cannot come, the button goes back to Play and the host reads why. */
+  var songNote = '';
+  /* a song from another web address needs this permission, or the browser plays it as silence */
+  function setSong(el, url) {
+    var far = false;
+    try { far = /^https?:/.test(url) && new URL(url, location.href).origin !== location.origin; } catch (e) {}
+    if (far) { if (el.crossOrigin !== 'anonymous') el.crossOrigin = 'anonymous'; } else if (el.crossOrigin !== null) el.removeAttribute('crossorigin');
+    el.src = url;
+  }
+  function wakeSound() {
+    if (ctx && ctx.state !== 'running' && ctx.state !== 'closed' && anyPlaying()) { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wakeSound(); });
+  window.addEventListener('pageshow', wakeSound);
+  if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', function () { setTimeout(wakeSound, 600); });
+  function songLost(d) {
+    if (transPreviewActive || !d.trackObj || d !== deck() || stopping || !d.el.error || d.el.error.code === 1) return;
+    var obj = d.trackObj, at = d.at || 0;
+    d.tries = (d.tries || 0) + 1;
+    if (/^blob:/.test(obj.url) || d.tries > 4) {
+      stopAll(); renderList();
+      songNote = '\u201c' + obj.name + '\u201d ' + (/^blob:/.test(obj.url) ? 'can\u2019t be played in this browser. Upload it again, or choose another song.' : 'can\u2019t be reached. Check your internet, then press Play.');
+      return;
+    }
+    songNote = '\u201c' + obj.name + '\u201d isn\u2019t arriving. Trying again\u2026';
+    later(function () { /* anything the host presses meanwhile calls this off */
+      if (d.trackObj !== obj || d !== deck()) return;
+      setSong(d.el, obj.url); try { d.el.currentTime = at; } catch (e) {}
+      var p = d.el.play(); if (p) p.catch(function () {});
+    }, 1200 * d.tries);
+  }
+  function watchSound() {
+    var d = deck();
+    if (transPreviewActive || !d || !d.trackObj || !d.el.src || d.el.paused || stopping) { if (d) d.quiet = 0; watchSound.t = 0; return; }
+    wakeSound();
+    /* the sound clock stands still after some sleeps and device changes: switch it off and on */
+    if (ctx.state === 'running' && ctx.currentTime === watchSound.t) { watchSound.n = (watchSound.n || 0) + 1; if (watchSound.n === 3) { watchSound.n = 0; ctx.suspend().then(function () { return ctx.resume(); }).catch(function () {}); } } else watchSound.n = 0;
+    watchSound.t = ctx.currentTime;
+    if (d.el.error) return; /* songLost is on it */
+    if (d.el.currentTime !== d.at) { if (d.quiet || d.tries || songNote) { d.tries = 0; songNote = ''; } d.quiet = 0; d.at = d.el.currentTime; return; }
+    d.quiet = (d.quiet || 0) + 1;
+    if (d.quiet >= 4 && d.el.readyState < 3) songNote = '\u201c' + d.trackObj.name + '\u201d is waiting for your internet\u2026';
+    if (d.quiet >= 15 && d.el.readyState < 3) { d.quiet = 0; var obj = d.trackObj, at = d.at || 0; setSong(d.el, obj.url); try { d.el.currentTime = at; } catch (e) {} var p = d.el.play(); if (p) p.catch(function () {}); }
   }
   function gainNow(g) {
     var r = g.__ramp; if (!r) return g.gain.value;
@@ -2929,13 +2986,14 @@ Press the space bar. Your script begins.</textarea>
   var transPreviewIdx = -1;
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   var stopping = false, gapWait = false; /* a fade-out by Stop, or the quiet between two songs, is under way */
-  function clearTimers() { timers.forEach(clearTimeout); timers = []; stopping = false; gapWait = false; }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; stopping = false; gapWait = false; songNote = ''; }
   function curIdx() { return tracks.indexOf(currentObj); }
   function deck() { return decks[activeDeck]; }
   function otherDeck() { return decks[1 - activeDeck]; }
   function startOnDeck(d, obj, vol, rampSecs) {
     if (obj && obj.name && playedTracks[playedTracks.length - 1] !== obj.name) playedTracks.push(obj.name);
-    d.el.src = obj.url; d.el.currentTime = 0;
+    songNote = ''; d.tries = d.quiet = d.at = 0;
+    setSong(d.el, obj.url); d.el.currentTime = 0;
     ramp(d.gain, 0, 0);
     var p = d.el.play(); if (p) p.catch(function(){});
     ramp(d.gain, vol, rampSecs || 0);
@@ -2962,8 +3020,8 @@ Press the space bar. Your script begins.</textarea>
     clearTimers(); transPreviewActive = false; transPreviewIdx = -1; resetTransPreviewButtons();
     var d = deck();
     if (!d.el.src) return;
-    ramp(d.gain, 0, fadeSecs);
-    later(function () { d.el.pause(); try { d.el.currentTime = 0; } catch (e) {} renderList(); }, fadeSecs * 1000 + 60);
+    decks.forEach(function (k) { if (k === d || !k.el.paused) ramp(k.gain, 0, fadeSecs); });
+    later(function () { decks.forEach(function (k) { k.el.pause(); try { k.el.currentTime = 0; } catch (e) {} }); renderList(); }, fadeSecs * 1000 + 60);
   }
   function goNext() {
     if (ytVideoPlaying()) return;
@@ -3050,7 +3108,7 @@ Press the space bar. Your script begins.</textarea>
     function startB(onDeck, rampSecs) {
       if (!transPreviewActive || transPreviewIdx !== i) return;
       onDeck.trackObj = b;
-      onDeck.el.src = b.url; onDeck.el.currentTime = 0;
+      setSong(onDeck.el, b.url); onDeck.el.currentTime = 0;
       ramp(onDeck.gain, 0, 0);
       var p = onDeck.el.play();
       if (p) p.catch(function () {
@@ -3095,7 +3153,7 @@ Press the space bar. Your script begins.</textarea>
       }
     }
     d.trackObj = a;
-    d.el.src = a.url;
+    setSong(d.el, a.url);
     ramp(d.gain, 0, 0);
     var seeked = false;
     function seekAndPlay() {
@@ -3123,17 +3181,177 @@ Press the space bar. Your script begins.</textarea>
     var d = decks[activeDeck];
     var np = document.getElementById('nowPlaying');
     var playing = !!(d && d.trackObj && d.el.src && !d.el.paused);
-    if (playing) np.textContent = 'Now playing: ' + d.trackObj.name;
+    if (songNote) np.textContent = songNote;
+    else if (playing) np.textContent = 'Now playing: ' + d.trackObj.name;
     else if (currentObj) np.textContent = 'Selected: ' + currentObj.name;
     else np.textContent = '';
     document.getElementById('miniPlayLabel').textContent = (playing && !stopping) || gapWait ? 'Stop' : 'Play';
     renderPlayingMark();
   }, 600);
 
+  /* ============ SONG NAMES AND LENGTHS ============
+     The title stored inside the audio file is the song's name; a tidy file name is used only when there is none. */
+  function tidyName(n) {
+    n = String(n || '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/_ /g, ': ').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
+    return n.replace(/^\d{1,2}(\s*[.\-)]\s*|\s+)(?=\D)/, '') || n;
+  }
+  function realTitle(t) {
+    t = String(t || '').replace(/[\u0000-\u001f\ufffd]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    return !t || /^(audio ?)?(track|untitled|unknown|title|new recording|recording|piste)( title)?[ _-]*\d*$/i.test(t) ? '' : t;
+  }
+  /* reads only the parts that hold the title: MP3 and AAC (ID3), M4A and MP4, FLAC, OGG and Opus, WAV, AIFF */
+  function songTitle(read, size) {
+    function str(b, a, z) { return String.fromCharCode.apply(null, b.subarray(a, z)); }
+    function u32(b, i) { return ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0; }
+    function le32(b, i) { return (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0; }
+    function sync(b, i) { return (b[i] << 21) | (b[i + 1] << 14) | (b[i + 2] << 7) | b[i + 3]; }
+    function text(b, e) {
+      var enc = e === 0 ? 'windows-1252' : e === 1 ? 'utf-16le' : e === 2 ? 'utf-16be' : 'utf-8';
+      if (e === 1 && b[0] === 254 && b[1] === 255) enc = 'utf-16be';
+      if (e === 0) { try { return new TextDecoder('utf-8', { fatal: true }).decode(b).split('\u0000')[0]; } catch (x) {} }
+      return new TextDecoder(enc).decode(b).replace(/^\ufeff/, '').split('\u0000')[0];
+    }
+    function id3(at) {
+      return read(at, 10).then(function (h) {
+        if (str(h, 0, 3) !== 'ID3') return '';
+        var v = h[3], all = sync(h, 6);
+        return read(at + 10, Math.min(all, 6000000)).then(function (b) {
+          if (h[5] & 128 && v < 4) { var c = [], k; for (k = 0; k < b.length; k++) { c.push(b[k]); if (b[k] === 255 && b[k + 1] === 0) k++; } b = new Uint8Array(c); }
+          var i = h[5] & 64 && v > 2 ? (v === 4 ? sync(b, 0) : u32(b, 0) + 4) : 0, head = v === 2 ? 6 : 10;
+          while (i + head < b.length && b[i]) {
+            var id = str(b, i, i + (v === 2 ? 3 : 4)), n = v === 2 ? (b[i + 3] << 16) | (b[i + 4] << 8) | b[i + 5] : v === 4 ? sync(b, i + 4) : u32(b, i + 4);
+            if (id === 'TIT2' || id === 'TT2') { var a = i + head; if (v === 4 && b[i + 9] & 1) a += 4; return text(b.subarray(a + 1, i + head + n), b[a]); }
+            i += head + n;
+          }
+          return '';
+        });
+      });
+    }
+    function boxes(at, end, path) { /* M4A: moov > udta > meta > ilst > (c)nam > data */
+      if (at + 8 > end) return Promise.resolve('');
+      return read(at, 16).then(function (h) {
+        var n = u32(h, 0), id = str(h, 4, 8), skip = 8;
+        if (n === 1) { n = u32(h, 8) * 4294967296 + u32(h, 12); skip = 16; } else if (n === 0) n = end - at;
+        if (n < 8) return '';
+        if (id !== path[0]) return boxes(at + n, end, path);
+        if (path.length === 1) return read(at + skip + 8, Math.min(n - skip - 8, 2000)).then(function (b) { return text(b, 3); });
+        return boxes(at + skip + (id === 'meta' ? 4 : 0), at + n, path.slice(1));
+      });
+    }
+    function comments(b, i) { /* Vorbis comments: FLAC, OGG, Opus */
+      i += 4 + le32(b, i); var n = le32(b, i); i += 4;
+      for (; n-- > 0 && i + 4 < b.length;) { var l = le32(b, i), t = new TextDecoder().decode(b.subarray(i + 4, i + 4 + l)); if (/^title=/i.test(t)) return t.slice(6); i += 4 + l; }
+      return '';
+    }
+    function flac(at) { return read(at, 4).then(function (h) { var n = (h[1] << 16) | (h[2] << 8) | h[3], last = h[0] & 128; if ((h[0] & 127) === 4) return read(at + 4, Math.min(n, 1000000)).then(function (b) { return comments(b, 0); }); return last || !h.length ? '' : flac(at + 4 + n); }); }
+    function chunks(at, wav) {
+      if (at + 8 > size) return Promise.resolve('');
+      return read(at, 12).then(function (h) {
+        var id = str(h, 0, 4), n = wav ? le32(h, 4) : u32(h, 4), next = at + 8 + n + (n & 1);
+        if (/^id3 $/i.test(id)) return id3(at + 8);
+        if (!wav && id === 'NAME') return read(at + 8, Math.min(n, 500)).then(function (b) { return text(b, 0); });
+        if (wav && id === 'LIST' && str(h, 8, 12) === 'INFO') return read(at + 12, Math.min(n - 4, 100000)).then(function (b) {
+          for (var i = 0; i + 8 < b.length;) { var l = le32(b, i + 4); if (str(b, i, i + 4) === 'INAM') return text(b.subarray(i + 8, i + 8 + l), 0); i += 8 + l + (l & 1); }
+          return chunks(next, wav);
+        });
+        return chunks(next, wav);
+      });
+    }
+    return read(0, 16).then(function (h) {
+      var a = str(h, 0, 4);
+      if (a.slice(0, 3) === 'ID3') return id3(0);
+      if (str(h, 4, 8) === 'ftyp') return boxes(0, size, ['moov', 'udta', 'meta', 'ilst', '\u00a9nam', 'data']);
+      if (a === 'fLaC') return flac(4);
+      if (a === 'RIFF') return chunks(12, true);
+      if (a === 'FORM') return chunks(12, false);
+      if (a === 'OggS') return read(0, 65536).then(function (b) {
+        for (var i = 0; i < b.length - 8; i++) if ((b[i] === 3 && str(b, i + 1, i + 7) === 'vorbis')) return comments(b, i + 7); else if (str(b, i, i + 8) === 'OpusTags') return comments(b, i + 8);
+        return '';
+      });
+      return '';
+    }).then(function (t) {
+      if (realTitle(t) || size < 128) return t;
+      return read(size - 128, 128).then(function (b) { return str(b, 0, 3) === 'TAG' ? text(b.subarray(3, 33), 0) : ''; });
+    }).then(realTitle).catch(function () { return ''; });
+  }
+  function fileTitle(f) { return songTitle(function (a, n) { return f.slice(a, a + Math.max(0, n)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }, f.size); }
+  /* after an upload: the real title takes the file name's place, unless the host has already typed a name */
+  function nameFromFile(sl, f) {
+    return fileTitle(f).then(function (t) { if (t && !sl.renamed) { sl.name = t; renderList(); if (window.__trackTotal) window.__trackTotal(); queueSave(); } });
+  }
+  /* the shared library today: real names where the file name was a code, and every length in seconds */
+  var LIBRARY_INFO = {
+    '03-Part-One_-Om-Tara.mp3': ['Part One: Om Tara', 210], 'Coherence-Healing---V1-Breath.mp3': ['', 2500], 'Heavenly-Dreamscapes.mp3': ['', 3369],
+    'Integration-Song-1---Minervas-Choice.mp3': ['', 324], 'Loving-Touch-1.m4a': ['', 611], 'Moby.mp3': ['', 371],
+    'dbmd.m4a': ['Joy', 197], 'dcjs.mp3': ['Part One: Jars of Spring Water', 99]
+  };
+  var songInfo = {};
+  try { songInfo = JSON.parse(localStorage.getItem('ohp_song_info') || '{}') || {}; } catch (e) { songInfo = {}; }
+  function infoFor(song) {
+    var u = song.url || song.file || '', k = decodeURIComponent(u.split('/').pop() || '');
+    if (!songInfo[u] && LIBRARY_INFO[k]) return { n: LIBRARY_INFO[k][0], s: LIBRARY_INFO[k][1] };
+    return songInfo[u] || {};
+  }
+  function songOption(song) { var t = infoFor(song).s; return song.name + (t ? ' (' + mmss(t) + ')' : ''); }
+  function letters(n) { return String(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); }
+  function libraryName(song) {
+    var n = infoFor(song).n, now = String(song.name).replace(/\s+/g, ' ').trim();
+    /* a stored title is used for a code such as "dbmd", or when it only adds back the signs a web address drops */
+    return n && (/^[a-z0-9]{2,8}$/.test(now) || letters(tidyName(now)) === letters(n) || LIBRARY_INFO[decodeURIComponent((song.url || '').split('/').pop())]) ? n : now;
+  }
+  /* songs added later: their length and title are read once, one song at a time, and remembered in this browser */
+  function learnLibrary() {
+    var todo = songLibrary.filter(function (x) { return !infoFor(x).s; });
+    (function next() {
+      var song = todo.shift(); if (!song) return;
+      var u = song.url || ('songs/' + song.file), key = song.url || song.file, el = document.createElement('audio'), got = { n: '', s: 0 }, done = false;
+      function finish() {
+        if (done) return; done = true; el.onerror = el.onloadedmetadata = null; el.removeAttribute('src');
+        if (got.s) { songInfo[key] = got; if (!song.personal) { var keep = {}; Object.keys(songInfo).forEach(function (k) { if (!/^blob:/.test(k)) keep[k] = songInfo[k]; }); try { localStorage.setItem('ohp_song_info', JSON.stringify(keep)); } catch (e) {} }
+          song.name = libraryName(song); showLibraryNames(); }
+        next();
+      }
+      el.preload = 'metadata'; el.onerror = finish; setTimeout(finish, 15000);
+      el.onloadedmetadata = function () {
+        if (isFinite(el.duration) && el.duration > 0) got.s = Math.round(el.duration);
+        if (song.personal) { finish(); return; }
+        var size = 0;
+        fetch(u, { headers: { Range: 'bytes=0-15' } }).then(function (r) { size = +((r.headers.get('content-range') || '').split('/')[1] || 0); if (r.status !== 206) throw 0; return songTitle(function (a, n) { return n < 1 ? Promise.resolve(new Uint8Array(0)) : fetch(u, { headers: { Range: 'bytes=' + a + '-' + (a + n - 1) } }).then(function (q) { if (q.status !== 206) throw 0; return q.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); }); }, size || 1e12); })
+          .then(function (t) { got.n = t; }).catch(function () {}).then(finish);
+      };
+      el.src = u;
+    })();
+  }
+  function showLibraryNames() {
+    document.querySelectorAll('.tslot-libsel option').forEach(function (o) { if (o.value !== '' && songLibrary[+o.value]) o.textContent = songOption(songLibrary[+o.value]); });
+    slots.forEach(function (sl) { if (sl && !sl.renamed && sl.source === 'library') songLibrary.forEach(function (x) { if (!x.personal && (x.url || 'songs/' + x.file) === sl.url) sl.name = x.name; }); });
+    renderList();
+  }
+  /* Rename: typed in place, kept with the setup */
+  function renameSong(i, row) {
+    var sl = slots[i], el = row.querySelector('.tslot-name'); if (!sl || el.querySelector('input')) return;
+    el.textContent = '';
+    var inp = document.createElement('input'), ok = document.createElement('button'), over = false;
+    inp.type = 'text'; inp.maxLength = 120; inp.value = sl.name; inp.className = 'tslot-rename'; inp.setAttribute('aria-label', 'New name for this song');
+    ok.type = 'button'; ok.textContent = 'Save name';
+    function end(save) {
+      if (over) return; over = true;
+      var v = inp.value.replace(/\s+/g, ' ').trim();
+      if (save && v && v !== sl.name && slots[i] === sl) { sl.name = v; sl.renamed = true; if (window.__trackTotal) window.__trackTotal(); }
+      el.textContent = ''; renderList(); queueSave();
+    }
+    ok.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    ok.addEventListener('click', function () { end(true); });
+    inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); end(true); } else if (e.key === 'Escape') end(false); });
+    inp.addEventListener('blur', function () { end(true); });
+    el.appendChild(inp); el.appendChild(ok); inp.focus(); inp.select();
+  }
+
   /* ============ TRACK SLOTS UI ============ */
   var pendingSlot = 0;
   function setSongSelected(row, title) {
     var el = row.querySelector('.tslot-name');
+    if (el.querySelector('input')) return; /* the host is typing a new name */
     el.textContent = '';
     var label = document.createElement('span'); label.className = 'song-label';
     label.textContent = 'Song selected for this track: ';
@@ -3159,10 +3377,11 @@ Press the space bar. Your script begins.</textarea>
         '<span class="tslot-volval">' + trackVols[i] + '%</span></div>' +
         '<div class="tslot-name"><span class="song-label">Song selected for this track: </span><span class="song-title">none</span></div>' +
         '<div class="tslot-playerrow"><div class="tslot-previewrow"><button type="button" class="tslot-preview" title="Preview Song">\u25B6 Preview Song</button>' +
-        '<button type="button" class="tslot-clear">Clear song</button></div>' +
+        '<button type="button" class="tslot-clear">Clear song</button><button type="button" class="tslot-renamebtn">Rename song</button></div>' +
         '<audio class="tslot-player" controls preload="metadata" style="height:44px"></audio></div>' +
         '<div class="tslot-public"><label><input type="checkbox" class="tslot-pubcheck"> Add your track to public library</label>' +
         '<span class="tslot-pubstatus"></span></div>';
+      row.querySelector('.tslot-renamebtn').addEventListener('click', function () { renameSong(i, row); });
       row.querySelector('.tslot-up').addEventListener('click', function () {
         pendingSlot = i; document.getElementById('fileTrack').click();
       });
@@ -3220,6 +3439,7 @@ Press the space bar. Your script begins.</textarea>
       var s = slots[i];
       var inLib = !!(s && (s.inLibrary || libraryChoice[i] || (trackPublic[i] && trackPublic[i].inLibrary) || (typeof songLibrary !== 'undefined' && songLibrary.some(function (x) { return !x.personal && x.name === s.name; }))));
       setSongSelected(row, s ? ((inLib ? '\u2713 ' : '') + s.name) : 'none');
+      row.querySelector('.tslot-renamebtn').disabled = !s;
       var pc = row.querySelector('.tslot-pubcheck');
       var ps = row.querySelector('.tslot-pubstatus');
       if (pc) { pc.checked = inLib; pc.disabled = inLib; }
@@ -3254,7 +3474,8 @@ Press the space bar. Your script begins.</textarea>
     this.value = '';
     if (!f) return;
     ensureAudio();
-    slots[pendingSlot] = { name: f.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(f), source: 'computer', fileName: f.name }; trackCleared[pendingSlot] = false;
+    slots[pendingSlot] = { name: tidyName(f.name), url: URL.createObjectURL(f), source: 'computer', fileName: f.name }; trackCleared[pendingSlot] = false;
+    nameFromFile(slots[pendingSlot], f);
     libraryChoice[pendingSlot] = ''; trackPublic[pendingSlot] = { inLibrary: false, url: '' };
     saveFile('track' + pendingSlot, f);
     syncTracks();
@@ -3387,7 +3608,7 @@ Press the space bar. Your script begins.</textarea>
       sel.innerHTML = '<option value="">Choose a track from the public library</option>';
       songLibrary.forEach(function (song, idx) {
         var o = document.createElement('option');
-        o.value = String(idx); o.textContent = song.name;
+        o.value = String(idx); o.textContent = songOption(song);
         sel.appendChild(o);
       });
       /* Always return to the placeholder wording, even after the live
@@ -3411,7 +3632,7 @@ Press the space bar. Your script begins.</textarea>
           if (!song || !song.name) return;
           var key = song.url || song.file || song.name;
           if (seen[key]) return;
-          seen[key] = 1; deduped.push(song);
+          seen[key] = 1; song.name = libraryName(song); deduped.push(song);
         });
         return deduped;
       })
@@ -3561,13 +3782,15 @@ Press the space bar. Your script begins.</textarea>
       });
     });
     getBlob.then(function (got) {
-      var fd = new FormData();
-      fd.append('file', got.blob, got.name);
-      fd.append('name', sl.name);
+      var fd = new FormData(), ext = (/\.[a-z0-9]{2,4}$/i.exec(got.name || '') || ['.mp3'])[0], base = sl.name.replace(/[\\/:*?"<>|#%]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Song', pick = base, k = 2;
+      var taken = songLibrary.map(function (x) { return letters(decodeURIComponent((x.url || x.file || '').split('/').pop()).replace(/\.[a-z0-9]{2,4}$/i, '')); });
+      while (taken.indexOf(letters(pick)) >= 0) pick = base + ' ' + k++;
+      fd.append('file', got.blob, pick + ext);
+      fd.append('name', pick);
       return fetch(LIBRARY_API + '/upload', { method: 'POST', body: fd }).then(function (r) { return r.json(); });
     }).then(function (res) {
       if (!res || !res.url) throw new Error('no url');
-      songLibrary.push({ name: sl.name, file: '', url: res.url });
+      songLibrary.push({ name: sl.name, file: '', url: res.url }); setTimeout(learnLibrary, 0);
       var idx = songLibrary.length - 1;
       [0, 1, 2, 3, 4, 5].forEach(function (j) {
         var sel = document.querySelector('#tslot' + (j + 1) + ' .tslot-libsel');
@@ -3623,13 +3846,14 @@ Press the space bar. Your script begins.</textarea>
     var i = (pendingAddSlot == null ? 0 : pendingAddSlot);
     pendingAddSlot = null;
     ensureAudio();
-    slots[i] = { name: f.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(f), source: 'computer', fileName: f.name }; trackCleared[i] = false;
+    slots[i] = { name: tidyName(f.name), url: URL.createObjectURL(f), source: 'computer', fileName: f.name }; trackCleared[i] = false;
+    var named = nameFromFile(slots[i], f);
     libraryChoice[i] = ''; trackPublic[i] = { inLibrary: false, url: '' };
     saveFile('track' + i, f);
     syncTracks();
     if (!currentObj) currentObj = slots[i];
     renderList(); queueSave();
-    uploadTrackToLibrary(i);
+    named.then(function () { uploadTrackToLibrary(i); }); /* everyone sees the real name */
   });
   function addLibraryOptions(fromIdx) {
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
@@ -3637,7 +3861,7 @@ Press the space bar. Your script begins.</textarea>
       if (!sel) return;
       for (var idx = fromIdx; idx < songLibrary.length; idx++) {
         var o = document.createElement('option');
-        o.value = String(idx); o.textContent = songLibrary[idx].name;
+        o.value = String(idx); o.textContent = songOption(songLibrary[idx]);
         sel.appendChild(o);
       }
     });
@@ -3807,7 +4031,7 @@ Press the space bar. Your script begins.</textarea>
     fr.__ytWatched = true;
     function attach() {
       if (window.YT && YT.Player) {
-        try { new YT.Player(fr, { events: { onStateChange: function (e) { fr.__ytState = e.data; if (e.data === 0) { try { e.target.stopVideo(); } catch (err) {} } } } }); } catch (err) {}
+        try { new YT.Player(fr, { events: { onReady: function (e) { try { if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && e.target.isMuted()) { e.target.unMute(); e.target.setVolume(100); } } catch (err) {} }, onStateChange: function (e) { fr.__ytState = e.data; if (e.data === 0) { try { e.target.stopVideo(); } catch (err) {} } } } }); } catch (err) {}
         return true;
       }
       return false;
@@ -3974,9 +4198,10 @@ Press the space bar. Your script begins.</textarea>
     add('', 'Now', stepLabel(steps[i]));
     add('', 'Next', steps[i + 1] ? stepLabel(steps[i + 1]) : 'This is the last page');
     var d = decks[activeDeck];
-    if (d && d.trackObj && d.el.src && !d.el.paused && !stopping && isFinite(d.el.duration)) {
-      var left = d.el.duration - d.el.currentTime;
-      add('song', 'Song', d.trackObj.name + ' \u2022 ' + mmss(left) + ' left');
+    if (songNote) add('song', 'Song', songNote);
+    else if (d && d.trackObj && d.el.src && !d.el.paused && !stopping && isFinite(d.el.duration)) {
+      var left = d.el.duration - d.el.currentTime, loud = trackVols[d.trackObj.slot];
+      add('song', 'Song', d.trackObj.name + ' \u2022 ' + mmss(left) + ' left' + (loud < 50 ? ' \u2022 this track is set to ' + loud + '%' : ''));
     } else if (currentObj) add('song', 'Song', currentObj.name + ' is ready');
   }
   setInterval(function () { updateSeqButtons(); }, 1000);
@@ -3985,7 +4210,7 @@ Press the space bar. Your script begins.</textarea>
   /* Reset: back to the first image, songs rewound to the start and stopped.
      Everything loaded (music, photos, teachings, names) stays loaded. */
   function resetShow() {
-    noneToday.images = noneToday.music = false;
+    noneToday.images = noneToday.music = false; songNote = '';
     clearTimers();
     if (ctx) decks.forEach(function (d) {
       d.el.pause();
@@ -6069,6 +6294,8 @@ Press the space bar. Your script begins.</textarea>
       quote: teach.Q.text || '',
       quoteOwn: quoteOwn,
       trackNames: slots.map(function (s) { return s ? s.name : ''; }),
+      trackRenamed: slots.map(function (s) { return s && s.renamed ? s.name : ''; }),
+      trackTitled: 1,
       libraryChoice: libraryChoice,
       trackCleared: trackCleared,
       trackPublic: trackPublic,
@@ -6115,6 +6342,7 @@ Press the space bar. Your script begins.</textarea>
     renderExtraText();
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
       var sl = document.getElementById('vol' + (i + 1));
+      var kept = st.fields && st.fields['vol' + (i + 1)]; if (!sl && kept != null && isFinite(+kept)) trackVols[i] = +kept;
       if (sl) { trackVols[i] = +sl.value;
         var row = document.getElementById('tslot' + (i + 1));
         if (row) { row.querySelector('.tslot-volval').textContent = sl.value + '%'; } }
@@ -6182,6 +6410,10 @@ Press the space bar. Your script begins.</textarea>
       jobs.push(idbGet('track' + i).then(function (rec) {
         if (rec && rec.blob) {
           slots[i] = { name: (st.trackNames && st.trackNames[i]) || rec.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(rec.blob), source: 'computer', fileName: rec.name, inLibrary: !!(st.trackPublic && st.trackPublic[i] && st.trackPublic[i].inLibrary) };
+          if (st.trackRenamed && st.trackRenamed[i]) slots[i].renamed = true;
+          /* songs kept from before 2026-12-25 still carry the file name: put the real title in its place, once */
+          var bare = String(rec.name || '').replace(/\.[^.]+$/, '');
+          if (!st.trackTitled && slots[i].name === bare) { var sl = slots[i]; return fileTitle(rec.blob).then(function (t) { sl.name = t || tidyName(bare); }); }
         }
       }));
     });
@@ -6337,6 +6569,7 @@ Press the space bar. Your script begins.</textarea>
     }).catch(function () { alert('Could not read that setup file.'); });
   });
 
+  window.addEventListener('pageshow', function () { setTimeout(function () { ['masterVol', 'liveVol'].forEach(function (id) { var m = document.getElementById(id); if (+m.value !== masterVolPct) m.value = masterVolPct; }); }, 0); });
   initPictures();
   renderSlots();
   renderFaces();
@@ -6373,7 +6606,10 @@ Press the space bar. Your script begins.</textarea>
         var shared = songLibrary.map(function (x, xi) { return x.personal ? -1 : xi; }).filter(function (xi) { return xi >= 0; });
         if (shared[i] != null) useLibrarySong(i, shared[i]); /* default songs */
       }
+      if (slots[i] && slots[i].source !== 'computer' && saved && saved.trackRenamed && saved.trackRenamed[i]) { slots[i].name = saved.trackRenamed[i]; slots[i].renamed = true; }
     });
+    renderList(); queueSave();
+    learnLibrary();
   });
 
 
@@ -7911,6 +8147,53 @@ Press the space bar. Your script begins.</textarea>
     if(pending) return; pending = true;
     setTimeout(function(){ pending = false; apply(); }, 60);
   }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+<script>
+/* ============ THE NEWEST VERSION (Dane, 2026-12-25) ============
+   A browser can show a page it kept from days ago, for example when it opens yesterday's tabs again. On opening, the program
+   compares its own version with the one online. A page that has just opened and is untouched changes to the newest by itself;
+   later it only offers, below the picture, so a running session is never interrupted. The setup is saved apart from the program. */
+(function () {
+  var HOME = 'https://dane-alt.github.io/open-hearts-report/healing-hearts-hosting-program.html';
+  var mine = document.querySelector('meta[name="program-version"]').content, web = /^https?:$/.test(location.protocol), touched = false, busy = false, asked = 0;
+  document.getElementById('programVersion').textContent = 'Version: ' + new Date(mine).toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { document.addEventListener(n, function () { touched = true; }, { capture: true, passive: true }); });
+  function online() { /* only the first lines of the page are read */
+    var here = web ? location.href.split(/[?#]/)[0] : HOME;
+    return fetch(here, web ? { cache: 'no-store', headers: { Range: 'bytes=0-1500' } } : { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) return ''; if (!r.body) return r.text();
+      var rd = r.body.getReader(), all = '';
+      return (function more() { return rd.read().then(function (p) { if (p.value) all += new TextDecoder().decode(p.value); if (p.done || all.length > 1000) { rd.cancel().catch(function () {}); return all; } return more(); }); })();
+    }).then(function (t) { var m = /<meta name="program-version" content="([^"]+)"/.exec(t); return m ? m[1] : ''; });
+  }
+  function free() { return !touched && !document.fullscreenElement && !document.webkitFullscreenElement && !anyPlaying() && !gapWait && !ytVideoPlaying() && scene === 'opening'; }
+  function offer() {
+    var bar = document.getElementById('newerBar'), text = document.getElementById('newerText'), old = bar.querySelector('button, a'); if (old) old.remove();
+    text.textContent = web ? 'A newer version is ready. Your setup stays.' : 'This is a saved copy. A newer version is online.';
+    var b = document.createElement(web ? 'button' : 'a');
+    if (web) { b.type = 'button'; b.textContent = 'Update now'; b.addEventListener('click', function () { saveState(); setTimeout(function () { location.reload(); }, 60); }); }
+    else { b.textContent = 'Open it'; b.href = HOME; }
+    bar.appendChild(b); bar.classList.remove('hidden');
+  }
+  function check(opening) {
+    if (busy || navigator.onLine === false) return; busy = true; asked = Date.now();
+    online().then(function (v) {
+      if (!v || !(v > mine)) return;
+      if (!web) { offer(); return; }
+      /* fetch the whole new page first, so the change itself takes a moment */
+      return fetch(location.href.split('#')[0], { cache: 'reload' }).then(function (r) { return r.blob(); }).then(function () {
+        var tried = ''; try { tried = sessionStorage.getItem('ohp_newest'); } catch (e) {}
+        if (opening && tried !== v && free()) { try { sessionStorage.setItem('ohp_newest', v); } catch (e) { offer(); return; } location.reload(); }
+        else offer();
+      });
+    }).catch(function () {}).then(function () { busy = false; });
+  }
+  window.__checkNewest = check;
+  check(true);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) check(false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - asked > 600000) check(false); });
+  setInterval(function () { if (!document.hidden && Date.now() - asked > 1800000) check(false); }, 60000);
 })();
 </script>
 </body>
