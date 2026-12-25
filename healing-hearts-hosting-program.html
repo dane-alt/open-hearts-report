@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-25T16:04Z">
+<meta name="program-version" content="2026-12-25T17:35Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -796,6 +796,8 @@
   .scroll-options { display:flex; flex-direction:column; gap:9px; margin:12px 0 4px; }
   .scroll-options label { display:flex; align-items:flex-start; gap:10px; cursor:pointer;
     background:#1c1c1c; border:1px solid #555; border-radius:10px; padding:11px 13px; line-height:1.4; }
+  .optional-body > h3 { color:#000 !important; }
+  .scroll-options label, .scroll-options label b { color:#fff !important; }
   .scroll-options input { width:20px; height:20px; flex:0 0 auto; margin-top:1px; accent-color:#dfbc6d; }
   @media (max-width:760px) { .learn-sub > summary { font-size:17px; padding:13px 14px; }
     .learn-sub-body { padding:4px 12px 14px; } }
@@ -1982,6 +1984,12 @@
   #scriptKeys { text-align:center; color:#fff; font-size:16px; line-height:22px; margin-top:5px; }
   #masterVolMarks button { position:absolute; top:6px; transform:translateX(-50%); min-width:74px !important; height:42px !important; padding:0 12px !important; margin:0 !important; font-size:17px !important; font-weight:700; border-radius:21px; background:#1b1b1b !important; color:#fff !important; border:1px solid #8a8a8a !important; box-shadow:none; text-shadow:none !important; cursor:pointer; }
   #masterVolMarks button[aria-pressed="true"] { background:#fff !important; color:#111 !important; border-color:#fff !important; }
+  @media (max-width:560px) {
+    #belowStageControls #masterVolWrap { flex-wrap:wrap; justify-content:center; gap:4px 10px; }
+    #belowStageControls #masterVolVal { order:1; }
+    #belowStageControls #masterVolSlider { order:2; flex:1 1 100%; padding:0 20px; box-sizing:border-box; }
+  }
+  @media (max-width:760px) { #belowStageControls #miniBar #masterVolMarks button { width:56px !important; min-width:0 !important; height:42px !important; padding:0 !important; font-size:16px !important; } }
   .scrollchoice { display:flex; gap:8px; margin:8px 0; }
   .scrollchoice button { flex:1 1 0; min-height:44px; padding:8px 10px; font-size:16px; border-radius:10px; background:#111; color:#fff; border:1px solid #777; }
   .scrollchoice button[aria-pressed="true"] { background:#dfbc6d; color:#1c150e; border-color:#dfbc6d; font-weight:800; }
@@ -4244,6 +4252,8 @@ Press the space bar. Your script begins.</textarea>
      src: a short MP4 beside this file (best), or a YouTube link. first: the still picture. words: captions, if any.
      For one kind of device, add it to the name: 'Share screen with Zoom | android' (windows, mac, android, iphone, two). */
   var INFO_VIDEOS = {
+    'Broadcast from your laptop, watch on your phone': { src: 'videos/broadcast-from-your-laptop-watch-on-your-phone.mp4', first: 'videos/broadcast-from-your-laptop-watch-on-your-phone.jpg', words: 'videos/broadcast-from-your-laptop-watch-on-your-phone.vtt' },
+    'Broadcast from your phone, watch on your laptop': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' }
   };
   window.__infoVideos = INFO_VIDEOS;
   (function () {
@@ -5350,7 +5360,7 @@ Press the space bar. Your script begins.</textarea>
         '<ul><li>In Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see your whole phone, chat included, so stay in this program.</li><li><b>Check:</b> ask a guest what they see.</li><li><b>To end:</b> tap <b>Stop Share</b> in Zoom.</li></ul>' :
         '<p><b>Choose one way.</b></p><p><b>1. Full screen:</b> the simplest, when you host without your script.</p><ul><li>In Zoom click <b>Share</b> and choose the Chrome window with this program.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Press <b>Full Screen</b> last, after the sound test below.</li></ul><p><b>2. Part of the screen:</b> with your script, or to keep the buttons off the picture.</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of screen</b>.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of screen is</div><div class="mockmenu"><div>Screens &nbsp;|&nbsp; Documents &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span></div><div class="hotrow">Portion of screen &larr; click this</div></div></div><ul><li><b>Check:</b> ask a guest what they see. Zoom&rsquo;s chat and controls stay hidden, unless you tick <b>Show Zoom windows</b> when you share.</li><li><b>To end:</b> click <b>Stop Share</b> in Zoom.</li></ul>');
       /* the simplest setup is always one device: with two checked, it shows the computer's steps */
-      setChecklistInfo('quickSimpleInfo', (function (phone) { return '<p>One device, no script. Your songs are already loaded.</p><ul><li><b>Add your healees:</b> '+(phone?'tap':'click')+' <b>Go to healee photos</b>, below. Add each photo and type the name.</li>'+(phone?'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Share:</b> tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'. Tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>':', then <b>Start now</b>. Tap <b>Share Audio</b> in the small Zoom bar')+'.</li><li><b>Come back here</b> and turn the phone sideways.</li>':'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Share:</b> click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li>')+'<li><b>Music:</b> press <b>Play</b> and ask: &ldquo;Can everyone hear the music?&rdquo;</li><li><b>Pictures:</b> press <b>Next image</b> for your healees, and again for Thank You.</li><li><b>End:</b> press <b>Fade song</b>, then '+(phone?'tap':'click')+' <b>Stop Share</b> in Zoom.</li></ul>'; })(phone && !dualHosting));
+      setChecklistInfo('quickSimpleInfo', (function (phone) { return '<p>One device, no script. Your songs are already loaded.</p><ul><li><b>Add your healees:</b> '+(phone?'tap':'click')+' <b>Go to healee photos</b>, below. Add each photo and type the name.</li><li><b>Volume:</b> turn your '+(phone?'phone':'computer')+'&rsquo;s volume up to 100%.</li>'+(phone?'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> tap <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'. Tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>':', then <b>Start now</b>. Tap <b>Share Audio</b> in the small Zoom bar')+'.</li><li><b>Come back here</b> and turn the phone sideways.</li>':'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> click <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li>')+'<li><b>Music:</b> press <b>Play</b> and ask: &ldquo;Can everyone hear the music?&rdquo;</li>'+(phone?'':'<li><b>Full Screen:</b> press it, then mute yourself.</li>')+'<li><b>Pictures:</b> press <b>Next image</b> for your healees, and again for Thank You.</li><li><b>End:</b> '+(phone?'press':'unmute yourself, press')+' <b>Fade song</b> and thank everyone. Then '+(phone?'tap':'click')+' <b>Stop Share</b> in Zoom.</li></ul>'; })(phone && !dualHosting));
       setChecklistInfo('quickLandscapeInfo', '<ul><li>Turn your phone sideways, so the picture fills it.</li><li>'+(device==='iphone'?'<b>Picture stays upright?</b> Swipe down from the top right corner and turn off the <b>lock with an arrow</b>.':'<b>Picture stays upright?</b> Swipe down from the top and turn on <b>Auto rotate</b>.')+'</li><li>'+(dualHosting?'Charge it fully first':'Plug it in')+', and prop it where you can tap the buttons without holding it.</li></ul>');
       setChecklistInfo('quickBackdropInfo', phone && !(window.__hostingDevices && window.__hostingDevices.length===2) ?
         '<ul><li><b>Why:</b> guests see you, not your room.</li><li>In the meeting tap <b>More &rarr; Background and effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>' :
