@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-25T18:30Z">
+<meta name="program-version" content="2026-12-25T18:36Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -4283,7 +4283,9 @@ Press the space bar. Your script begins.</textarea>
     'Optional full screen | windows': { src: 'videos/optional-full-screen.mp4', first: 'videos/optional-full-screen.jpg', words: 'videos/optional-full-screen.vtt' },
     'Optional full screen | mac': { src: 'videos/optional-full-screen.mp4', first: 'videos/optional-full-screen.jpg', words: 'videos/optional-full-screen.vtt' },
     'Know your controls | windows': { src: 'videos/know-your-controls.mp4', first: 'videos/know-your-controls.jpg', words: 'videos/know-your-controls.vtt' },
-    'Know your controls | mac': { src: 'videos/know-your-controls.mp4', first: 'videos/know-your-controls.jpg', words: 'videos/know-your-controls.vtt' }
+    'Know your controls | mac': { src: 'videos/know-your-controls.mp4', first: 'videos/know-your-controls.jpg', words: 'videos/know-your-controls.vtt' },
+    'Size your browser': { src: 'videos/size-your-browser.mp4', first: 'videos/size-your-browser.jpg', words: 'videos/size-your-browser.vtt' },
+    'Hear your voice over the music': { src: 'videos/hear-your-voice-over-the-music.mp4', first: 'videos/hear-your-voice-over-the-music.jpg', words: 'videos/hear-your-voice-over-the-music.vtt' }
   };
   window.__infoVideos = INFO_VIDEOS;
   (function () {
@@ -4301,7 +4303,7 @@ Press the space bar. Your script begins.</textarea>
     }
     function full(u) { return /^(https?|blob|data):/.test(u) ? u : /^https?:$/.test(location.protocol) ? u : HOME + u; }
     /* a song, a teaching video or a picture on the full screen always comes first */
-    function hosting() { return anyPlaying() || gapWait || ytVideoPlaying() || document.fullscreenElement || document.webkitFullscreenElement || [].some.call(document.querySelectorAll('.teachvideo'), function (v) { return v.src && !v.paused && !v.ended; }); }
+    function hosting() { return document.querySelector('#liveStart.on') || anyPlaying() || gapWait || ytVideoPlaying() || document.fullscreenElement || document.webkitFullscreenElement || [].some.call(document.querySelectorAll('.teachvideo'), function (v) { return v.src && !v.paused && !v.ended; }); }
     function tidy(box) { if (playing === box) playing = null; var v = box.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } box.remove(); }
     function rest(box, why) {
       var v = box.querySelector('video'), f = box.querySelector('iframe');
@@ -4310,7 +4312,7 @@ Press the space bar. Your script begins.</textarea>
       box.querySelector('.infosay').textContent = why || '';
       if (playing === box) playing = null;
     }
-    function build(d, name, it) {
+    function build(d, name, it, open) {
       var yt = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/.exec(it.src), box = document.createElement('div'), v = null;
       box.className = 'infovideo';
       box.innerHTML = '<div class="infoframe"><button type="button" class="infoplay"><span aria-hidden="true"></span></button></div><p class="infosay" role="status"></p>';
@@ -4321,7 +4323,7 @@ Press the space bar. Your script begins.</textarea>
         var im = new Image(); im.alt = ''; im.onerror = function () { box.remove(); };
         im.src = it.first ? full(it.first) : 'https://i.ytimg.com/vi/' + yt[1] + '/hqdefault.jpg'; frame.insertBefore(im, btn);
       } else {
-        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+        v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = open ? 'none' : 'metadata';
         if (it.first) v.poster = full(it.first);
         if (it.words && /^https?:$/.test(location.protocol)) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = full(it.words); v.appendChild(t); }
         v.onerror = function () { tidy(box); };                         /* offline or missing: only the words show */
@@ -4337,7 +4339,7 @@ Press the space bar. Your script begins.</textarea>
         if (v) { v.controls = true; var p = v.play(); if (p) p.catch(function () { if (box.isConnected && v.paused) rest(box); }); v.focus(); }
         else { var f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1'; frame.appendChild(f); }
       });
-      d.insertBefore(box, d.querySelector('summary').nextSibling);
+      d.insertBefore(box, open ? d.firstChild : d.querySelector('summary').nextSibling);
     }
     /* 'toggle' does not bubble, so listen on the way down */
     document.addEventListener('toggle', function (e) {
@@ -4346,6 +4348,8 @@ Press the space bar. Your script begins.</textarea>
       if (!d.open) return;
       var name = nameOf(d), it = videoFor(name); if (it && it.src) build(d, name, it);
     }, true);
+    /* Hear your voice over the music has no More info: its video sits above its words */
+    (function (d, it) { if (d && it) build(d, 'Hear your voice over the music', it, true); })(document.getElementById('liveTest'), INFO_VIDEOS['Hear your voice over the music']);
     /* the moment a session starts, the dog goes quiet */
     document.addEventListener('play', function (e) { if (playing && !playing.contains(e.target)) rest(playing); }, true);
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (playing && hosting()) rest(playing); }); });
