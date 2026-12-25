@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-25T02:23Z">
+<meta name="program-version" content="2026-12-25T16:04Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -849,6 +849,15 @@
   .device-choice-row button:first-child { border-radius:11px 0 0 11px; }
   .device-choice-row button:last-child { border-radius:0 11px 11px 0; }
   .quick-intro { margin:6px 0 12px; text-align:center; }
+  .firsttimers { margin:4px 0 14px; padding:4px 12px 8px; border:2px solid #dfbc6d; border-radius:14px; }
+  .firsttimers:not([open]) { padding-bottom:4px; }
+  .firsttimers > summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:44px; color:#dfbc6d; font-size:clamp(17px, 3.95vw, 22px); font-weight:800; }
+  .firsttimers > summary::-webkit-details-marker { display:none; }
+  .firsttimers > summary::after { content:"+"; font-size:1.3em; line-height:1; }
+  .firsttimers[open] > summary::after { content:"\2212"; }
+  .firsttimers > .quick-item + .quick-item { margin-top:10px; }
+  .ft-intro { margin:0 0 10px; }
+  .ft-when { margin:-2px 0 8px; text-align:center; }
   .quickcheck { display:flex; flex-direction:column; gap:9px; }
   .quick-item { background:#242424; border:1.5px solid #666; border-radius:999px;
     padding:11px 18px 11px 12px; box-sizing:border-box; }
@@ -1228,12 +1237,10 @@
   .tslot-choose .tslot-libsel { flex:4 1 0; width:auto; max-width:none; min-width:0; }
   body.phone-hosting .tslot-libsel { order:initial; flex:4 1 0; width:auto; max-width:none; }
   .tslot-previewrow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .tslot-renamebtn:disabled { opacity:.45; }
-  .tslot-rename { width:min(100%, 420px); font-size:17px; padding:9px 12px; margin:0 8px 6px 0; }
   #programVersion { text-align:center; color:#8c8c8c; font-size:14px; margin-top:14px; }
   #newerBar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; border:2px solid #dfbc6d; border-radius:12px; padding:14px 16px; margin:0 0 18px; font-size:18px; text-align:center; }
   #newerBar button, #newerBar a { background:#dfbc6d; color:#1c150e; border:0; border-radius:10px; padding:11px 20px; font-size:18px; font-weight:bold; text-decoration:none; }
-  .tslot-preview, .tslot-clear, .tslot-renamebtn, #storiesPreview, #storiesClear, .teachpreview, .teachclear {
+  .tslot-preview, .tslot-clear, #storiesPreview, #storiesClear, .teachpreview, .teachclear {
     white-space:nowrap; padding:7px 12px; font-size:15px; line-height:1.25; }
   #slots .slothead .clearimage { margin-left:auto; flex:0 0 auto; }
   .teachtop { flex-wrap:nowrap; gap:7px; }
@@ -2193,6 +2200,11 @@
     <div class="nested-section" id="checklistPanel">
       <p class="quick-intro" id="checklistIntro">Check each box, and you&rsquo;re good to go.</p>
       <div class="quickcheck" id="quickChecklist">
+<details class="firsttimers" id="firstTimers" open><summary><span>First-time users</span></summary><p class="ft-intro"><b>Give yourself 1 hour to get comfortable and test things.</b> Start by broadcasting to yourself, so you know what your audience sees.</p>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Broadcast from your laptop, watch on your phone.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> you see and hear exactly what your guests do.</li><li><b>Phone:</b> put headphones on it, so its speaker makes no echo.</li><li><b>Laptop:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>.</li><li><b>Phone:</b> open the same link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>. Keep its microphone and camera off.</li><li><b>Laptop:</b> if Zoom says your phone is waiting, click <b>Admit</b>.</li><li><b>Laptop:</b> in Zoom click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li><li><b>Laptop:</b> press <b>Play</b>, then <b>Next image</b> through every picture.</li><li><b>Check on the phone:</b> you hear the song and see each picture. It arrives a moment late, and that&rsquo;s normal.</li><li><b>No music?</b> In Zoom&rsquo;s bar on the laptop, click <b>More &rarr; Share sound</b>.</li><li><b>Echo?</b> Check that the phone&rsquo;s microphone is off and its headphones are connected.</li></ul></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Broadcast from your phone, watch on your laptop.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> you see and hear exactly what your guests do.</li><li><b>Laptop:</b> put headphones on it, so its speakers make no echo.</li><li><b>Phone:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>.</li><li><b>Laptop:</b> open the same link and click <b>Join with Computer Audio</b>. Click <b>Mute</b>, and leave the camera off.</li><li><b>Phone:</b> if Zoom says your laptop is waiting, tap <b>Admit</b>.</li><li><b>Phone:</b> in Zoom tap <b>Share &rarr; Screen</b>.</li><li><b>Android:</b> tap <b>Start now</b>, then <b>Share Audio</b> in the small Zoom bar.</li><li><b>iPhone:</b> tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>. In Zoom, check that <b>Share Device Audio</b> is on.</li><li><b>Phone:</b> open this program and turn the phone sideways. Press <b>Play</b>, then <b>Next image</b> through every picture.</li><li><b>Check on the laptop:</b> you hear the song and see each picture. It arrives a moment late, and that&rsquo;s normal.</li><li><b>No music?</b> Turn the phone&rsquo;s volume all the way up, and check that it shares its sound.</li><li><b>Echo?</b> Check that the laptop is muted and its headphones are connected.</li></ul></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>The simplest setup, from start to finish.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickSimpleInfo"></div></details></div>
+</details>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set Do Not Disturb.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickDndInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Enter Zoom meeting.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickZoomInfo"></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Turn on mic and camera.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickCameraInfo"></div></details></div>
@@ -2806,7 +2818,7 @@ Healees loaded.
 Computer volume maximum.
 Run through a test cycle.
 Click Reset.
-Launch Zoom five minutes before.
+Launch Zoom. First time, 1 hour before.
 In Zoom share Portion of Screen, with the box around the picture.
 Press the space bar. Your script begins.</textarea>
       </div>
@@ -3275,9 +3287,9 @@ Press the space bar. Your script begins.</textarea>
     }).then(realTitle).catch(function () { return ''; });
   }
   function fileTitle(f) { return songTitle(function (a, n) { return f.slice(a, a + Math.max(0, n)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }, f.size); }
-  /* after an upload: the real title takes the file name's place, unless the host has already typed a name */
+  /* after an upload: the real title takes the file name's place. Nobody renames songs in the program (Dane, 2026-12-25) */
   function nameFromFile(sl, f) {
-    return fileTitle(f).then(function (t) { if (t && !sl.renamed) { sl.name = t; renderList(); if (window.__trackTotal) window.__trackTotal(); queueSave(); } });
+    return fileTitle(f).then(function (t) { if (t) { sl.name = t; renderList(); if (window.__trackTotal) window.__trackTotal(); queueSave(); } });
   }
   /* the shared library today: real names where the file name was a code, and every length in seconds */
   var LIBRARY_INFO = {
@@ -3324,34 +3336,13 @@ Press the space bar. Your script begins.</textarea>
   }
   function showLibraryNames() {
     document.querySelectorAll('.tslot-libsel option').forEach(function (o) { if (o.value !== '' && songLibrary[+o.value]) o.textContent = songOption(songLibrary[+o.value]); });
-    slots.forEach(function (sl) { if (sl && !sl.renamed && sl.source === 'library') songLibrary.forEach(function (x) { if (!x.personal && (x.url || 'songs/' + x.file) === sl.url) sl.name = x.name; }); });
+    slots.forEach(function (sl) { if (sl && sl.source === 'library') songLibrary.forEach(function (x) { if (!x.personal && (x.url || 'songs/' + x.file) === sl.url) sl.name = x.name; }); });
     renderList();
   }
-  /* Rename: typed in place, kept with the setup */
-  function renameSong(i, row) {
-    var sl = slots[i], el = row.querySelector('.tslot-name'); if (!sl || el.querySelector('input')) return;
-    el.textContent = '';
-    var inp = document.createElement('input'), ok = document.createElement('button'), over = false;
-    inp.type = 'text'; inp.maxLength = 120; inp.value = sl.name; inp.className = 'tslot-rename'; inp.setAttribute('aria-label', 'New name for this song');
-    ok.type = 'button'; ok.textContent = 'Save name';
-    function end(save) {
-      if (over) return; over = true;
-      var v = inp.value.replace(/\s+/g, ' ').trim();
-      if (save && v && v !== sl.name && slots[i] === sl) { sl.name = v; sl.renamed = true; if (window.__trackTotal) window.__trackTotal(); }
-      el.textContent = ''; renderList(); queueSave();
-    }
-    ok.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    ok.addEventListener('click', function () { end(true); });
-    inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); end(true); } else if (e.key === 'Escape') end(false); });
-    inp.addEventListener('blur', function () { end(true); });
-    el.appendChild(inp); el.appendChild(ok); inp.focus(); inp.select();
-  }
-
   /* ============ TRACK SLOTS UI ============ */
   var pendingSlot = 0;
   function setSongSelected(row, title) {
     var el = row.querySelector('.tslot-name');
-    if (el.querySelector('input')) return; /* the host is typing a new name */
     el.textContent = '';
     var label = document.createElement('span'); label.className = 'song-label';
     label.textContent = 'Song selected for this track: ';
@@ -3377,11 +3368,10 @@ Press the space bar. Your script begins.</textarea>
         '<span class="tslot-volval">' + trackVols[i] + '%</span></div>' +
         '<div class="tslot-name"><span class="song-label">Song selected for this track: </span><span class="song-title">none</span></div>' +
         '<div class="tslot-playerrow"><div class="tslot-previewrow"><button type="button" class="tslot-preview" title="Preview Song">\u25B6 Preview Song</button>' +
-        '<button type="button" class="tslot-clear">Clear song</button><button type="button" class="tslot-renamebtn">Rename song</button></div>' +
+        '<button type="button" class="tslot-clear">Clear song</button></div>' +
         '<audio class="tslot-player" controls preload="metadata" style="height:44px"></audio></div>' +
         '<div class="tslot-public"><label><input type="checkbox" class="tslot-pubcheck"> Add your track to public library</label>' +
         '<span class="tslot-pubstatus"></span></div>';
-      row.querySelector('.tslot-renamebtn').addEventListener('click', function () { renameSong(i, row); });
       row.querySelector('.tslot-up').addEventListener('click', function () {
         pendingSlot = i; document.getElementById('fileTrack').click();
       });
@@ -3439,7 +3429,6 @@ Press the space bar. Your script begins.</textarea>
       var s = slots[i];
       var inLib = !!(s && (s.inLibrary || libraryChoice[i] || (trackPublic[i] && trackPublic[i].inLibrary) || (typeof songLibrary !== 'undefined' && songLibrary.some(function (x) { return !x.personal && x.name === s.name; }))));
       setSongSelected(row, s ? ((inLib ? '\u2713 ' : '') + s.name) : 'none');
-      row.querySelector('.tslot-renamebtn').disabled = !s;
       var pc = row.querySelector('.tslot-pubcheck');
       var ps = row.querySelector('.tslot-pubstatus');
       if (pc) { pc.checked = inLib; pc.disabled = inLib; }
@@ -4321,7 +4310,7 @@ Press the space bar. Your script begins.</textarea>
     document.addEventListener('play', function (e) { if (playing && !playing.contains(e.target)) rest(playing); }, true);
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (playing && hosting()) rest(playing); }); });
     document.addEventListener('visibilitychange', function () { if (document.hidden && playing) rest(playing); });
-    setInterval(function () { if (playing && (hosting() || !playing.isConnected || !playing.getClientRects().length)) rest(playing); }, 250);
+    setInterval(function () { if (playing && (hosting() || !playing.isConnected || !playing.getClientRects().length || playing.closest('details:not([open])'))) rest(playing); }, 250);
   })();
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('#testPreviewNow') : null;
@@ -5360,13 +5349,15 @@ Press the space bar. Your script begins.</textarea>
         '<ul><li>On the <b>phone</b>, in Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see everything you tap on the phone, so use the computer for chat.</li><li><b>Check:</b> the computer shows this program in Zoom.</li></ul>' : phone ?
         '<ul><li>In Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see your whole phone, chat included, so stay in this program.</li><li><b>Check:</b> ask a guest what they see.</li><li><b>To end:</b> tap <b>Stop Share</b> in Zoom.</li></ul>' :
         '<p><b>Choose one way.</b></p><p><b>1. Full screen:</b> the simplest, when you host without your script.</p><ul><li>In Zoom click <b>Share</b> and choose the Chrome window with this program.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Press <b>Full Screen</b> last, after the sound test below.</li></ul><p><b>2. Part of the screen:</b> with your script, or to keep the buttons off the picture.</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of screen</b>.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of screen is</div><div class="mockmenu"><div>Screens &nbsp;|&nbsp; Documents &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span></div><div class="hotrow">Portion of screen &larr; click this</div></div></div><ul><li><b>Check:</b> ask a guest what they see. Zoom&rsquo;s chat and controls stay hidden, unless you tick <b>Show Zoom windows</b> when you share.</li><li><b>To end:</b> click <b>Stop Share</b> in Zoom.</li></ul>');
+      /* the simplest setup is always one device: with two checked, it shows the computer's steps */
+      setChecklistInfo('quickSimpleInfo', (function (phone) { return '<p>One device, no script. Your songs are already loaded.</p><ul><li><b>Add your healees:</b> '+(phone?'tap':'click')+' <b>Go to healee photos</b>, below. Add each photo and type the name.</li>'+(phone?'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Share:</b> tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'. Tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>':', then <b>Start now</b>. Tap <b>Share Audio</b> in the small Zoom bar')+'.</li><li><b>Come back here</b> and turn the phone sideways.</li>':'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Share:</b> click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li>')+'<li><b>Music:</b> press <b>Play</b> and ask: &ldquo;Can everyone hear the music?&rdquo;</li><li><b>Pictures:</b> press <b>Next image</b> for your healees, and again for Thank You.</li><li><b>End:</b> press <b>Fade song</b>, then '+(phone?'tap':'click')+' <b>Stop Share</b> in Zoom.</li></ul>'; })(phone && !dualHosting));
       setChecklistInfo('quickLandscapeInfo', '<ul><li>Turn your phone sideways, so the picture fills it.</li><li>'+(device==='iphone'?'<b>Picture stays upright?</b> Swipe down from the top right corner and turn off the <b>lock with an arrow</b>.':'<b>Picture stays upright?</b> Swipe down from the top and turn on <b>Auto rotate</b>.')+'</li><li>'+(dualHosting?'Charge it fully first':'Plug it in')+', and prop it where you can tap the buttons without holding it.</li></ul>');
       setChecklistInfo('quickBackdropInfo', phone && !(window.__hostingDevices && window.__hostingDevices.length===2) ?
         '<ul><li><b>Why:</b> guests see you, not your room.</li><li>In the meeting tap <b>More &rarr; Background and effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>' :
         '<ul><li><b>Why:</b> guests see you, not your room.</li><li><b>Before the meeting:</b> in Zoom click your profile picture, then <b>Settings &rarr; Background &amp; effects</b>.</li><li><b>In the meeting:</b> click the small <b>^</b> beside <b>Video</b>, then <b>Background &amp; effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>');
       setChecklistInfo('quickShareInfo', device==='android' ? '<ul><li><b>Why:</b> without it, guests hear no music.</li><li>A small Zoom bar floats on the screen. Tap its arrow to open it.</li><li>Tap <b>Share Audio</b>, between <b>Annotate</b> and <b>Stop Share</b>.</li><li><b>No Share Audio button?</b> Update Zoom. It may need Android 10 or newer. Or play the music from a computer.</li></ul>' : device==='iphone' ? '<ul><li><b>Why:</b> without it, guests hear no music.</li><li><b>Microphone On</b> in the last step shares your phone&rsquo;s sound too.</li><li><b>Missed it?</b> Open Zoom and tap <b>Share Device Audio</b>.</li></ul>' : desktopChecklistInfo.share);
       setChecklistInfo('quickOriginalInfo', dualHosting ? '<ul><li>Do this on the <b>computer</b>, because guests hear its microphone.</li></ul><ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li>In Zoom click your profile picture, then <b>Settings &rarr; Audio</b>. Under <b>Microphone modes</b>, choose <b>Original sound for musicians</b>.</li><li>Untick <b>Automatically adjust microphone volume</b>.</li><li><b>Once is enough:</b> Zoom keeps it for your next meetings.</li><li><b>Check:</b> in a meeting, press the arrow beside <b>Audio</b>. <b>Original sound for musicians</b> has a check mark.</li></ul> <div class="zoomwin" role="img" aria-label="Picture of Zoom Settings, Audio: under Microphone modes, Original sound for musicians is chosen and circled in red, and Automatically adjust microphone volume is unticked.">   <div class="zoomwin-head"><span>Zoom Settings &mdash; Audio</span><span class="zw-x" aria-hidden="true">&times;</span></div>   <div class="zoomwin-rows" aria-hidden="true">     <div class="zoomwin-row"><span>Microphone modes</span></div>     <div class="zoomwin-row"><span class="zw-circled"><span class="zw-box">&#10003;</span>Original sound for musicians</span><span>(chosen)</span></div>     <div class="zoomwin-row"><span class="zw-plain"><span class="zw-box" style="color:transparent">&#10003;</span>Automatically adjust microphone volume</span><span>(unticked)</span></div>   </div> </div>' : phone ? '<ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li><b>Before the meeting:</b> in Zoom tap your profile picture, then <b>Settings &rarr; Audio &rarr; Microphone modes &rarr; Original sound for musicians</b>.</li><li><b>In the meeting:</b> tap <b>More &rarr; Audio settings</b>, choose it there too, and tap <b>Done</b>.</li></ul>' : '<ul><li><b>Why:</b> it keeps Zoom from cutting your voice when you talk over music.</li><li>In Zoom click your profile picture, then <b>Settings &rarr; Audio</b>. Under <b>Microphone modes</b>, choose <b>Original sound for musicians</b>.</li><li>Untick <b>Automatically adjust microphone volume</b>.</li><li><b>Once is enough:</b> Zoom keeps it for your next meetings.</li><li><b>Check:</b> in a meeting, press the arrow beside <b>Audio</b>. <b>Original sound for musicians</b> has a check mark.</li></ul> <div class="zoomwin" role="img" aria-label="Picture of Zoom Settings, Audio: under Microphone modes, Original sound for musicians is chosen and circled in red, and Automatically adjust microphone volume is unticked.">   <div class="zoomwin-head"><span>Zoom Settings &mdash; Audio</span><span class="zw-x" aria-hidden="true">&times;</span></div>   <div class="zoomwin-rows" aria-hidden="true">     <div class="zoomwin-row"><span>Microphone modes</span></div>     <div class="zoomwin-row"><span class="zw-circled"><span class="zw-box">&#10003;</span>Original sound for musicians</span><span>(chosen)</span></div>     <div class="zoomwin-row"><span class="zw-plain"><span class="zw-box" style="color:transparent">&#10003;</span>Automatically adjust microphone volume</span><span>(unticked)</span></div>   </div> </div>');
-      setChecklistInfo('quickSoundTestInfo', dualHosting ? '<ul><li>On the phone, come back to this program and press <b>Test the sound</b>.</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Hear it as a guest:</b> listen on the computer, with headphones. You hear exactly what guests do.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : phone ? '<ul><li>Come back to this program and press <b>Test the sound</b>. Ask: &ldquo;Did you hear three notes?&rdquo;</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Hear it as a guest:</b> join your own meeting from a second device, microphone muted, headphones on. You hear and see exactly what guests do.</li><li>Take the headphones off to speak, because your voice comes back a moment late.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : '<ul><li>Press <b>Play</b> here and ask: &ldquo;Can everyone hear the music?&rdquo;</li><li><b>Hear it as a guest:</b> join your own meeting from your phone, microphone muted, headphones on. You hear and see exactly what guests do.</li><li>Take the headphones off to speak, because your voice comes back a moment late.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>');
+      setChecklistInfo('quickSoundTestInfo', dualHosting ? '<ul><li>On the phone, come back to this program and press <b>Test the sound</b>.</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Hear it as a guest:</b> listen on the computer, with headphones. You hear exactly what guests do.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : phone ? '<ul><li>Come back to this program and press <b>Test the sound</b>. Ask: &ldquo;Did you hear three notes?&rdquo;</li></ul><button type="button" class="go-btn" data-soundtest="1">&#9834; Test the sound</button><ul><li><b>Nobody there to ask?</b> Watch yourself on a second device: open <b>First-time users</b>, at the top of this checklist.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>' : '<ul><li>Press <b>Play</b> here and ask: &ldquo;Can everyone hear the music?&rdquo;</li><li><b>Nobody there to ask?</b> Watch yourself on a second device: open <b>First-time users</b>, at the top of this checklist.</li><li><b>Then</b> press <b>Reset</b>, so you begin at Welcome with your first song.</li></ul>');
       setChecklistInfo('quickVolumeInfo', phone ?
         '<ul><li><b>Why:</b> at 50%, guests hear 50%.</li><li>Play a song here and press <b>volume up</b> until the bar is full.</li></ul>' :
         '<ul><li><b>Why:</b> at 50%, guests hear 50%.</li><li>'+(device==='mac'?'Press the <b>volume up</b> key until the bar is full.':'Click the <b>speaker</b> at the bottom right and slide it to <b>100</b>.')+'</li><li><b>Too loud for you?</b> Use the slider on your headphone cable.</li></ul>');
@@ -6294,7 +6285,6 @@ Press the space bar. Your script begins.</textarea>
       quote: teach.Q.text || '',
       quoteOwn: quoteOwn,
       trackNames: slots.map(function (s) { return s ? s.name : ''; }),
-      trackRenamed: slots.map(function (s) { return s && s.renamed ? s.name : ''; }),
       trackTitled: 1,
       libraryChoice: libraryChoice,
       trackCleared: trackCleared,
@@ -6318,6 +6308,7 @@ Press the space bar. Your script begins.</textarea>
   document.addEventListener('change', queueSave);
   document.addEventListener('click', queueSave);
 
+  var OLD_CHECKLIST2 = "Share sound on Zoom.\nHealees loaded.\nComputer volume maximum.\nRun through a test cycle.\nClick Reset.\nLaunch Zoom five minutes before.\nIn Zoom share Portion of Screen, with the box around the picture.\nPress the space bar. Your script begins.";
   var OLD_CHECKLIST = "Share sound on Zoom.\nHealees loaded.\nComputer volume maximum.\nRun through a test cycle.\nClick Reset.\nLaunch Zoom five minutes before.\nClick full screen \u2014 or if scrolling, set Zoom to Portion of Screen.\nEnter full screen mode.\nTap Return \u2014 your script begins.";
   function restoreState() {
     var st = null;
@@ -6333,7 +6324,7 @@ Press the space bar. Your script begins.</textarea>
       if (id === 'masterVol' || id === 'liveVol') return; /* the song volume always opens at 100%, so the slider and the sound agree */
       if (id === 'postTemplate' && String(st.fields[id]).trim() === 'Please take some time after the group chat to share your experience in the science link in the group chat. To open the form click here: {LINK} Thanks so much for bringing light into the world!') return; /* never edited: use the shorter words */
       if (id === 'postTemplate' && String(st.fields[id]).trim() === 'If you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!') return; /* never edited: healees have their own message now */
-      if (id === 'hostChecklistText' && String(st.fields[id]).replace(/\r/g, '').trim() === OLD_CHECKLIST) return; /* never edited by the host: use the new steps */
+      if (id === 'hostChecklistText' && [OLD_CHECKLIST, OLD_CHECKLIST2].indexOf(String(st.fields[id]).replace(/\r/g, '').trim()) >= 0) return; /* never edited by the host: use the new steps */
       if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!st.fields[id];
       else el.value = st.fields[id];
     });
@@ -6410,7 +6401,6 @@ Press the space bar. Your script begins.</textarea>
       jobs.push(idbGet('track' + i).then(function (rec) {
         if (rec && rec.blob) {
           slots[i] = { name: (st.trackNames && st.trackNames[i]) || rec.name.replace(/\.[^.]+$/, ''), url: URL.createObjectURL(rec.blob), source: 'computer', fileName: rec.name, inLibrary: !!(st.trackPublic && st.trackPublic[i] && st.trackPublic[i].inLibrary) };
-          if (st.trackRenamed && st.trackRenamed[i]) slots[i].renamed = true;
           /* songs kept from before 2026-12-25 still carry the file name: put the real title in its place, once */
           var bare = String(rec.name || '').replace(/\.[^.]+$/, '');
           if (!st.trackTitled && slots[i].name === bare) { var sl = slots[i]; return fileTitle(rec.blob).then(function (t) { sl.name = t || tidyName(bare); }); }
@@ -6606,7 +6596,6 @@ Press the space bar. Your script begins.</textarea>
         var shared = songLibrary.map(function (x, xi) { return x.personal ? -1 : xi; }).filter(function (xi) { return xi >= 0; });
         if (shared[i] != null) useLibrarySong(i, shared[i]); /* default songs */
       }
-      if (slots[i] && slots[i].source !== 'computer' && saved && saved.trackRenamed && saved.trackRenamed[i]) { slots[i].name = saved.trackRenamed[i]; slots[i].renamed = true; }
     });
     renderList(); queueSave();
     learnLibrary();
@@ -7976,10 +7965,10 @@ Press the space bar. Your script begins.</textarea>
 (function(){
  var list=document.getElementById('quickChecklist'); if(!list)return;
  var groups=[['Advance preparation',['Enter healee photos','Upload soundtracks','Hear your voice over the music','Turn on Original sound in Zoom','Optional: post event','Size your browser','Set up your script','Know your controls','Preview presentation']],
- ['15 minutes before your session',['Set Do Not Disturb','Plug in headphones','Turn volume to 100%','Phone landscape mode','Enter Zoom meeting','Turn on mic and camera','Share screen with Zoom','Share sound with Zoom','Test your sound','Optional full screen','Use full screen']]];
+ ['Before your session',['Set Do Not Disturb','Plug in headphones','Turn volume to 100%','Phone landscape mode','Enter Zoom meeting','Turn on mic and camera','Share screen with Zoom','Share sound with Zoom','Test your sound','Optional full screen','Use full screen']]];
  var items=Array.prototype.slice.call(list.querySelectorAll(':scope > .quick-item'));
  function titleOf(el){var t=el.querySelector('.quick-text b');return t?t.textContent.trim():'';}
- groups.forEach(function(g){var h=document.createElement('h3');h.className='checklist-group-heading';h.textContent=g[0];list.appendChild(h);
+ groups.forEach(function(g){var h=document.createElement('h3');h.className='checklist-group-heading';h.textContent=g[0];list.appendChild(h);if(g[0]==='Before your session'){var w=document.createElement('p');w.className='ft-when';w.textContent='First time? Start 1 hour before.';list.appendChild(w);}
   g[1].forEach(function(prefix){var item=items.find(function(el){return titleOf(el).indexOf(prefix)===0});if(item)list.appendChild(item);});});
  var after=document.getElementById('sessionList'); if(after)list.appendChild(after);
  /* 15B: jump straight to the job */
@@ -7988,6 +7977,8 @@ Press the space bar. Your script begins.</textarea>
  var heads=Array.prototype.slice.call(list.querySelectorAll('.checklist-group-heading')).map(function(h){var c=document.createElement('span');c.className='count';h.appendChild(c);return [h,c]});
  function count(){heads.forEach(function(x){var n=0,all=0;for(var el=x[0].nextElementSibling;el&&!el.classList.contains('checklist-group-heading');el=el.nextElementSibling){var b=el.classList.contains('quick-item')&&!el.classList.contains('hidden')&&el.querySelector('.quick-box');if(b){all++;if(b.checked)n++;}}x[1].textContent=n+' of '+all+' done';});}
  document.addEventListener('change',count);setInterval(count,1500);count();
+ var ft=document.getElementById('firstTimers');try{if(localStorage.getItem('ohp_first_time')==='closed')ft.open=false;}catch(e){}
+ ft.querySelector('summary').addEventListener('click',function(){try{localStorage.setItem('ohp_first_time',ft.open?'closed':'open');}catch(e){}});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-soundtest]');if(b&&window.__ringBell)window.__ringBell();});
  function dualVisibility(){var n=document.querySelectorAll('.device-choice[aria-pressed="true"]').length;var el=document.getElementById('quickDualHeadphonesItem');if(el)el.classList.toggle('hidden',n<2);}
  document.addEventListener('click',function(){setTimeout(dualVisibility,0)});dualVisibility();
