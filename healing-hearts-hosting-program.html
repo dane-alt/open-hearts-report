@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-26T03:20Z">
+<meta name="program-version" content="2026-12-26T03:31Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2044,8 +2044,10 @@
   @media (max-width:430px) { .tslot-room { margin:0 -12px; width:calc(100% + 24px); } }
   #musicTotal { margin:14px 0 4px; text-align:center; color:#dfbc6d; font-size:19px; font-weight:700; line-height:1.35; }
   #musicTotal:empty { display:none; }
-  #sessionList{margin-top:22px;padding:14px 16px;border:1px solid #dfbc6d;border-radius:12px;background:#000;text-align:left}
-  #sessionList h3{margin:0 0 8px;color:#dfbc6d;font-size:20px;text-align:center}
+  /* tips, not a step: no box to tick, and the whole line opens it */
+  #sessionList{margin-top:22px;border-color:#dfbc6d}
+  #sessionList > label{padding-left:14px}
+  #sessionList > details > summary{left:0;width:auto;padding-right:9px;justify-content:flex-end}
   .optional-body .zoomhelp b,.zoomhelp b{color:#dfbc6d !important}
   #miniBar button, #belowStageControls #miniBar button, #stage #miniBar button, #belowStageControls #miniBar #miniNextSeq, #stage #miniBar #miniNextSeq, #stage #miniBar #miniPrevSeq { box-sizing:border-box !important; width:min(126px, calc((100vw - 150px) / 7)) !important; height:38px !important; padding:0 4px !important; font-size:14.5px !important; font-weight:700 !important; line-height:1 !important; display:inline-flex; align-items:center; justify-content:center; }
   @media (max-width:1040px) { #belowStageControls #miniBar button, #belowStageControls #miniBar #miniNextSeq { font-size:13.5px !important; } }
@@ -2456,8 +2458,8 @@
         <button type="button" class="closex" id="hostTutorialClose" aria-label="Close">&times;</button>
       </div></div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Learn about Zoom.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-      <div id="sessionList"><h3>During your session</h3>
-      <ul><li>Welcome everyone with your camera and microphone on.</li><li>Press <b>Play</b> for the music and <b>Next image</b> for the pictures.</li><li>Mute yourself while music plays, unless you talk over it.</li><li>On the Thank You page, fade the song, unmute yourself and thank everyone.</li><li>In Zoom click <b>Stop Share</b>, so guests see faces again. Say goodbye and end the meeting.</li><li>Turn <b>Do Not Disturb</b> off, then close this program. Your setup is saved.<span class="safariNote hidden"> Safari clears it after 7 days without a visit, so keep a copy: <b>Share this setup &rarr; Download setup file</b>.</span></li></ul></div>
+      <div class="quick-item" id="sessionList"><label><span class="quick-text"><b>Tips for hosting a session.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">
+      <ul><li>Welcome everyone with your camera and microphone on.</li><li>Press <b>Play</b> for the music and <b>Next image</b> for the pictures.</li><li>Mute yourself while music plays, unless you talk over it.</li><li>On the Thank You page, fade the song, unmute yourself and thank everyone.</li><li>In Zoom click <b>Stop Share</b>, so guests see faces again. Say goodbye and end the meeting.</li><li>Turn <b>Do Not Disturb</b> off, then close this program. Your setup is saved.<span class="safariNote hidden"> Safari clears it after 7 days without a visit, so keep a copy: <b>Share this setup &rarr; Download setup file</b>.</span></li></ul></div></details></div>
       <div class="zoomhelp">
         <b>Zoom&rsquo;s own help pages</b>
         <ol>
@@ -4295,6 +4297,7 @@ Press the space bar. Your script begins.</textarea>
     'Dual hosting': { src: 'videos/dual-hosting.mp4', first: 'videos/dual-hosting.jpg', words: 'videos/dual-hosting.vtt' },
     'Dual hosting: more info': { src: 'videos/dual-hosting.mp4', first: 'videos/dual-hosting.jpg', words: 'videos/dual-hosting.vtt' },
     'Set up your script': { src: 'videos/set-up-your-script.mp4', first: 'videos/set-up-your-script.jpg', words: 'videos/set-up-your-script.vtt' },
+    'Tips for hosting a session': { src: 'videos/learn-about-zoom.mp4', first: 'videos/learn-about-zoom.jpg', words: 'videos/learn-about-zoom.vtt' },
     'Learn about Zoom': { src: 'videos/learn-about-zoom.mp4', first: 'videos/learn-about-zoom.jpg', words: 'videos/learn-about-zoom.vtt' },
     'Phone landscape mode | android': { src: 'videos/phone-landscape-mode.mp4', first: 'videos/phone-landscape-mode.jpg', words: 'videos/phone-landscape-mode.vtt' },
     'Phone landscape mode | iphone': { src: 'videos/phone-landscape-mode.mp4', first: 'videos/phone-landscape-mode.jpg', words: 'videos/phone-landscape-mode.vtt' },
