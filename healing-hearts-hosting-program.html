@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-26T04:44Z">
+<meta name="program-version" content="2026-12-26T04:58Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -1890,8 +1890,6 @@
   #belowStageControls #miniBar { max-width:1080px !important; gap:8px !important; }
   /* Dane 2026-12-26: the order stays Play, Fade song, Next song, Full Screen, Previous image, Next image, Reset, on every view.
      Full Screen keeps the song buttons and the image buttons apart. Never reorder these without Dane asking. */
-  #belowStageControls #miniFull, #belowStageControls #miniPrevSeq, #belowStageControls #miniReset { margin-left:26px; }
-  @media (max-aspect-ratio:3/4) { #belowStageControls #miniPrevSeq { margin-left:0; } }
   /* 11, Dane 2026-12-26: a soft gray white, only in the computer view, where the buttons sit below the picture and guests never see them.
      On the picture (phone, dual hosting, full screen) every button stays small and plain. */
   #belowStageControls #miniNextSeq, #belowStageControls #miniNextSong { background:#d6d5d1; color:#1c1c1c; border-color:#d6d5d1; font-weight:800; text-shadow:none; }
@@ -2026,7 +2024,7 @@
   body.laptop-hosting.script-on { --below:322px; }
   @media (max-width:1100px) { body.laptop-hosting { --below:266px; } body.laptop-hosting.script-on { --below:322px; } }
   @media (max-width:900px) { body.laptop-hosting { --below:290px; } body.laptop-hosting.script-on { --below:376px; } }
-  body.laptop-hosting #stage, body.laptop-hosting.script-on #stage { width:min(100%, max(300px, calc((100dvh - var(--below)) * 16 / 9))) !important; height:auto !important; aspect-ratio:16/9; margin:0 auto; }
+  body.laptop-hosting #stage, body.laptop-hosting.script-on #stage { width:min(100% - 28px, max(300px, var(--pw))) !important; height:auto !important; aspect-ratio:16/9; margin:0 auto; }
   body.laptop-hosting #stage:fullscreen, body.laptop-hosting.script-on #stage:fullscreen { width:100% !important; height:100% !important; aspect-ratio:auto; }
   body.no-device-selected.script-on #belowStageControls { display:none; }
   /* 14 sound test, 15 checklist */
@@ -2093,11 +2091,27 @@
   .phone-hosting .forComputer, .laptop-hosting .forPhone { display:none !important; }
   /* Dane, 06:26: the song volume sits half a centimeter lower, clear of the buttons, with one small white line under it */
   #belowStageControls #masterVolWrap { padding-top:43px; }
-  body.laptop-hosting { --below:177px; }
-  @media (max-width:1100px) { body.laptop-hosting { --below:177px; } }
-  @media (max-width:900px) { body.laptop-hosting { --below:201px; } }
-  body.laptop-hosting.script-on { --below:274px; }
-  @media (max-width:900px) { body.laptop-hosting.script-on { --below:328px; } }
+  /* Dane, 2026-12-26: one straight left edge and one straight right edge for the picture, the buttons, the volume, the script and
+     every section below. --below is what sits under the picture, so all of it shows without scrolling; --pw is the picture's width. */
+  body.laptop-hosting { --below:157px; --pw:calc((100dvh - var(--below)) * 16 / 9); }
+  body.laptop-hosting.script-on { --below:255px; }
+  @media (max-width:787px), (max-height:600px) { body.laptop-hosting { --below:203px; } body.laptop-hosting.script-on { --below:320px; } }
+  @media (max-width:560px) { body.laptop-hosting { --below:230px; } body.laptop-hosting.script-on { --below:346px; } }
+  body.laptop-hosting #belowStageControls, body.laptop-hosting #hostScriptStrip { width:min(100% - 28px, max(300px, var(--pw))); margin-left:auto; margin-right:auto; padding-left:0 !important; padding-right:0 !important; box-sizing:border-box; container-type:inline-size; }
+  body.laptop-hosting #belowStageControls { min-height:0; }
+  body.laptop-hosting .wrap { box-sizing:border-box; max-width:calc(max(640px, var(--pw)) + 28px); }
+  #belowStageControls #miniBar { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:8px min(10px, 1cqw) !important; width:100%; max-width:none !important; margin:0; padding:0; }
+  #belowStageControls #miniBar::after { display:none; }
+  #belowStageControls #miniBar#miniBar button[id] { width:100% !important; min-width:0; margin:0; font-size:min(14.5px, 1.57cqw) !important; }
+  #belowStageControls #masterVolWrap, #belowStageControls #volHelp { grid-column:1 / -1; }
+  #belowStageControls #masterVolWrap, #stripMiniBarSlot #masterVolWrap { padding-left:0; padding-right:0; }
+  #belowStageControls #masterVolVal, #stripMiniBarSlot #masterVolVal { text-align:right; }
+  #stripMiniBarSlot { max-width:none; }
+  @media (max-width:787px), (max-height:600px) {
+    #belowStageControls #miniBar { grid-template-columns:repeat(12, minmax(0, 1fr)); gap:8px !important; }
+    #belowStageControls #miniBar#miniBar button[id] { grid-column:span 3; font-size:min(14.5px, 2.9cqw) !important; }
+    #belowStageControls #miniBar #miniPrevSeq, #belowStageControls #miniBar #miniNextSeq, #belowStageControls #miniBar #miniReset { grid-column:span 4 !important; }
+  }
   #belowStageControls #volHelp, #stripMiniBarSlot #volHelp { color:#fff; font-size:15px; }
   /* Dane, 06:29 and 06:31: one computer, full screen: one row on the lower part of the picture, a small gray volume to the right of Reset */
   body.fs-computer #stage #miniBar { flex-wrap:nowrap; max-width:99%; gap:6px; }
