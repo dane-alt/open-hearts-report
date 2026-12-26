@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-26T04:00Z">
+<meta name="program-version" content="2026-12-26T04:44Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -182,8 +182,8 @@
     background: #1c1c1c; color: #f2f2f2; font-size: 15px; padding: 9px 15px; }
   button.on { background: #f2f2f2; color: #000; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tslot { background: #2e2e2e; border: 1px solid #555; border-radius: 12px; padding: 14px 14px 16px; margin: 18px 0; }
-  .tslot.sel { border-color: #f2f2f2; background: #383838; }
+  .tslot { background: #181818; /* the same gray as the healee boxes (Dane, 2026-12-26) */ border: 1px solid #555; border-radius: 12px; padding: 14px 14px 16px; margin: 18px 0; }
+  .tslot.sel { border-color: #f2f2f2; }
   .tslot.playing .tslot-title { color: #dfbc6d; }
   .tslot-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .tslot-title { font-size: 22px; font-weight: 800; letter-spacing: .3px; }
@@ -1888,9 +1888,10 @@
   #belowStageControls { padding:9px 10px 4px !important; }
   #belowStageControls #masterVolWrap { padding-top:24px; }
   #belowStageControls #miniBar { max-width:1080px !important; gap:8px !important; }
-  #belowStageControls #miniPrevSeq { order:1; } #belowStageControls #miniNextSeq { order:2; }
-  #belowStageControls #miniPlay { order:4; margin-left:26px; } #belowStageControls #miniFade { order:5; } #belowStageControls #miniNextSong { order:6; }
-  #belowStageControls #miniFull { order:7; margin-left:26px; } #belowStageControls #miniReset { order:8; margin-left:26px; }
+  /* Dane 2026-12-26: the order stays Play, Fade song, Next song, Full Screen, Previous image, Next image, Reset, on every view.
+     Full Screen keeps the song buttons and the image buttons apart. Never reorder these without Dane asking. */
+  #belowStageControls #miniFull, #belowStageControls #miniPrevSeq, #belowStageControls #miniReset { margin-left:26px; }
+  @media (max-aspect-ratio:3/4) { #belowStageControls #miniPrevSeq { margin-left:0; } }
   /* 11, Dane 2026-12-26: a soft gray white, only in the computer view, where the buttons sit below the picture and guests never see them.
      On the picture (phone, dual hosting, full screen) every button stays small and plain. */
   #belowStageControls #miniNextSeq, #belowStageControls #miniNextSong { background:#d6d5d1; color:#1c1c1c; border-color:#d6d5d1; font-weight:800; text-shadow:none; }
@@ -1951,8 +1952,9 @@
   .quotecard .qtext { text-wrap:balance; overflow-wrap:break-word; max-width:100%; }
   .quotecard .qname { font-size:.62em; margin-top:.9em; letter-spacing:.06em; }
   .quotecard .qname:empty { display:none; }
-  #btnQuote { width:100%; font-size:19px; font-weight:800; padding:16px 44px; text-align:center; color:#dfbc6d; position:relative; }
-  #btnQuote .toggle-sign { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:26px; font-weight:normal; line-height:1; }
+  #btnQuote { width:100%; font-size:19px; font-weight:800; padding:16px 44px; text-align:center; background:#dfbc6d; border-color:#dfbc6d; color:#000; position:relative; }
+  #btnQuote:hover { background:#dfbc6d; border-color:#dfbc6d; color:#000; }
+  #btnQuote .toggle-sign { color:#000; position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:26px; font-weight:normal; line-height:1; }
   #quotePicker { border:1px solid #555; border-radius:12px; background:#181818; padding:12px 14px 14px; margin-top:12px; }
   #quotePicker .hidden { display:none !important; }
   #quotePicker button { font-size:16px; padding:10px 16px; white-space:nowrap; }
