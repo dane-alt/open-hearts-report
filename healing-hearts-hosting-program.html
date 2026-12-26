@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-26T05:13Z">
+<meta name="program-version" content="2026-12-26T05:58Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -327,8 +327,6 @@
   .bottombox ol { margin:6px 0; padding-left:24px; }
   .bottombox li { margin:5px 0; }
   .bottombox a { color:#9fc3ee; }
-  .donebox { text-align:center; background:#000; border-color:#333;
-    padding:10px 20px; }
   .authline { font-size:15.5px; line-height:1.5; color:#ddd; text-align:center; margin:14px 0 4px; }
 
   /* ---------- PHONE FIT (2026-12-14) ---------- */
@@ -1960,6 +1958,13 @@
   .optional-part .hint { margin-bottom:0; }
   #quotePicker, #storiesPicker { border:1px solid #555; border-radius:12px; background:#181818; padding:12px 14px 14px; margin-top:12px; }
   #quotePicker .hidden { display:none !important; }
+  #nextPicker { border:1px solid #555; border-radius:12px; background:#181818; padding:12px 14px 4px; margin-top:12px; }
+  #nextHelp { color:#fff; font-size:17px; line-height:1.4; text-align:center; margin:0 0 12px; text-wrap:balance; }
+  .nextline button.infobox { text-align:center; margin-top:8px; }
+  #nextPicker .hidden, #nextPicker.on-phone .on-pc, #nextPicker:not(.on-phone) .on-ph { display:none !important; }
+  .nextline > .learn-sub-body { padding:4px 16px 16px !important; }
+  .nextline .infovideo { margin-top:12px; }
+  .nextsay { color:#dfbc6d; font-size:16px; line-height:1.4; text-align:center; margin:10px 0 4px; text-wrap:balance; } .nextsay:empty { display:none; }
   #quotePicker button, #storiesPicker button { font-size:16px; padding:10px 16px; white-space:nowrap; }
   #quotePicker button:disabled, #storiesPicker button:disabled { opacity:.55; cursor:default; }
   #quoteHelp, #storiesHelp { color:#fff; font-size:17px; text-align:center; margin:0 0 10px; text-wrap:balance; }
@@ -2263,7 +2268,7 @@
       <div class="quickcheck" id="quickChecklist">
 <details class="firsttimers" id="firstTimers" open><summary><span>First-time users</span></summary><p class="ft-intro"><b>Give yourself 1 hour to get comfortable and test things.</b> Start by broadcasting to yourself, so you know what your audience sees.</p>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Broadcast from your laptop<span class="wide">, watch on your phone</span>.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> you see and hear exactly what your guests do.</li><li><b>Phone:</b> put headphones on it, so its speaker makes no echo.</li><li><b>Laptop:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>.</li><li><b>Phone:</b> open the same link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>. Keep its microphone and camera off.</li><li><b>Laptop:</b> if Zoom says your phone is waiting, click <b>Admit</b>.</li><li><b>Laptop:</b> in Zoom click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li><li><b>Laptop:</b> press <b>Play</b>, then <b>Next image</b> through every picture.</li><li><b>Check on the phone:</b> you hear the song and see each picture. It arrives a moment late, and that&rsquo;s normal.</li><li><b>No music?</b> In Zoom&rsquo;s bar on the laptop, click <b>More &rarr; Share sound</b>.</li><li><b>Echo?</b> Check that the phone&rsquo;s microphone is off and its headphones are connected.</li></ul></div></details></div>
-<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Broadcast from your phone<span class="wide">, watch on your laptop</span>.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> you see and hear exactly what your guests do.</li><li><b>Laptop:</b> put headphones on it, so its speakers make no echo.</li><li><b>Phone:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>.</li><li><b>Laptop:</b> open the same link and click <b>Join with Computer Audio</b>. Click <b>Mute</b>, and leave the camera off.</li><li><b>Phone:</b> if Zoom says your laptop is waiting, tap <b>Admit</b>.</li><li><b>Phone:</b> in Zoom tap <b>Share &rarr; Screen</b>.</li><li><b>Android:</b> tap <b>Start now</b>, then <b>Share Audio</b> in the small Zoom bar.</li><li><b>iPhone:</b> tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>. In Zoom, check that <b>Share Device Audio</b> is on.</li><li><b>Phone:</b> open this program and turn the phone sideways. Press <b>Play</b>, then <b>Next image</b> through every picture.</li><li><b>Check on the laptop:</b> you hear the song and see each picture. It arrives a moment late, and that&rsquo;s normal.</li><li><b>No music?</b> Turn the phone&rsquo;s volume all the way up, and check that it shares its sound.</li><li><b>Echo?</b> Check that the laptop is muted and its headphones are connected.</li></ul></div></details></div>
+<div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Broadcast from your phone<span class="wide">, watch on your laptop</span>.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Why:</b> you see and hear exactly what your guests do.</li><li><b>Laptop:</b> put headphones on it, so its speakers make no echo.</li><li><b>Phone:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>.</li><li><b>Laptop:</b> open the same link and click <b>Join with Computer Audio</b>. Click <b>Mute</b>, and leave the camera off.</li><li><b>Phone:</b> if Zoom says your laptop is waiting, tap <b>Admit</b>.</li><li><b>Phone:</b> in Zoom tap <b>More &rarr; Share &rarr; Screen</b>.</li><li><b>Android:</b> tap <b>Start now</b>, then <b>Share Audio</b> in the small Zoom bar.</li><li><b>iPhone:</b> tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>. In Zoom, check that <b>Share Device Audio</b> is on.</li><li><b>Phone:</b> open this program and turn the phone sideways. Press <b>Play</b>, then <b>Next image</b> through every picture.</li><li><b>Check on the laptop:</b> you hear the song and see each picture. It arrives a moment late, and that&rsquo;s normal.</li><li><b>No music?</b> Turn the phone&rsquo;s volume all the way up, and check that it shares its sound.</li><li><b>Echo?</b> Check that the laptop is muted and its headphones are connected.</li></ul></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>The simplest setup<span class="wide">, from start to finish</span>.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickSimpleInfo"></div></details></div>
 </details>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set Do Not Disturb.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickDndInfo"></div></details></div>
@@ -2295,7 +2300,7 @@
 <div id="liveMsg" role="status"></div>
 <ul><li>Your voice stays at 100%. The song keeps the volume you choose here. Nothing is recorded or sent.</li><li><b>Wired earbuds are best.</b> Wireless ones can play your voice back a little late and make the song sound dull.</li><li><b>Guests hear you through Zoom,</b> so do the next step too. Then record a one-minute test meeting and listen to it.</li></ul></div></div></details></div>
 <div class="quick-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Upload soundtracks.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body" id="quickSoundtrackInfo"></div><button type="button" class="go-btn" data-go="musicSection">Go to music</button></details></div>
-<div class="quick-item" id="quickSizeBrowserItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Size your browser.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Hosting in full screen?</b> Skip this.</li><li><b>Why:</b> you see faces and chat while guests see only the picture.</li><li>Drag the edges of this window until the program sits in the <b>middle of your screen</b>.</li><li>Leave room for <b>faces</b> above, and for <b>Participants</b> and <b>Chat</b> at the side.</li><li><b>Check:</b> it looks like the picture in the next step.</li><li><b>Same size every time?</b> Make a hosting window: <b>Bonus options &rarr; Save this program</b>.</li></ul></div></details></div>
+<div class="quick-item" id="quickSizeBrowserItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Size your browser.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Hosting in full screen?</b> Skip this.</li><li><b>Why:</b> you see faces and chat while guests see only the picture.</li><li>Drag the edges of this window until the program sits in the <b>middle of your screen</b>.</li><li>Leave room for <b>faces</b> above, and for <b>Participants</b> and <b>Chat</b> at the side.</li><li><b>Check:</b> it looks like the picture in the next step.</li><li><b>Same size every time?</b> Make a hosting window: <b>Done hosting? &rarr; Save this program</b>.</li></ul></div></details></div>
 <div class="quick-item" id="quickScrollItem" data-checklist-devices="windows mac"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Set up your script.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body"><ul><li><b>Your script</b> is the words you say. They scroll under the picture, and only you see them.</li><li><b>Turn it on here,</b> before you host. A script is already written for you.</li></ul><div class="scrollchoice" role="group" aria-label="Script on or off"><button type="button" data-scroll="scroller" aria-pressed="false">Script on</button><button type="button" data-scroll="adlib" aria-pressed="true">Script off</button></div><button type="button" class="infobox scriptUploadBtn">Upload your script (a text file)</button><div class="scriptUploadStatus" role="status" style="text-align:center; margin:4px 0 8px;"></div><label for="quickScrollText">Or paste your script here</label><textarea class="script-edit" id="quickScrollText" rows="4" aria-label="Your script"></textarea><ul><li><b>Your own words?</b> Upload or paste them above. Pasted words come first, then the ready-made script. To use only yours, see <b>Bonus options &rarr; Script options</b>.</li><li><b>While you host:</b> the <b>space bar</b>, <b>Enter</b> or <b>down arrow</b> moves it up one line. The <b>up arrow</b> goes back. Start music with the <b>Play</b> button.</li><li><b>In Zoom,</b> share part of the screen, so guests don&rsquo;t see it (see <b>Share screen with Zoom</b>).</li><li><b>Check:</b> your screen looks like this picture.</li></ul>
 <div class="screen-setup-diagram" role="img" aria-label="Ideal host screen diagram: Zoom toolbar at the top, guest and healee faces as thumbnails across the top, the stage picture in the centre inside a green box labelled viewers see this, group chat down the right side, program buttons below the stage, then the scrolling text and the song volume, all outside the green box except the stage.">
   <div class="screen-setup-title">Your screen while you host</div>
@@ -2424,73 +2429,6 @@
       <button type="button" class="infobox" id="btnPrintChecklist">Print the checklist and script</button>
       <button type="button" class="infobox" style="display:none" id="btnHostScript" aria-expanded="false">Scrolling is off &mdash; click to turn it on for this session</button>
 </div></details></div>
-<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Share this setup.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-<ul><li><b>What it is:</b> your healees, photos, music, pictures, teachings, story and settings in one file, for another device or host.</li><li>Tap <b>Share / email setup file</b> and send it.</li><li><b>There,</b> open this program and choose the device in <b>Step 1</b>. Then tap <b>Bonus options &rarr; Share this setup &rarr; Import setup file</b>.</li><li><b>Check:</b> your healees and songs show there.</li></ul>
-<button type="button" class="infobox" id="btnExportSetup">Download setup file</button>
-<button type="button" class="infobox" id="btnShareSetup">Share / email setup file</button>
-<button type="button" class="infobox" id="btnImportSetup">Import setup file</button>
-<input type="file" id="importSetupFile" accept=".json,application/json" class="hidden">
-<div class="scriptUploadStatus" id="transferSetupStatus" role="status" style="text-align:center; margin-top:6px;"></div>
-</div></details></div>
-<div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Save this program.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
-<ul><li>Your photos, music and settings are saved in this browser. The same link in the same browser brings them back.</li><li><b>Keep the link:</b> copy it here and send it to yourself on WhatsApp.</li></ul>      <button type="button" class="infobox copyProgramUrlBtn" data-status="copyUrlStatusTop">Copy this program&rsquo;s link</button>
-      <div class="scriptUploadStatus" id="copyUrlStatusTop" role="status" style="text-align:center; margin-top:6px;"></div>
-      <p><b>Or make an icon:</b></p><ul class="bydevice"><li data-n="1" data-os="windows mac"><b>Computer:</b> in Chrome click <b>&#8942;</b> at the top right, then <b>Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li><li data-n="2" data-os="android"><b>Android:</b> in Chrome tap <b>&#8942;</b> at the top right, then <b>Add to Home screen</b> or <b>Install and create shortcut</b>, and <b>Create shortcut</b>.</li><li data-n="3" data-os="iphone"><b>iPhone or iPad:</b> in Safari tap <b>Share</b>, the square with an arrow, then <b>Add to Home Screen &rarr; Add</b>. Then always open it from the icon, because the icon keeps its own photos and music.</li></ul><details class="otherdev"><summary>Another device</summary><ul></ul></details>
-      <details class="learn-sub forComputer" id="learnDedicatedChrome"><summary>Optional extra: a Chrome window just for hosting</summary><div class="learn-sub-body">
-      <ul><li>It opens this program at the same size, in the same place, every time.</li><li>Set it up once, following the red circles.</li></ul>
-      <h4>1. Make the window</h4>
-      <ul><li>Click your <b>profile picture</b> at the top right, then <b>Add Chrome profile</b>.</li><li>Name it <b>Hosting</b>. Sign in only if you use YouTube Premium.</li></ul>
-
-      <div class="chrome-diagram" role="img" aria-label="Chrome top right corner with the round profile picture circled in red, then the profile menu with Add Chrome profile circled in red.">
-        <div class="chrome-window">
-          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile circled" title="Profile picture"></span><span class="click-label">click here</span><span class="chrome-icon">&#8942;</span></div>
-          <div class="chrome-menu"><div>Your profile</div><div>Manage Chrome profiles</div><div class="hotrow">+ Add Chrome profile <span class="click-label">then here</span></div></div>
-        </div>
-      </div>
-      <h4>2. Make it open this program</h4>
-      <ul><li>In the new window, click <b>&#8942; &rarr; Settings &rarr; On startup</b>.</li><li>Choose <b>Open a specific page or set of pages &rarr; Add a new page</b>, and paste this program&rsquo;s link.</li></ul>
-
-      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Settings circled in the menu, then Chrome Settings with On startup and Add a new page circled in red.">
-        <div class="chrome-window">
-          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
-          <div class="chrome-menu"><div>New tab</div><div>History</div><div class="hotrow">Settings <span class="click-label">then here</span></div></div>
-          <div class="chrome-settings">
-            <div class="chrome-settings-side"><div>You and Google</div><div>Appearance</div><div class="hotrow">On startup</div><div>Downloads</div></div>
-            <div class="chrome-settings-main"><h5>On startup</h5><div class="chrome-radio"><span class="dot"></span>Open a specific page or set of pages</div><span class="chrome-linkrow circled">Add a new page</span> <span class="click-label">then here</span></div>
-          </div>
-        </div>
-      </div>
-      <h4>3. Give it an icon</h4>
-      <ul><li>Open this program there, then click <b>&#8942; &rarr; Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li></ul>
-
-      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Cast, save, and share and Create shortcut circled in the menu, then the Create shortcut box with Create circled.">
-        <div class="chrome-window">
-          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
-          <div class="chrome-menu"><div>Bookmarks and lists</div><div class="hotrow">Cast, save, and share <span class="click-label">then here</span></div><div class="hotrow">Create shortcut&hellip; <span class="click-label">then here</span></div></div>
-          <div class="chrome-dialog"><h5>Create shortcut?</h5><div class="chrome-field">Hosting Coherent Healings</div><div class="chrome-actions"><span class="chrome-button">Cancel</span><span class="chrome-button primary circled">Create</span></div></div>
-        </div>
-      </div>
-      <h4>4. Size it once</h4>
-      <ul><li>Drag the edges and the top bar to where you want it, then close it. Chrome remembers.</li><li><b>Always open it from this icon.</b> Your photos and music are saved in this window only.</li></ul>
-
-      <div class="chrome-diagram" role="img" aria-label="A Chrome window in the middle of the screen with its right edge and bottom right corner circled in red and arrows showing drag outward to resize.">
-        <div class="chrome-dragstage">
-          <span class="drag-arrow left">&#8592;</span><span class="drag-arrow right">&#8594;</span>
-          <div class="chrome-dragwindow">
-            <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">this program</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon">&#8942;</span></div>
-            <div class="chrome-dragbody">Your hosting window<small>Leave room around it for Zoom</small></div>
-          </div>
-          <span class="drag-edge rightedge"></span><span class="drag-edge corneredge"></span><span class="drag-arrow corner">&#8594;</span>
-        </div>
-      </div>
-      </div></details>
-      <details class="learn-sub forComputer" id="learnPhone"><summary>Open this program on your phone</summary><div class="learn-sub-body">
-      <div class="qrwrap">
-        <canvas id="programQr" width="190" height="190" aria-label="QR code linking to this program"></canvas>
-        <div class="qrurl" id="programUrl"></div>
-      </div>
-      </div></details>
-</div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Dual hosting.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
       <h3>Dual Device Hosting</h3><div class="dual-stand-diagram" role="img" aria-label="Ideal dual hosting setup: a landscape phone on a stand at easy button-press level showing the program full screen, beside a laptop filled with faces and group chat."><div class="dual-stand-scene"><div class="dual-stand-phone">PROGRAM<br>Full screen</div><div class="dual-stand-laptop"><div class="faces"><span>Host</span><span>Guest</span><span>Healee</span><span>Guest</span><span>Guest</span><span>Guest</span></div><div class="chat">Group chat</div></div></div><div class="dual-stand-caption"><b>Optional stand:</b> sturdy, adjustable, landscape, at press-button level. <a href="https://shop.app/search?q=adjustable+phone+tablet+stand+landscape" target="_blank" rel="noopener">Search Shopify for an adjustable phone or tablet stand</a>.</div></div>
       <ul><li><b>Why:</b> the phone runs the picture and music, and the computer shows every face and the chat.</li><li><b>Prepare on the phone.</b> Your photos and music stay on the device where you add them.</li><li><b>In Step 1,</b> check the phone and the computer. Your checklist then covers both.</li><li><b>Phone:</b> join Zoom with no video and no audio, then share its screen and sound.</li><li><b>Computer:</b> join with camera and microphone on. Open the chat and <b>Gallery view</b>.</li><li><b>End:</b> say goodbye on the computer, stop sharing on the phone, and leave on both.</li></ul>
@@ -2505,7 +2443,7 @@
       </div></div></details></div>
 <div class="quick-item optional-item"><label><input type="checkbox" class="quick-box"><span class="quick-text"><b>Learn about Zoom.</b></span></label><details class="moreinfo optional-moreinfo"><summary>More info</summary><div class="moreinfo-body optional-body">
       <div class="quick-item" id="sessionList"><label><span class="quick-text"><b>Tips for hosting a session.</b></span></label><details class="moreinfo"><summary>More info</summary><div class="moreinfo-body">
-      <ul><li>Welcome everyone with your camera and microphone on.</li><li>Press <b>Play</b> for the music and <b>Next image</b> for the pictures.</li><li>Mute yourself while music plays, unless you talk over it.</li><li>On the Thank You page, fade the song, unmute yourself and thank everyone.</li><li>In Zoom click <b>Stop Share</b>, so guests see faces again. Say goodbye and end the meeting.</li><li>Turn <b>Do Not Disturb</b> off, then close this program. Your setup is saved.<span class="safariNote hidden"> Safari clears it after 7 days without a visit, so keep a copy: <b>Share this setup &rarr; Download setup file</b>.</span></li></ul></div></details></div>
+      <ul><li>Welcome everyone with your camera and microphone on.</li><li>Press <b>Play</b> for the music and <b>Next image</b> for the pictures.</li><li>Mute yourself while music plays, unless you talk over it.</li><li>On the Thank You page, fade the song, unmute yourself and thank everyone.</li><li>In Zoom click <b>Stop Share</b>, so guests see faces again. Say goodbye and end the meeting.</li><li>Turn <b>Do Not Disturb</b> off, then close this program. Your setup is saved.<span class="safariNote hidden"> Safari clears it after 7 days without a visit, so keep a copy: <b>Done hosting? &rarr; Send my setup to a new host</b>.</span></li></ul></div></details></div>
       <div class="zoomhelp">
         <b>Zoom&rsquo;s own help pages</b>
         <ol>
@@ -2659,7 +2597,92 @@
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
 
-  <div class="bottombox donebox">Done hosting? Close this tab. Your setup is here when you open the link again in the same browser.</div>
+  <div class="optional-part">
+    <button type="button" class="goldbar" id="btnNextEvent" aria-expanded="false" aria-controls="nextPicker"><span class="bar-words">Done hosting? Learn more about preparing for your next event</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <div id="nextPicker" style="display:none">
+      <p id="nextHelp">You can close this tab. Your setup is here when you open the link again in the same browser.</p>
+      <details class="learn-sub nextline" data-video="Save this program"><summary><span class="on-pc">Save this program on your desktop</span><span class="on-ph">Save this program on your phone</span></summary><div class="learn-sub-body">
+<ul><li>Your photos, music and settings are saved in this browser. The same link in the same browser brings them back.</li><li><b>Keep the link:</b> copy it here and send it to yourself on WhatsApp.</li></ul>      <button type="button" class="infobox copyProgramUrlBtn" data-status="copyUrlStatusTop">Copy this program&rsquo;s link</button>
+      <div class="scriptUploadStatus" id="copyUrlStatusTop" role="status" style="text-align:center; margin-top:6px;"></div>
+      <p><b>Or make an icon:</b></p><ul class="bydevice"><li data-n="1" data-os="windows mac"><b>Computer:</b> in Chrome click <b>&#8942;</b> at the top right, then <b>Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li><li data-n="2" data-os="android"><b>Android:</b> in Chrome tap <b>&#8942;</b> at the top right, then <b>Add to Home screen</b> or <b>Install and create shortcut</b>, and <b>Create shortcut</b>.</li><li data-n="3" data-os="iphone"><b>iPhone or iPad:</b> in Safari tap <b>Share</b>, the square with an arrow, then <b>Add to Home Screen &rarr; Add</b>. Then always open it from the icon, because the icon keeps its own photos and music.</li></ul><details class="otherdev"><summary>Another device</summary><ul></ul></details>
+      <details class="learn-sub forComputer" id="learnDedicatedChrome"><summary>Optional extra: a Chrome window just for hosting</summary><div class="learn-sub-body">
+      <ul><li>It opens this program at the same size, in the same place, every time.</li><li>Set it up once, following the red circles.</li></ul>
+      <h4>1. Make the window</h4>
+      <ul><li>Click your <b>profile picture</b> at the top right, then <b>Add Chrome profile</b>.</li><li>Name it <b>Hosting</b>. Sign in only if you use YouTube Premium.</li></ul>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome top right corner with the round profile picture circled in red, then the profile menu with Add Chrome profile circled in red.">
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile circled" title="Profile picture"></span><span class="click-label">click here</span><span class="chrome-icon">&#8942;</span></div>
+          <div class="chrome-menu"><div>Your profile</div><div>Manage Chrome profiles</div><div class="hotrow">+ Add Chrome profile <span class="click-label">then here</span></div></div>
+        </div>
+      </div>
+      <h4>2. Make it open this program</h4>
+      <ul><li>In the new window, click <b>&#8942; &rarr; Settings &rarr; On startup</b>.</li><li>Choose <b>Open a specific page or set of pages &rarr; Add a new page</b>, and paste this program&rsquo;s link.</li></ul>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Settings circled in the menu, then Chrome Settings with On startup and Add a new page circled in red.">
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
+          <div class="chrome-menu"><div>New tab</div><div>History</div><div class="hotrow">Settings <span class="click-label">then here</span></div></div>
+          <div class="chrome-settings">
+            <div class="chrome-settings-side"><div>You and Google</div><div>Appearance</div><div class="hotrow">On startup</div><div>Downloads</div></div>
+            <div class="chrome-settings-main"><h5>On startup</h5><div class="chrome-radio"><span class="dot"></span>Open a specific page or set of pages</div><span class="chrome-linkrow circled">Add a new page</span> <span class="click-label">then here</span></div>
+          </div>
+        </div>
+      </div>
+      <h4>3. Give it an icon</h4>
+      <ul><li>Open this program there, then click <b>&#8942; &rarr; Cast, save, and share &rarr; Create shortcut&hellip; &rarr; Create</b>.</li></ul>
+
+      <div class="chrome-diagram" role="img" aria-label="Chrome three dots circled, Cast, save, and share and Create shortcut circled in the menu, then the Create shortcut box with Create circled.">
+        <div class="chrome-window">
+          <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">dane-alt.github.io/open-hearts-report/&hellip;</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon circled">&#8942;</span><span class="click-label">click here</span></div>
+          <div class="chrome-menu"><div>Bookmarks and lists</div><div class="hotrow">Cast, save, and share <span class="click-label">then here</span></div><div class="hotrow">Create shortcut&hellip; <span class="click-label">then here</span></div></div>
+          <div class="chrome-dialog"><h5>Create shortcut?</h5><div class="chrome-field">Hosting Coherent Healings</div><div class="chrome-actions"><span class="chrome-button">Cancel</span><span class="chrome-button primary circled">Create</span></div></div>
+        </div>
+      </div>
+      <h4>4. Size it once</h4>
+      <ul><li>Drag the edges and the top bar to where you want it, then close it. Chrome remembers.</li><li><b>Always open it from this icon.</b> Your photos and music are saved in this window only.</li></ul>
+
+      <div class="chrome-diagram" role="img" aria-label="A Chrome window in the middle of the screen with its right edge and bottom right corner circled in red and arrows showing drag outward to resize.">
+        <div class="chrome-dragstage">
+          <span class="drag-arrow left">&#8592;</span><span class="drag-arrow right">&#8594;</span>
+          <div class="chrome-dragwindow">
+            <div class="chrome-topbar"><span class="chrome-tab">Hosting Coherent Healings</span><span class="chrome-address">this program</span><span class="chrome-icon chrome-profile"></span><span class="chrome-icon">&#8942;</span></div>
+            <div class="chrome-dragbody">Your hosting window<small>Leave room around it for Zoom</small></div>
+          </div>
+          <span class="drag-edge rightedge"></span><span class="drag-edge corneredge"></span><span class="drag-arrow corner">&#8594;</span>
+        </div>
+      </div>
+      </div></details>
+      </div></details>
+      <details class="learn-sub nextline on-pc" id="nextPhone"><summary>Open this program on your phone</summary><div class="learn-sub-body">
+      <div class="qrwrap">
+        <canvas id="programQr" width="190" height="190" aria-label="QR code linking to this program"></canvas>
+        <div class="qrurl" id="programUrl"></div>
+      </div>
+      <ul><li>Point your phone&rsquo;s camera at the square, and tap the link.</li><li>Your setup stays on this computer. To bring it too, use <b>Send my setup to a new host</b> below, and send it to yourself.</li></ul>
+      </div></details>
+      <details class="learn-sub nextline" id="nextSend"><summary>Send my setup to a new host</summary><div class="learn-sub-body">
+      <ul><li><b>What goes along:</b> the healees&rsquo; names and photos, your songs, pictures, story, quote, slides and settings, all in one file.</li><li>Send it only to your host, and only if your healees are fine with that.</li></ul>
+      <button type="button" class="infobox" id="btnExportSetup"><span class="on-pc">Save the setup file</span><span class="on-ph">Make the setup file</span></button>
+      <div class="nextsay" id="sendSetupStatus" role="status"></div>
+      <div id="sendSetupMore" class="hidden">
+        <ul class="on-pc"><li>A web page can&rsquo;t attach a file. Drag it from <b>Downloads</b> into your message.</li><li>Both buttons give you the words, with the link and the steps for the new host.</li></ul>
+        <button type="button" class="infobox on-ph" id="btnShareSetup">Send it</button>
+        <button type="button" class="infobox on-ph" id="btnSaveSetup">Save it on this phone</button>
+        <button type="button" class="infobox on-pc" id="btnMailSetup">Write the email</button>
+        <button type="button" class="infobox" id="btnCopySetup">Copy the words</button>
+        <div class="nextsay" id="copySetupStatus" role="status"></div>
+      </div>
+      </div></details>
+      <details class="learn-sub nextline" id="nextOpen"><summary>Open a setup someone sent me</summary><div class="learn-sub-body">
+      <ul><li>Save the file they sent you on this device. Then choose it here.</li><li>It takes the place of the setup in this browser.</li></ul>
+      <button type="button" class="infobox" id="btnImportSetup">Choose the setup file</button>
+      <input type="file" id="importSetupFile" accept=".txt,.json,text/plain,application/json" class="hidden">
+      <div class="nextsay" id="openSetupStatus" role="status"></div>
+      <button type="button" class="infobox hidden" id="btnToStep1">Go to Step 1</button>
+      </div></details>
+    </div>
+  </div>
   <div id="programVersion"></div>
 
   <button type="button" class="orangebtn" id="btnScienceToggle" aria-expanded="false"><span>Gather science data for this healing</span><span class="toggle-sign" aria-hidden="true">+</span></button>
@@ -2729,10 +2752,10 @@
 
 &bull; To take part, join the Zoom as usual.
 
-&bull; To host, open the link and tap &lsquo;Step 2: Open your checklist&rsquo;.
+&bull; To host, open the link and tap &lsquo;Step 2: Review your hosting checklist&rsquo;.
 
 &bull; Your setup is saved in your browser for next time.&rdquo;</div>
-    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b>Bonus options &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
+    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b>Done hosting? &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
 
     <h3>2. What this program does</h3>
     <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. The host chooses in <b>Step 1</b>. The scrolling script needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Scrolling script:</b> up to three lines under the picture that only the host sees. The checklist comes first, then the script.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
@@ -2800,7 +2823,7 @@
     <button type="button" class="closex" id="adminClose" aria-label="Close" style="top:34px;">&times;</button>
     <div class="bottombox">
       <h3>Admin configuration</h3>
-      <p>These settings are saved in this browser. To give them to your hosts, send them your setup file: <b>Bonus options &rarr; Share this setup</b>.</p>
+      <p>These settings are saved in this browser. To give them to your hosts, send them your setup file: <b>Done hosting? &rarr; Send my setup to a new host</b>.</p>
       <h3 style="margin-top:22px;">Healees</h3>
       <div class="rowline">
         <label class="lbl" style="width:auto" for="maxHealees">Most healees shown at one time</label>
@@ -3621,6 +3644,7 @@ Press the space bar. Your script begins.</textarea>
   document.getElementById('storiesFrame').textContent = ''; /* a copy saved from the browser may hold an old player */
   optionalBar('btnStories', 'storiesPicker', openStories, pauseStory);
   optionalBar('btnTeach', 'teachPicker');
+  optionalBar('btnNextEvent', 'nextPicker', openNext);
   document.getElementById('postSessionSetupDropdown').open = false;
   document.getElementById('storiesPrev').addEventListener('click', function () { stepStory(-1); });
   document.getElementById('storiesNext').addEventListener('click', function () { stepStory(1); });
@@ -4375,7 +4399,6 @@ Press the space bar. Your script begins.</textarea>
     'Teaching material': { src: 'videos/teaching-material.mp4', first: 'videos/teaching-material.jpg', words: 'videos/teaching-material.vtt' },
     'Record meditation': { src: 'videos/record-meditation.mp4', first: 'videos/record-meditation.jpg', words: 'videos/record-meditation.vtt' },
     'Script options': { src: 'videos/script-options.mp4', first: 'videos/script-options.jpg', words: 'videos/script-options.vtt' },
-    'Share this setup': { src: 'videos/share-this-setup.mp4', first: 'videos/share-this-setup.jpg', words: 'videos/share-this-setup.vtt' },
     'Dual hosting': { src: 'videos/dual-hosting.mp4', first: 'videos/dual-hosting.jpg', words: 'videos/dual-hosting.vtt' },
     'Set up your script': { src: 'videos/set-up-your-script.mp4', first: 'videos/set-up-your-script.jpg', words: 'videos/set-up-your-script.vtt' },
     'Tips for hosting a session': { src: 'videos/learn-about-zoom.mp4', first: 'videos/learn-about-zoom.jpg', words: 'videos/learn-about-zoom.vtt' },
@@ -4470,7 +4493,7 @@ Press the space bar. Your script begins.</textarea>
     }
     /* 'toggle' does not bubble, so listen on the way down */
     document.addEventListener('toggle', function (e) {
-      var d = e.target; if (!d.matches || !d.matches('details.moreinfo, details.med-moreinfo')) return;
+      var d = e.target; if (!d.matches || !d.matches('details.moreinfo, details.med-moreinfo, details.nextline')) return;
       [].forEach.call(d.querySelectorAll('.infovideo'), function (b) { if (!d.open || b.parentNode === d) tidy(b); });
       if (!d.open) return;
       var name = nameOf(d), it = videoFor(name); if (it && it.src) build(d, name, it);
@@ -5262,7 +5285,6 @@ Press the space bar. Your script begins.</textarea>
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       var sign = btn.querySelector('.toggle-sign');
       if (sign) sign.textContent = open ? '\u2212' : '+';
-      if (open) drawProgramQr();
     }
     btn.addEventListener('click', function () { setPanel(panel.classList.contains('hidden')); });
     function closePanel() {
@@ -5359,6 +5381,7 @@ Press the space bar. Your script begins.</textarea>
       try { drawQr(document.getElementById('programQr'), programUrl()); qrDrawn = true; }
       catch (e) { document.getElementById('programQr').style.display = 'none'; }
     }
+    window.__drawProgramQr = drawProgramQr; window.__programUrl = programUrl;
     function drawQr(canvas, text) {
       var bytes = unescape(encodeURIComponent(text)).split('').map(function (c) { return c.charCodeAt(0); });
       var TABLE = {1:[26,10,[[1,16]]],2:[44,16,[[1,28]]],3:[70,26,[[1,44]]],4:[100,18,[[2,32]]],
@@ -5522,11 +5545,11 @@ Press the space bar. Your script begins.</textarea>
         '<ul><li>Tap <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li><b>Check:</b> say a few words and ask if people hear you.</li></ul>' :
         '<ul><li>Click <b>Start Video</b> and <b>Unmute</b>. A red line through a button means it is off.</li><li><b>Light:</b> face a window or lamp. Your small picture shows what guests see.</li><li><b>Talking over music?</b> Wear earphones, so your microphone hears only you.</li><li><b>Check:</b> say a few words and ask if people hear you.</li><li><b>Wrong microphone or camera?</b> Click the small <b>^</b> beside the button and choose another.</li></ul>');
       setChecklistInfo('quickScreenInfo', dualHosting ?
-        '<ul><li>On the <b>phone</b>, in Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see everything you tap on the phone, so use the computer for chat.</li><li><b>Check:</b> the computer shows this program in Zoom.</li></ul>' : phone ?
-        '<ul><li>In Zoom tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see your whole phone, chat included, so stay in this program.</li><li><b>Check:</b> ask a guest what they see.</li><li><b>To end:</b> tap <b>Stop Share</b> in Zoom.</li></ul>' :
+        '<ul><li>On the <b>phone</b>, in Zoom tap <b>More &rarr; Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see everything you tap on the phone, so use the computer for chat.</li><li><b>Check:</b> the computer shows this program in Zoom.</li></ul>' : phone ?
+        '<ul><li>In Zoom tap <b>More &rarr; Share &rarr; Screen</b>'+(device==='iphone'?'.</li><li>In the box that opens, tap the microphone until it says <b>Microphone On</b>, or guests hear no music. Then tap <b>Start Broadcast</b>':', then <b>Start now</b>')+'.</li><li>Come back to this program.</li><li>Guests see your whole phone, chat included, so stay in this program.</li><li><b>Check:</b> ask a guest what they see.</li><li><b>To end:</b> tap <b>Stop Share</b> in Zoom.</li></ul>' :
         '<p><b>Choose one way.</b></p><p><b>1. Full screen:</b> the simplest, when you host without your script.</p><ul><li>In Zoom click <b>Share</b> and choose the Chrome window with this program.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Press <b>Full Screen</b> last, after the sound test below.</li></ul><p><b>2. Part of the screen:</b> with your script, or to keep the buttons off the picture.</p><ul><li>Turn your script on first, because the picture gets a little smaller.</li><li>In Zoom click <b>Share &rarr; Advanced &rarr; Portion of screen</b>.</li><li>Tick <b>Share sound</b>, then click <b>Share</b>.</li><li>Drag the green border to fit the picture. Guests see only what is inside it.</li></ul><div class="mock"><div class="mock-title">Where Portion of screen is</div><div class="mockmenu"><div>Screens &nbsp;|&nbsp; Documents &nbsp;|&nbsp; <span class="hotrow" style="padding:2px 6px;">Advanced</span></div><div class="hotrow">Portion of screen &larr; click this</div></div></div><ul><li><b>Check:</b> ask a guest what they see. Zoom&rsquo;s chat and controls stay hidden, unless you tick <b>Show Zoom windows</b> when you share.</li><li><b>To end:</b> click <b>Stop Share</b> in Zoom.</li></ul>');
       /* the simplest setup is always one device: with two checked, it shows the computer's steps */
-      setChecklistInfo('quickSimpleInfo', (function (phone) { return '<p>One device, no script. Your songs are already loaded.</p><ul><li><b>Add your healees:</b> open <b>Enter healee photos</b> below and '+(phone?'tap':'click')+' <b>Go to healee photos</b>. Add each photo and type the name.</li><li><b>Volume:</b> turn your '+(phone?'phone':'computer')+'&rsquo;s volume up to 100%.</li>'+(phone?'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> tap <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> tap <b>Share &rarr; Screen</b>'+(device==='iphone'?'. Tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>':', then <b>Start now</b>. Tap <b>Share Audio</b> in the small Zoom bar')+'.</li><li><b>Come back here</b> and turn the phone sideways.</li>':'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> click <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li>')+'<li><b>Music:</b> press <b>Play</b> and ask: &ldquo;Can everyone hear the music?&rdquo;</li>'+(phone?'':'<li><b>Full Screen:</b> press it, then mute yourself.</li>')+'<li><b>Pictures:</b> press <b>Next image</b> for your healees, and again for Thank You.</li><li><b>End:</b> '+(phone?'press':'unmute yourself, press')+' <b>Fade song</b> and thank everyone. Then '+(phone?'tap':'click')+' <b>Stop Share</b> in Zoom.</li></ul>'; })(phone && !dualHosting));
+      setChecklistInfo('quickSimpleInfo', (function (phone) { return '<p>One device, no script. Your songs are already loaded.</p><ul><li><b>Add your healees:</b> open <b>Enter healee photos</b> below and '+(phone?'tap':'click')+' <b>Go to healee photos</b>. Add each photo and type the name.</li><li><b>Volume:</b> turn your '+(phone?'phone':'computer')+'&rsquo;s volume up to 100%.</li>'+(phone?'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Tap <b>Join Audio &rarr; Wi-Fi or Cellular Data</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> tap <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> tap <b>More &rarr; Share &rarr; Screen</b>'+(device==='iphone'?'. Tap the microphone until it says <b>Microphone On</b>, then <b>Start Broadcast</b>':', then <b>Start now</b>. Tap <b>Share Audio</b> in the small Zoom bar')+'.</li><li><b>Come back here</b> and turn the phone sideways.</li>':'<li><b>Join:</b> sign in to Zoom and open your Zoom link. Click <b>Join with Computer Audio</b>, then <b>Unmute</b> and <b>Start Video</b>.</li><li><b>Guests:</b> click <b>Admit</b> for each one, and welcome them.</li><li><b>Share:</b> click <b>Share</b> and choose the Chrome window with this program. Tick <b>Share sound</b>, then click <b>Share</b>.</li>')+'<li><b>Music:</b> press <b>Play</b> and ask: &ldquo;Can everyone hear the music?&rdquo;</li>'+(phone?'':'<li><b>Full Screen:</b> press it, then mute yourself.</li>')+'<li><b>Pictures:</b> press <b>Next image</b> for your healees, and again for Thank You.</li><li><b>End:</b> '+(phone?'press':'unmute yourself, press')+' <b>Fade song</b> and thank everyone. Then '+(phone?'tap':'click')+' <b>Stop Share</b> in Zoom.</li></ul>'; })(phone && !dualHosting));
       setChecklistInfo('quickLandscapeInfo', '<ul><li>Turn your phone sideways, so the picture fills it.</li><li>'+(device==='iphone'?'<b>Picture stays upright?</b> Swipe down from the top right corner and turn off the <b>lock with an arrow</b>.':'<b>Picture stays upright?</b> Swipe down from the top and turn on <b>Auto rotate</b>.')+'</li><li>'+(dualHosting?'Charge it fully first':'Plug it in')+', and prop it where you can tap the buttons without holding it.</li></ul>');
       setChecklistInfo('quickBackdropInfo', phone && !(window.__hostingDevices && window.__hostingDevices.length===2) ?
         '<ul><li><b>Why:</b> guests see you, not your room.</li><li>In the meeting tap <b>More &rarr; Settings &rarr; Virtual backgrounds</b>. In older Zoom, it’s <b>More &rarr; Background and effects</b>.</li><li>Choose <b>Blur</b> or a picture. Sit back a little for a clean edge.</li></ul>' :
@@ -5616,8 +5639,6 @@ Press the space bar. Your script begins.</textarea>
       if (scrollSection) scrollSection.classList.toggle('hidden', info.mode === 'phone');
       var navScroller = document.getElementById('btnNavScroller');
       if (navScroller) navScroller.classList.toggle('hidden', info.mode === 'phone');
-      var phoneSection = document.getElementById('learnPhone');
-      if (phoneSection) phoneSection.classList.toggle('hidden', info.mode !== 'phone');
       var chromeSection = document.getElementById('learnDedicatedChrome');
       if (chromeSection) chromeSection.classList.toggle('hidden', info.mode === 'phone');
       if (save !== false) {
@@ -6477,7 +6498,7 @@ Press the space bar. Your script begins.</textarea>
      files in IndexedDB. Close the program, reopen the same link in the
      same browser, and it is all still loaded. */
   var LS_KEY = 'ohp_setup_v1';
-  var idb = null;
+  var idb = null, openingSetup = false;
   function idbOpen() {
     return new Promise(function (res) {
       try {
@@ -6564,6 +6585,7 @@ Press the space bar. Your script begins.</textarea>
     };
   }
   function saveState() {
+    if (openingSetup) return; /* a setup from another host is going in: the page as it stands must not write over it */
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(collectState()));
       var note = (document.getElementById('saveNote')||{});
@@ -6753,79 +6775,145 @@ Press the space bar. Your script begins.</textarea>
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return new Blob([arr], { type: type || 'application/octet-stream' });
   }
+  /* ============ THE SETUP FOR THE NEXT HOST ============
+     One file holds the healees, photos, songs, pictures, story, quote, slides and settings. It is plain text with
+     only simple letters, so mail and WhatsApp carry it unharmed, and it ends in .txt because phones refuse to share a .json. */
+  var setupFile = null;
+  function plain(o) { return JSON.stringify(o).replace(/[\u007f-\uffff]/g, function (c) { return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); }); }
+  function countSetup(st, keys) {
+    var n = +st.maxHealees || 6, has = function (i) { return keys.indexOf('photo' + i) >= 0; }, who = (st.healeeNames || []).slice(0, n).filter(function (x, i) { return String(x || '').trim() || has(i); }).length,
+      pics = [0, 1, 2, 3, 4, 5].slice(0, n).filter(has).length, songs = (st.trackNames || []).filter(Boolean).length;
+    var all = [[who, 'healee'], [pics, 'photo'], [songs, 'song']].filter(function (p) { return p[0]; }).map(function (p) { return p[0] + ' ' + p[1] + (p[0] === 1 ? '' : 's'); });
+    return all.length > 1 ? all.slice(0, -1).join(', ') + ' and ' + all[all.length - 1] : all[0] || 'your settings';
+  }
   function buildSetupFile() {
     saveState();
+    var st = collectState();
+    delete st.hostingMode; /* each host chooses their own device */
+    /* the report on the last session is that host's own */
+    ['hostName', 'hostEmail', 'hostTotal', 'hostShiftText', 'hostCopy'].forEach(function (id) { delete st.fields[id]; });
+    ['hostBoost', 'presenceState', 'presenceName'].forEach(function (k) { delete st[k]; });
+    var minutes = {}; try { minutes = JSON.parse(localStorage.getItem('ohp_total_mins') || '{}') || {}; } catch (e) {}
     return idbOpen().then(function (db) {
-      var files = {};
-      return new Promise(function (resolve) {
-        var done = function () {
-          var exportState = collectState();
-          delete exportState.hostingMode; // device choice stays on this device; recipient selects their own
-          var payload = { app: 'open-hearts-player-setup', version: 1, state: exportState, files: files };
-          resolve(new File([JSON.stringify(payload)], 'Hosting-Coherent-Healings-setup.json', { type: 'application/json' }));
-        };
-        if (!db) { done(); return; }
-        var store = db.transaction('files').objectStore('files');
-        var keysReq = store.getAllKeys();
-        keysReq.onsuccess = function () {
-          var keys = keysReq.result || [], pending = keys.length;
-          if (!pending) { done(); return; }
-          keys.forEach(function (k) {
-            var g = store.get(k);
-            g.onsuccess = function () {
-              var rec = g.result;
-              if (rec && rec.blob) blobToB64(rec.blob).then(function (b64) {
-                files[k] = { name: rec.name || '', type: rec.type || rec.blob.type || '', b64: b64 };
-                if (--pending === 0) done();
-              }); else if (--pending === 0) done();
-            };
-            g.onerror = function () { if (--pending === 0) done(); };
-          });
-        };
-        keysReq.onerror = done;
+      if (!db) return [];
+      return new Promise(function (res, rej) {
+        var store = db.transaction('files').objectStore('files'), kr = store.getAllKeys(), vr = store.getAll();
+        vr.onsuccess = function () { res(kr.result.map(function (k, i) { return [String(k), vr.result[i]]; }).filter(function (p) { return p[1] && p[1].blob; })); };
+        kr.onerror = vr.onerror = rej;
       });
+    }).then(function (all) {
+      var parts = ['{"app":"open-hearts-player-setup","version":1,"state":' + plain(st) + ',"minutes":' + plain(minutes) + ',"files":{'], i = 0;
+      return (function next() {
+        if (i >= all.length) {
+          parts.push('}}');
+          var f = new File(parts, 'Healing setup ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '.txt', { type: 'text/plain' });
+          f.says = countSetup(st, all.map(function (p) { return p[0]; }));
+          return f;
+        }
+        var k = all[i][0], rec = all[i][1];
+        return blobToB64(rec.blob).then(function (b64) {
+          if (!b64 && rec.blob.size) throw new Error(rec.name || k);
+          parts.push((i++ ? ',' : '') + plain(k) + ':{"name":' + plain(rec.name || '') + ',"type":' + plain(rec.type || rec.blob.type || '') + ',"b64":"', b64, '"}');
+          return next();
+        });
+      })();
     });
   }
-  function transferStatus(msg) { var el=document.getElementById('transferSetupStatus'); if(el) el.textContent=msg; }
-  var _be=document.getElementById('btnExportSetup'); if(_be) _be.addEventListener('click', function () {
+  /* what this device really is, whatever is ticked in Step 1 */
+  function onPhone() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; }
+  function openNext() { document.getElementById('nextPicker').classList.toggle('on-phone', onPhone()); window.__drawProgramQr(); }
+  function saySetup(id, words) { document.getElementById(id).textContent = words; }
+  function saveSetupFile() {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(setupFile); a.download = setupFile.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+  function setupWords() {
+    return 'Hello,\n\nHere is the setup for our next healing. The healees, photos, music and pictures are all in the file “' + setupFile.name + '”.\n\n' +
+      '1. Save the file on the computer or phone you will host with.\n' +
+      '2. Open this link in Chrome, or in Safari on an iPhone:\n' + window.__programUrl().split(/[?#]/)[0] + '#setup\n' +
+      '3. Tap “Choose the setup file” and pick the file.\n' +
+      '4. Go to Step 1 at the top, choose your device, and follow Step 2.\n\n' +
+      'Please keep the file to yourself. It holds the healees’ names and photos.\n';
+  }
+  function copySetupWords() {
+    var ok = 'Copied. Paste the words into your message.', no = 'This browser did not copy the words. Please try Chrome.';
+    try { return navigator.clipboard.writeText(setupWords()).then(function () { saySetup('copySetupStatus', ok); }, function () { saySetup('copySetupStatus', no); }); }
+    catch (e) { saySetup('copySetupStatus', no); }
+  }
+  document.getElementById('btnExportSetup').addEventListener('click', function () {
+    var btn = this, more = document.getElementById('sendSetupMore'); if (btn.disabled) return;
+    btn.disabled = true; more.classList.add('hidden'); saySetup('copySetupStatus', ''); saySetup('sendSetupStatus', 'Putting everything into one file…');
     buildSetupFile().then(function (file) {
-      var a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=file.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      transferStatus('Setup file downloaded — attach it to an email to yourself, then import it on the other device.');
-    });
+      setupFile = file;
+      var mb = file.size / 1048576, phone = onPhone();
+      if (!phone) saveSetupFile();
+      saySetup('sendSetupStatus', (phone ? '✓ Ready' : '✓ Saved in Downloads as “' + file.name + '”') + ', with ' + file.says + '. ' + (mb < 1 ? 'Less than 1 MB.' : Math.round(mb) + ' MB.') +
+        (mb > 18 ? ' That is too big for most email, so send it with WhatsApp or Google Drive.' : ''));
+      more.classList.remove('hidden');
+    }).catch(function () { saySetup('sendSetupStatus', 'The file could not be made. Reload this page and try again.'); }).then(function () { btn.disabled = false; });
   });
-  var _bs=document.getElementById('btnShareSetup'); if(_bs) _bs.addEventListener('click', function () {
-    buildSetupFile().then(function (file) {
-      if (navigator.canShare && navigator.canShare({ files:[file] })) {
-        return navigator.share({ files:[file], title:'Hosting Coherent Healings setup', text:'My Hosting Coherent Healings setup file. Open the program, then Bonus options → Share this setup → Import setup file. Then select the device or devices you will be hosting on today — the sender device choice does not travel with the setup.' })
-          .then(function(){ transferStatus('Setup file shared.'); });
-      }
-      var a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=file.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      transferStatus('This browser cannot attach files to email directly, so the setup file was downloaded — attach it to an email to yourself.');
-      window.location.href='mailto:?subject='+encodeURIComponent('Hosting Coherent Healings setup file')+'&body='+encodeURIComponent('Attach the downloaded Hosting-Coherent-Healings-setup.json file to this email. On the other device, open the program, then Bonus options → Share this setup → Import setup file. Then select the device or devices you will be hosting on today — the sender device choice does not travel with the setup.');
-    }).catch(function(){ transferStatus('Sharing was cancelled.'); });
+  document.getElementById('btnSaveSetup').addEventListener('click', function () { saveSetupFile(); saySetup('copySetupStatus', 'Saved in Downloads or Files. Attach it to your message.'); });
+  document.getElementById('btnShareSetup').addEventListener('click', function () {
+    var by = 'This phone can’t send it from here. Tap “Save it on this phone”, then attach it to your message.';
+    if (!(navigator.canShare && navigator.canShare({ files: [setupFile] }))) { saySetup('copySetupStatus', by); return; }
+    navigator.share({ files: [setupFile], title: 'Healing setup', text: setupWords() }).then(function () { saySetup('copySetupStatus', 'If the words did not go along, tap “Copy the words” and paste them.'); },
+      function (e) { saySetup('copySetupStatus', e && e.name === 'AbortError' ? '' : by); });
   });
-  var _bi=document.getElementById('btnImportSetup'); if(_bi) _bi.addEventListener('click', function () {
-    document.getElementById('importSetupFile').click();
+  document.getElementById('btnMailSetup').addEventListener('click', function () {
+    saySetup('copySetupStatus', 'If no email opens, press “Copy the words” and paste them into a new one.');
+    window.location.href = 'mailto:?subject=' + encodeURIComponent('Your healing setup is ready') + '&body=' + encodeURIComponent(setupWords().replace(/\n/g, '\r\n'));
   });
-  var _bf=document.getElementById('importSetupFile'); if(_bf) _bf.addEventListener('change', function (ev) {
-    var f = ev.target.files && ev.target.files[0];
-    if (!f) return;
-    f.text().then(function (txt) {
-      var payload = JSON.parse(txt);
-      if (!payload || payload.app !== 'open-hearts-player-setup') { alert('That file is not an Open Hearts setup file.'); return; }
-      var importState = payload.state || {};
-      delete importState.hostingMode; // never inherit sender's device; this device keeps/selects its own
-      try { localStorage.setItem(LS_KEY, JSON.stringify(importState)); } catch (e) {}
-      var entries = Object.keys(payload.files || {});
-      var jobs = entries.map(function (k) {
-        var rec = payload.files[k];
-        return idbPut(k, { blob: b64ToBlob(rec.b64, rec.type), name: rec.name, type: rec.type });
+  document.getElementById('btnCopySetup').addEventListener('click', copySetupWords);
+
+  /* ---- opening a setup: everything goes in together or nothing changes ---- */
+  function openSetup(file) {
+    saySetup('openSetupStatus', 'Opening the setup…');
+    return file.text().then(function (t) {
+      var p; try { p = JSON.parse(t); } catch (e) {}
+      if (!p || p.app !== 'open-hearts-player-setup') throw new Error('not');
+      var st = p.state || {}, keys = Object.keys(p.files || {}); delete st.hostingMode;
+      var recs = keys.map(function (k) { var r = p.files[k]; return { blob: b64ToBlob(r.b64, r.type), name: r.name, type: r.type }; });
+      return idbOpen().then(function (db) {
+        if (!db) throw new Error('room');
+        return new Promise(function (res) { var c = db.transaction('files').objectStore('files').count(); c.onsuccess = function () { res(c.result); }; c.onerror = function () { res(0); }; }).then(function (had) {
+          if ((had || healees.some(function (h) { return h.name; })) && !confirm('Open this setup? It takes the place of the healees, photos and music in this browser.')) { saySetup('openSetupStatus', 'Nothing was changed.'); return; }
+          openingSetup = true; clearTimeout(saveTimer);
+          return new Promise(function (res, rej) {
+            var tx = db.transaction('files', 'readwrite'), store = tx.objectStore('files');
+            store.clear(); keys.forEach(function (k, i) { store.put(recs[i], k); });
+            tx.oncomplete = res; tx.onerror = tx.onabort = function () { rej(new Error('room')); };
+          }).then(function () {
+            localStorage.setItem(LS_KEY, JSON.stringify(st));
+            if (p.minutes && Object.keys(p.minutes).length) localStorage.setItem('ohp_total_mins', JSON.stringify(p.minutes)); else localStorage.removeItem('ohp_total_mins');
+            try { sessionStorage.setItem('ohp_opened', countSetup(st, keys) + (st.fields && st.fields.emergencyZoom ? '|zoom' : '')); } catch (e) {}
+            location.reload();
+          });
+        });
       });
-      Promise.all(jobs).then(function () { location.reload(); });
-    }).catch(function () { alert('Could not read that setup file.'); });
-  });
+    }).catch(function (e) {
+      openingSetup = false;
+      saySetup('openSetupStatus', e && e.message === 'not' ? 'That is not a setup file. Choose the one whose name starts with “Healing setup”.' : 'The setup could not be opened. This browser may be out of space.');
+    });
+  }
+  document.getElementById('btnImportSetup').addEventListener('click', function () { document.getElementById('importSetupFile').click(); });
+  document.getElementById('importSetupFile').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) openSetup(f); });
+  document.getElementById('btnToStep1').addEventListener('click', function () { document.getElementById('learnHostingDevice').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  /* the link in the new host's message opens this line by itself, and so does a setup that has just been opened */
+  function showSetupLine() {
+    var just = ''; try { just = sessionStorage.getItem('ohp_opened') || ''; sessionStorage.removeItem('ohp_opened'); } catch (e) {}
+    if (!just && location.hash !== '#setup') return;
+    var bar = document.getElementById('btnNextEvent'), line = document.getElementById('nextOpen');
+    if (document.getElementById('nextPicker').style.display === 'none') bar.click();
+    line.open = true;
+    if (just) {
+      if (location.hash === '#setup') history.replaceState(null, '', location.href.split('#')[0]);
+      just = just.split('|');
+      saySetup('openSetupStatus', '✓ In place: ' + just[0] + '. Now choose your device in Step 1.' + (just[1] ? ' The event’s Zoom link is still the last host’s, so put in your own if you use another room.' : ''));
+      document.getElementById('btnToStep1').classList.remove('hidden');
+    }
+    setTimeout(function () { line.scrollIntoView({ block: 'center' }); }, 400);
+  }
+  window.addEventListener('hashchange', showSetupLine);
 
   window.addEventListener('pageshow', function () { setTimeout(function () { ['masterVol', 'liveVol'].forEach(function (id) { var m = document.getElementById(id); if (+m.value !== masterVolPct) m.value = masterVolPct; }); }, 0); });
   initPictures();
@@ -6849,6 +6937,7 @@ Press the space bar. Your script begins.</textarea>
   var restoreDone = restoreState();
   renderTutorialButtons();
   renderZoomHelpLinks();
+  Promise.resolve(restoreDone).then(showSetupLine);
   Promise.resolve(restoreDone).then(loadSongLibrary).then(loadPersonalLibrary).then(function () {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) {}
