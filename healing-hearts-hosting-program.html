@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-27T01:10Z">
+<meta name="program-version" content="2026-12-27T10:34Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2153,6 +2153,15 @@
   body.fs-computer #stage #masterVol::-webkit-slider-thumb { width:15px; height:15px; margin-top:-5px; background:#ababab; border:0; }
   body.fs-computer #stage #masterVol::-moz-range-thumb { width:15px; height:15px; background:#ababab; border:0; }
   body.fs-computer #layerHealees .content { padding-bottom:64px !important; }
+  /* One video below the picture, and everything else behind the bar under it (Dane, 2026-12-27) */
+  .wrap { padding-top:18px; }
+  #mainVideo .infovideo { margin:0; } #mainVideo .infoframe { max-width:none; }
+  #mainVideo .mainwait { display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; border:1px solid #555; border-radius:14px; background:#181818; color:#bbb; font-size:22px; text-align:center; padding:20px; }
+  #mainVideo .infovideo + .mainwait { display:none; }
+  #btnMoreInfo { margin-top:14px; font-size:24.7px; }
+  #moreInfoBox { margin-top:14px; padding-bottom:8px; }
+  #moreInfoBox + h1 { margin-top:26px; }
+  @media (max-width:760px) { #btnMoreInfo { font-size:min(22px, 6vw); } }
   /* the dog video sits on top of the words */
   .infovideo { position:relative; z-index:1; margin:10px 0 6px; }
   .quick-item > details.moreinfo > .infovideo { margin-right:-42px; }
@@ -2251,7 +2260,9 @@
 
 <div class="wrap">
   <div id="newerBar" class="hidden" role="status"><span id="newerText"></span></div>
-  <h1>Hosting Coherent Healings</h1>
+  <section id="mainVideo" aria-label="Your first session, start to finish"><div class="mainwait">The video needs the internet. Connect, then reload this page.</div></section>
+  <button type="button" class="goldbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words">More information</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <div id="moreInfoBox" style="display:none">
   <div class="infoboxes">
   <section class="device-step" aria-label="Step 1: select your hosting devices">
     <div class="device-step-label">Step 1</div>
@@ -2448,74 +2459,6 @@
       </div>
     </div>
   </div>
-    <div class="panel healees-panel" id="healeesSection">
-    <h2>Healees</h2>
-    <div class="photodrop" id="photoDrop"><b>Paste or drag multiple healee photos here, or upload individually below.</b>
-      <span class="dropstatus" id="photoDropStatus" role="status"></span></div>
-    <div id="slots"></div>
-    <div class="rowline">
-      <span class="lbl">Optional bonus line at the top</span>
-      <input type="text" id="inExtraText" value="" placeholder="Your intention, or a welcome to the healees" style="flex:1">
-      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Line that introduces the healees</span>
-      <input type="text" id="inTopText" value="Focus your loving heart on sending healing energy to:" style="flex:1">
-      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
-    </div>
-    <div class="healee-count">
-      <span class="lbl">Number of healees shown at one time</span>
-      <span class="chips" id="pageChips">
-        <button type="button" class="chip" data-pages="1">1</button>
-        <button type="button" class="chip" data-pages="2">2</button>
-        <button type="button" class="chip" data-pages="3">3</button>
-        <button type="button" class="chip" data-pages="4">4</button>
-        <button type="button" class="chip" data-pages="5">5</button>
-        <button type="button" class="chip" data-pages="6">6</button>
-      </span>
-      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
-    </div>
-    <div class="hint">Photos are shown whole, never cropped.</div>
-  </div>
-
-  <div class="panel" id="musicSection">
-    <h2>Music and Meditation Tracks</h2>
-    <div id="trackSlots"></div>
-    <div id="musicTotal" role="status"></div>
-    <div class="hint" id="listHint">Set each transition, and keep your device volume at 100%.</div>
-      <input type="file" id="fileLibrary" accept="audio/*" style="display:none">
-    <div id="nowPlaying"></div>
-    <div class="rowline">
-      <label style="font-size:15px; color:#ddd; display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="checkbox" id="autoNext" checked> Play the next track automatically</label>
-    </div>
-    <input type="file" id="fileTrack" accept="audio/*" style="display:none">
-  </div>
-
-
-    <div class="optional-part storybox">
-      <button type="button" class="goldbar" id="btnStories" aria-expanded="false" aria-controls="storiesPicker"><span class="bar-words">Add a story of change</span><span class="bar-note">(Premium YouTube subscribers only, please. Please don&rsquo;t use this without YouTube Premium.)</span><span class="toggle-sign" aria-hidden="true">+</span></button>
-      <div id="storiesPicker" style="display:none">
-        <div id="storiesHelp">Look through the stories with the arrows, and press play to watch one. Or paste a YouTube link.</div>
-        <div id="storiesTop">
-          <button type="button" id="storiesPreview">Preview</button>
-          <span id="storiesCount" role="status"></span>
-          <button type="button" id="storiesClear">Clear video</button>
-        </div>
-        <div id="storiesBrowse">
-          <button type="button" id="storiesPrev" aria-label="Last story" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-          <div id="storiesFrame"></div>
-          <button type="button" id="storiesNext" aria-label="Next story" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-        </div>
-        <div id="storiesWrite">
-          <input type="text" id="storiesLink" aria-label="Paste a YouTube link" placeholder="Or paste a YouTube link here">
-          <button type="button" id="storiesAdd">Choose this video</button>
-        </div>
-        <div class="hint" id="storiesMsg" role="status"></div>
-        <button type="button" id="storiesOpenYt">Open playlist on YouTube</button>
-        <div class="hint" id="storyStatus">No story added yet.</div>
-      </div>
-    </div>
-
     <div class="optional-part quotebox">
       <button type="button" class="goldbar" id="btnQuote" aria-expanded="false" aria-controls="quotePicker"><span class="bar-words">Share an inspiring quote</span><span class="toggle-sign" aria-hidden="true">+</span></button>
       <div id="quotePicker" style="display:none">
@@ -2548,34 +2491,6 @@
         <div class="hint">Empty teaching pages are skipped.</div>
       </div>
     </div>
-
-  <details class="learn-sub post-session-dropdown" id="postSessionSetupDropdown"><summary class="goldbar"><span class="bar-words">Post your upcoming healing event</span></summary><div class="learn-sub-body"><div id="postSessionSetupSlot">
-  <div id="emergencyPanel">
-    <p class="hint" style="margin-top:0;text-align:center">Check the date, enter the time, and share. The rest is remembered.</p>
-    <div class="emergency-fields">
-      <div class="wide"><label for="emergencyName">Healees</label><input type="text" id="emergencyName" placeholder="Enter healee names above" readonly></div>
-      <div class="wide"><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
-      <div class="wide"><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
-      <div class="wide"><label for="emergencyZoom">Your Zoom room link (enter it once)</label><input type="text" id="emergencyZoom" placeholder="Paste your Zoom link here"></div>
-      <details class="emergency-customize" id="emergencyCustomize"><summary>Customize</summary>
-        <div class="emergency-fields">
-          <div class="wide"><label for="emergencyImgFile">Picture</label><input type="file" id="emergencyImgFile" accept="image/*"><button type="button" id="btnEmergencyRestoreImg">Restore default picture</button></div>
-        </div>
-      </details>
-    </div>
-    <div class="emergency-preview" aria-label="How your post will look">
-      <div class="emergency-stage">
-        <img class="emergency-img" id="emergencyPreviewImg" alt="Welcome to Our Healing Meditation: figures of light sit in a circle around a person receiving healing, in a gold frame">
-      </div>
-      <div class="emergency-caption" id="emergencyPreviewCaption"></div>
-    </div>
-    <button type="button" id="btnEmergencyCopy">Share to WhatsApp</button>
-    <p class="hint" id="emergencyHow1" style="text-align:center">Pick your group, look it over, and press Send.</p>
-    <button type="button" id="btnEmergencyOther">Copy the words</button>
-    <p class="hint" id="emergencyHow2" style="text-align:center">Words missing? Paste them under the picture.</p>
-    <div id="emergencyCopyStatus" aria-live="polite"></div>
-  </div>
-  </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
 
   <div class="optional-part">
     <button type="button" class="goldbar" id="btnNextEvent" aria-expanded="false" aria-controls="nextPicker"><span class="bar-words">Done hosting? Learn more about preparing for your next event</span><span class="toggle-sign" aria-hidden="true">+</span></button>
@@ -2663,8 +2578,6 @@
       </div></details>
     </div>
   </div>
-  <div id="programVersion"></div>
-
   <button type="button" class="orangebtn" id="btnScienceToggle" aria-expanded="false"><span>Gather science data for this healing</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="scienceSection" class="collapsewrap hidden">
     <button type="button" class="closex" id="scienceClose" aria-label="Close" style="top:26px;">&times;</button>
@@ -2732,13 +2645,13 @@
 
 &bull; To take part, join the Zoom as usual.
 
-&bull; To host, open the link and tap &lsquo;Step 2: Review your hosting checklist&rsquo;.
+&bull; To host, open the link and play the video under the picture. It takes you through your first session.
 
 &bull; Your setup is saved in your browser for next time.&rdquo;</div>
-    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b>Done hosting? &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
+    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b>More information &rarr; Done hosting? &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
 
     <h3>2. What this program does</h3>
-    <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. The host chooses in <b>Step 1</b>. The scrolling script needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Scrolling script:</b> up to three lines under the picture that only the host sees. The checklist comes first, then the script.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
+    <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. It opens ready for a computer. Phone hosts choose in <b>Step 1</b>, under <b>More information</b>. The scrolling script needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Scrolling script:</b> up to three lines under the picture that only the host sees. The checklist comes first, then the script.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
 
     <h3>3. Host your own copy for free</h3>
     <p><b>GitHub</b> is a free website that gives this program its own link for your group. The steps are under <b>How to host this on GitHub</b>, at the end of this section.</p>
@@ -2923,6 +2836,106 @@ Press the space bar. Your script begins.</textarea>
   </div>
     <button type="button" class="firsttime-close-bottom" id="adminSetupCloseBottom">&times; Close this screen</button>
   </div><!-- /adminSetupSection -->
+  </div><!-- /moreInfoBox -->
+  <h1>Hosting Coherent Healings</h1>
+    <div class="panel healees-panel" id="healeesSection">
+    <h2>Healees</h2>
+    <div class="photodrop" id="photoDrop"><b>Paste or drag multiple healee photos here, or upload individually below.</b>
+      <span class="dropstatus" id="photoDropStatus" role="status"></span></div>
+    <div id="slots"></div>
+    <div class="rowline">
+      <span class="lbl">Optional bonus line at the top</span>
+      <input type="text" id="inExtraText" value="" placeholder="Your intention, or a welcome to the healees" style="flex:1">
+      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
+    </div>
+    <div class="rowline">
+      <span class="lbl">Line that introduces the healees</span>
+      <input type="text" id="inTopText" value="Focus your loving heart on sending healing energy to:" style="flex:1">
+      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
+    </div>
+    <div class="healee-count">
+      <span class="lbl">Number of healees shown at one time</span>
+      <span class="chips" id="pageChips">
+        <button type="button" class="chip" data-pages="1">1</button>
+        <button type="button" class="chip" data-pages="2">2</button>
+        <button type="button" class="chip" data-pages="3">3</button>
+        <button type="button" class="chip" data-pages="4">4</button>
+        <button type="button" class="chip" data-pages="5">5</button>
+        <button type="button" class="chip" data-pages="6">6</button>
+      </span>
+      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
+    </div>
+    <div class="hint">Photos are shown whole, never cropped.</div>
+  </div>
+
+  <div class="panel" id="musicSection">
+    <h2>Music and Meditation Tracks</h2>
+    <div id="trackSlots"></div>
+    <div id="musicTotal" role="status"></div>
+    <div class="hint" id="listHint">Set each transition, and keep your device volume at 100%.</div>
+      <input type="file" id="fileLibrary" accept="audio/*" style="display:none">
+    <div id="nowPlaying"></div>
+    <div class="rowline">
+      <label style="font-size:15px; color:#ddd; display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="checkbox" id="autoNext" checked> Play the next track automatically</label>
+    </div>
+    <input type="file" id="fileTrack" accept="audio/*" style="display:none">
+  </div>
+
+
+    <div class="optional-part storybox">
+      <button type="button" class="goldbar" id="btnStories" aria-expanded="false" aria-controls="storiesPicker"><span class="bar-words">Add a story of change</span><span class="bar-note">(Premium YouTube subscribers only, please. Please don&rsquo;t use this without YouTube Premium.)</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <div id="storiesPicker" style="display:none">
+        <div id="storiesHelp">Look through the stories with the arrows, and press play to watch one. Or paste a YouTube link.</div>
+        <div id="storiesTop">
+          <button type="button" id="storiesPreview">Preview</button>
+          <span id="storiesCount" role="status"></span>
+          <button type="button" id="storiesClear">Clear video</button>
+        </div>
+        <div id="storiesBrowse">
+          <button type="button" id="storiesPrev" aria-label="Last story" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+          <div id="storiesFrame"></div>
+          <button type="button" id="storiesNext" aria-label="Next story" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+        </div>
+        <div id="storiesWrite">
+          <input type="text" id="storiesLink" aria-label="Paste a YouTube link" placeholder="Or paste a YouTube link here">
+          <button type="button" id="storiesAdd">Choose this video</button>
+        </div>
+        <div class="hint" id="storiesMsg" role="status"></div>
+        <button type="button" id="storiesOpenYt">Open playlist on YouTube</button>
+        <div class="hint" id="storyStatus">No story added yet.</div>
+      </div>
+    </div>
+
+  <details class="learn-sub post-session-dropdown" id="postSessionSetupDropdown"><summary class="goldbar"><span class="bar-words">Post your upcoming healing event</span></summary><div class="learn-sub-body"><div id="postSessionSetupSlot">
+  <div id="emergencyPanel">
+    <p class="hint" style="margin-top:0;text-align:center">Check the date, enter the time, and share. The rest is remembered.</p>
+    <div class="emergency-fields">
+      <div class="wide"><label for="emergencyName">Healees</label><input type="text" id="emergencyName" placeholder="Enter healee names above" readonly></div>
+      <div class="wide"><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
+      <div class="wide"><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
+      <div class="wide"><label for="emergencyZoom">Your Zoom room link (enter it once)</label><input type="text" id="emergencyZoom" placeholder="Paste your Zoom link here"></div>
+      <details class="emergency-customize" id="emergencyCustomize"><summary>Customize</summary>
+        <div class="emergency-fields">
+          <div class="wide"><label for="emergencyImgFile">Picture</label><input type="file" id="emergencyImgFile" accept="image/*"><button type="button" id="btnEmergencyRestoreImg">Restore default picture</button></div>
+        </div>
+      </details>
+    </div>
+    <div class="emergency-preview" aria-label="How your post will look">
+      <div class="emergency-stage">
+        <img class="emergency-img" id="emergencyPreviewImg" alt="Welcome to Our Healing Meditation: figures of light sit in a circle around a person receiving healing, in a gold frame">
+      </div>
+      <div class="emergency-caption" id="emergencyPreviewCaption"></div>
+    </div>
+    <button type="button" id="btnEmergencyCopy">Share to WhatsApp</button>
+    <p class="hint" id="emergencyHow1" style="text-align:center">Pick your group, look it over, and press Send.</p>
+    <button type="button" id="btnEmergencyOther">Copy the words</button>
+    <p class="hint" id="emergencyHow2" style="text-align:center">Words missing? Paste them under the picture.</p>
+    <div id="emergencyCopyStatus" aria-live="polite"></div>
+  </div>
+  </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
+
+  <div id="programVersion"></div>
+
 </div>
 
 <div id="printSheet" aria-hidden="true"></div>
@@ -3558,6 +3571,9 @@ Press the space bar. Your script begins.</textarea>
     set(false);
     btn.addEventListener('click', function () { var on = box.style.display === 'none'; set(on); if (on && onOpen) onOpen(); if (!on && onClose) onClose(); });
   }
+  optionalBar('btnMoreInfo', 'moreInfoBox');
+  function showMoreInfo() { if (document.getElementById('moreInfoBox').style.display === 'none') document.getElementById('btnMoreInfo').click(); }
+  if (onPhone()) showMoreInfo();
   /* a small check mark on the bar says something is chosen inside */
   function markBars() {
     var t = document.getElementById('emergencyTime');
@@ -3693,7 +3709,7 @@ Press the space bar. Your script begins.</textarea>
 
   /* ============ SONG LIBRARY (GitHub songs/ folder) ============
      library.json beside the program lists {name, file} entries.
-     First three library songs are the defaults when nothing is saved. */
+     A new host starts with two of them: a long welcome song, then the meditation (Dane, 2026-12-27). */
   var songLibrary = [];
   var LIBRARY_API = 'https://open-hearts-library.daneeaster.workers.dev';
   var LIBRARY_MAX = 30;
@@ -3702,8 +3718,10 @@ Press the space bar. Your script begins.</textarea>
      program is opened as an attached file and the live list cannot load. */
   var LIBRARY_FALLBACK = [
     { name: 'Heavenly Dreamscapes', url: 'https://dane-alt.github.io/open-hearts-report/songs/Heavenly-Dreamscapes.mp3' },
+    { name: 'Coherence Healing V1 Breath', url: 'https://dane-alt.github.io/open-hearts-report/songs/Coherence-Healing---V1-Breath.mp3' },
     { name: 'Loving Touch 1', url: 'https://dane-alt.github.io/open-hearts-report/songs/Loving-Touch-1.m4a' }
   ];
+  var FIRST_SONGS = ['Heavenly-Dreamscapes.mp3', 'Coherence-Healing---V1-Breath.mp3'];
   function fetchLibraryList(attempt) {
     return fetch(LIBRARY_API + '/list', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('list')); })
@@ -4344,6 +4362,7 @@ Press the space bar. Your script begins.</textarea>
      src: a short MP4 beside this file (best), or a YouTube link. first: the still picture. words: captions, if any.
      For one kind of device, add it to the name: 'Share screen with Zoom | android' (windows, mac, android, iphone, two). */
   var INFO_VIDEOS = {
+    'Your first session': { src: 'videos/host-your-first-session.mp4', first: 'videos/host-your-first-session.jpg', words: 'videos/host-your-first-session.vtt' },
     'Broadcast from your laptop, watch on your phone': { src: 'videos/broadcast-from-your-laptop-watch-on-your-phone.mp4', first: 'videos/broadcast-from-your-laptop-watch-on-your-phone.jpg', words: 'videos/broadcast-from-your-laptop-watch-on-your-phone.vtt' },
     'Broadcast from your phone, watch on your laptop': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' },
     'Turn on mic and camera | windows': { src: 'videos/turn-on-mic-and-camera.mp4', first: 'videos/turn-on-mic-and-camera.jpg', words: 'videos/turn-on-mic-and-camera.vtt' },
@@ -4474,7 +4493,7 @@ Press the space bar. Your script begins.</textarea>
         if (v) { v.controls = true; var p = v.play(); if (p) p.catch(function () { if (box.isConnected && v.paused) rest(box); }); v.focus(); }
         else { var f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1'; frame.appendChild(f); }
       });
-      d.insertBefore(box, d.querySelector('summary').nextSibling);
+      d.insertBefore(box, d.id === 'mainVideo' ? d.firstChild : d.querySelector('summary').nextSibling);
     }
     /* 'toggle' does not bubble, so listen on the way down */
     document.addEventListener('toggle', function (e) {
@@ -4483,6 +4502,7 @@ Press the space bar. Your script begins.</textarea>
       if (!d.open) return;
       var name = nameOf(d), it = videoFor(name); if (it && it.src) build(d, name, it);
     }, true);
+    build(document.getElementById('mainVideo'), 'Your first session', INFO_VIDEOS['Your first session']);
     /* the moment a session starts, the dog goes quiet */
     document.addEventListener('play', function (e) { if (playing && !playing.contains(e.target)) rest(playing); }, true);
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (playing && hosting()) rest(playing); }); });
@@ -5719,6 +5739,8 @@ Press the space bar. Your script begins.</textarea>
         }
       }
     } catch (e) {}
+    /* nothing chosen yet: a computer is ready at once, and a phone host chooses in Step 1 */
+    if (!window.__hostingDevice && !onPhone()) window.setHostingDevices([/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows'], false);
   })();
 
   /* Tutorial links are set by admin and saved with the setup fields. */
@@ -6566,7 +6588,7 @@ Press the space bar. Your script begins.</textarea>
       hostBoost: hostBoost,
       presenceState: presenceState,
       presenceName: presenceName,
-      hostingMode: window.__hostingMode || 'laptop'
+      hostingMode: window.__hostingDevice ? window.__hostingMode : ''
     };
   }
   function saveState() {
@@ -6667,7 +6689,7 @@ Press the space bar. Your script begins.</textarea>
     }
     if (st.presenceState) presenceState = st.presenceState;
     if (st.presenceName) presenceName = st.presenceName;
-    if (st.hostingMode && window.setHostingMode) window.setHostingMode(st.hostingMode, false);
+    if (st.hostingMode && window.setHostingMode && !(onPhone() && st.hostingMode !== 'phone' && !window.__hostingDevice)) window.setHostingMode(st.hostingMode, false);
     renderPresence();
     if (st.bgNames) bgNames = st.bgNames;
     // files from IndexedDB
@@ -6817,7 +6839,7 @@ Press the space bar. Your script begins.</textarea>
       '1. Save the file on the computer or phone you will host with.\n' +
       '2. Open this link in Chrome, or in Safari on an iPhone:\n' + window.__programUrl().split(/[?#]/)[0] + '#setup\n' +
       '3. Tap “Choose the setup file” and pick the file.\n' +
-      '4. Go to Step 1 at the top, choose your device, and follow Step 2.\n\n' +
+      '4. Play the video under the picture, and follow along. Hosting on a phone? Choose it in Step 1, under More information.\n\n' +
       'Please keep the file to yourself. It holds the healees’ names and photos.\n';
   }
   function copySetupWords() {
@@ -6887,6 +6909,7 @@ Press the space bar. Your script begins.</textarea>
   function showSetupLine() {
     var just = ''; try { just = sessionStorage.getItem('ohp_opened') || ''; sessionStorage.removeItem('ohp_opened'); } catch (e) {}
     if (!just && location.hash !== '#setup') return;
+    showMoreInfo();
     var bar = document.getElementById('btnNextEvent'), line = document.getElementById('nextOpen');
     if (document.getElementById('nextPicker').style.display === 'none') bar.click();
     line.open = true;
@@ -6930,6 +6953,14 @@ Press the space bar. Your script begins.</textarea>
     if (saved && saved.trackPublic) trackPublic = saved.trackPublic;
     if (saved && saved.trackCleared) trackCleared = saved.trackCleared;
     applyMaxTracks(false);
+    /* nothing saved: the two starting songs, and the other tracks stay empty on every later visit */
+    if (![slots, libraryChoice, trackCleared].some(function (a) { return a.some(Boolean); })) {
+      FIRST_SONGS.forEach(function (f, i) {
+        var idx = songLibrary.findIndex(function (x) { return !x.personal && String(x.url || x.file).split('/').pop() === f; });
+        if (idx >= 0) useLibrarySong(i, idx);
+      });
+      if (slots[0] && slots[1]) [2, 3, 4, 5].forEach(function (i) { trackCleared[i] = true; });
+    }
     [0, 1, 2, 3, 4, 5].slice(0, maxTracks).forEach(function (i) {
       if (!slots[i] && libraryChoice[i]) {
         var idx = songLibrary.findIndex(function (x) { return (x.url || x.file) === libraryChoice[i]; });
