@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-27T11:54Z">
+<meta name="program-version" content="2026-12-27T16:05Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2158,10 +2158,20 @@
   #mainVideo .infovideo { margin:0; } #mainVideo .infoframe { max-width:none; }
   #mainVideo .mainwait { display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; border:1px solid #555; border-radius:14px; background:#181818; color:#bbb; font-size:22px; text-align:center; padding:20px; }
   #mainVideo .infovideo + .mainwait { display:none; }
-  #btnMoreInfo { margin-top:14px; font-size:24.7px; }
+  #mainVideo { scroll-margin-top:10px; }
+  .main-title { font-size:34px; font-weight:normal; line-height:1.2; text-align:center; margin:0 0 12px; color:#f2f2f2; }
+  /* the two main bars: the shared gold bar in the size of the Step 2 bar */
+  .goldbar.mainbar { font-size:24.7px; }
+  .goldbar.mainbar .bar-words { display:block; text-wrap:balance; }
+  /* the guide bar and its video are one block; the top 120 of the film's 1080 lines (its dark title strip) stay hidden behind the bar */
+  #btnGuide[aria-expanded=true] { border-radius:12px 12px 0 0; }
+  #mainVideo .infoframe { aspect-ratio:1920/960; border-radius:0 0 12px 12px; }
+  #mainVideo .infoframe video, #mainVideo .infoframe img, #mainVideo .infoframe iframe { inset:auto 0 0 0; height:auto; aspect-ratio:16/9; }
+  #mainVideo .infoplay, #mainVideo .mainwait { border-radius:0 0 12px 12px; }
+  #btnMoreInfo { margin-top:14px; }
   #moreInfoBox { margin-top:14px; padding-bottom:8px; }
-  #moreInfoBox + h1 { margin-top:26px; }
-  @media (max-width:760px) { #btnMoreInfo { font-size:min(22px, 6vw); } }
+  #moreInfoBox + .panel { margin-top:26px; }
+  @media (max-width:760px) { .main-title { font-size:min(30px, 7.6vw); } .goldbar.mainbar { font-size:min(22px, 5.2vw); padding-left:32px; padding-right:32px; } .mainbar .bar-note { font-size:min(15px, 3.9vw); } }
   /* the dog video sits on top of the words */
   .infovideo { position:relative; z-index:1; margin:10px 0 6px; }
   .quick-item > details.moreinfo > .infovideo { margin-right:-42px; }
@@ -2260,8 +2270,12 @@
 
 <div class="wrap">
   <div id="newerBar" class="hidden" role="status"><span id="newerText"></span></div>
-  <section id="mainVideo" aria-label="Your first session, start to finish"><div class="mainwait">The video needs the internet. Connect, then reload this page.</div></section>
-  <button type="button" class="goldbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words">More information</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <h1 class="main-title">The Hosting Program</h1>
+  <section id="mainVideo" aria-label="Your first session, start to finish">
+    <button type="button" class="goldbar mainbar" id="btnGuide" aria-expanded="true" aria-controls="guideBox"><span class="bar-words">Your guide to hosting your first session on this program</span><span class="toggle-sign" aria-hidden="true">&minus;</span></button>
+    <div id="guideBox"><div class="mainwait">The video needs the internet. Connect, then reload this page.</div></div>
+  </section>
+  <button type="button" class="goldbar mainbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words more-name">Tutorials and advanced features</span><span class="bar-note more-note">(for when you have time to explore)</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="moreInfoBox" style="display:none">
   <div class="infoboxes">
   <section class="device-step" aria-label="Step 1: select your hosting devices">
@@ -2648,10 +2662,10 @@
 &bull; To host, open the link and play the video under the picture. It takes you through your first session.
 
 &bull; Your setup is saved in your browser for next time.&rdquo;</div>
-    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b>More information &rarr; Done hosting? &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
+    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b><span class="more-name">Tutorials and advanced features</span> &rarr; Done hosting? &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
 
     <h3>2. What this program does</h3>
-    <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. It opens ready for a computer. Phone hosts choose in <b>Step 1</b>, under <b>More information</b>. The scrolling script needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Scrolling script:</b> up to three lines under the picture that only the host sees. The checklist comes first, then the script.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
+    <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. It opens ready for a computer. Phone hosts choose in <b>Step 1</b>, under <b class="more-name">Tutorials and advanced features</b>. The scrolling script needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Scrolling script:</b> up to three lines under the picture that only the host sees. The checklist comes first, then the script.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
 
     <h3>3. Host your own copy for free</h3>
     <p><b>GitHub</b> is a free website that gives this program its own link for your group. The steps are under <b>How to host this on GitHub</b>, at the end of this section.</p>
@@ -2837,7 +2851,6 @@ Press the space bar. Your script begins.</textarea>
     <button type="button" class="firsttime-close-bottom" id="adminSetupCloseBottom">&times; Close this screen</button>
   </div><!-- /adminSetupSection -->
   </div><!-- /moreInfoBox -->
-  <h1>Hosting Coherent Healings</h1>
     <div class="panel healees-panel" id="healeesSection">
     <h2>Healees</h2>
     <div class="photodrop" id="photoDrop"><b>Paste or drag multiple healee photos here, or upload individually below.</b>
@@ -3564,16 +3577,21 @@ Press the space bar. Your script begins.</textarea>
   var STORIES_PLAYLIST = 'PLD4EAA8F8C9148A1B'; /* Dr Joe Dispenza: Stories of Transformation */
   var storiesPlayer = null, storyList = [], storyAt = -1, storyWay = 1, storyShown = '', storySkips = 0, storyTimer = 0;
   function pauseStory() { try { if (storiesPlayer && storiesPlayer.pauseVideo) storiesPlayer.pauseVideo(); } catch (e) {} }
-  /* one gold bar opens and closes the part under it; every optional part starts closed */
-  function optionalBar(btnId, boxId, onOpen, onClose) {
+  /* one gold bar opens and closes the part under it; every part starts closed, except the guide video (Dane, 2026-12-27) */
+  function optionalBar(btnId, boxId, onOpen, onClose, startsOpen) {
     var btn = document.getElementById(btnId), box = document.getElementById(boxId);
     function set(on) { box.style.display = on ? '' : 'none'; btn.setAttribute('aria-expanded', on); btn.querySelector('.toggle-sign').textContent = on ? '\u2212' : '+'; }
-    set(false);
+    set(!!startsOpen);
     btn.addEventListener('click', function () { var on = box.style.display === 'none'; set(on); if (on && onOpen) onOpen(); if (!on && onClose) onClose(); });
   }
-  optionalBar('btnMoreInfo', 'moreInfoBox');
+  /* the name of the bar under the video: change it here, and every mention on the page follows (Dane, 2026-12-27) */
+  var MORE_NAME = 'Tutorials and advanced features', MORE_NOTE = '(for when you have time to explore)';
+  document.querySelectorAll('.more-name').forEach(function (e) { e.textContent = MORE_NAME; });
+  document.querySelector('.more-note').textContent = MORE_NOTE;
+  optionalBar('btnGuide', 'guideBox', null, null, true); /* open on every load, for every host; closing it is never saved, and a playing video stops */
+  window.addEventListener('hashchange', function () { if (location.hash === '#mainVideo' && document.getElementById('guideBox').style.display === 'none') document.getElementById('btnGuide').click(); });
+  optionalBar('btnMoreInfo', 'moreInfoBox'); /* starts closed on every device */
   function showMoreInfo() { if (document.getElementById('moreInfoBox').style.display === 'none') document.getElementById('btnMoreInfo').click(); }
-  if (onPhone()) showMoreInfo();
   /* a small check mark on the bar says something is chosen inside */
   function markBars() {
     var t = document.getElementById('emergencyTime');
@@ -4493,7 +4511,7 @@ Press the space bar. Your script begins.</textarea>
         if (v) { v.controls = true; var p = v.play(); if (p) p.catch(function () { if (box.isConnected && v.paused) rest(box); }); v.focus(); }
         else { var f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; fullscreen; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1'; frame.appendChild(f); }
       });
-      d.insertBefore(box, d.id === 'mainVideo' ? d.firstChild : d.querySelector('summary').nextSibling);
+      d.insertBefore(box, d.id === 'guideBox' ? d.querySelector('.mainwait') : d.querySelector('summary').nextSibling);
     }
     /* 'toggle' does not bubble, so listen on the way down */
     document.addEventListener('toggle', function (e) {
@@ -4502,7 +4520,7 @@ Press the space bar. Your script begins.</textarea>
       if (!d.open) return;
       var name = nameOf(d), it = videoFor(name); if (it && it.src) build(d, name, it);
     }, true);
-    build(document.getElementById('mainVideo'), 'Your first session', INFO_VIDEOS['Your first session']);
+    build(document.getElementById('guideBox'), 'Your first session', INFO_VIDEOS['Your first session']);
     /* the moment a session starts, the dog goes quiet */
     document.addEventListener('play', function (e) { if (playing && !playing.contains(e.target)) rest(playing); }, true);
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, function () { if (playing && hosting()) rest(playing); }); });
@@ -6839,7 +6857,7 @@ Press the space bar. Your script begins.</textarea>
       '1. Save the file on the computer or phone you will host with.\n' +
       '2. Open this link in Chrome, or in Safari on an iPhone:\n' + window.__programUrl().split(/[?#]/)[0] + '#setup\n' +
       '3. Tap “Choose the setup file” and pick the file.\n' +
-      '4. Play the video under the picture, and follow along. Hosting on a phone? Choose it in Step 1, under More information.\n\n' +
+      '4. Play the video under the picture, and follow along. Hosting on a phone? Choose it in Step 1, under ' + MORE_NAME + '.\n\n' +
       'Please keep the file to yourself. It holds the healees’ names and photos.\n';
   }
   function copySetupWords() {
