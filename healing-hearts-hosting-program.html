@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-28T08:48Z">
+<meta name="program-version" content="2026-12-28T09:05Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -4770,6 +4770,7 @@ Press the space bar. Your script begins.</textarea>
       el.dataset.bgIw = im.naturalWidth; el.dataset.bgIh = im.naturalHeight;
       fitSceneBg(el);
       if (typeof applyLogo === 'function') applyLogo();
+      previewsSoon(120);
     };
     im.src = url;
     fitSceneBg(el);
@@ -4783,7 +4784,15 @@ Press the space bar. Your script begins.</textarea>
     if (typeof teach !== 'undefined' && teach) { [1, 2, 3].forEach(fitTeaching); fitTeaching('Q'); fitStory(); layQuote(document.getElementById('quoteMini')); }
     if (typeof applyLogo === 'function') applyLogo();
   }
-  window.addEventListener('resize', function () { requestAnimationFrame(refitStagePictures); });
+  /* the previews follow a turned phone, a resized window, and a new picture once its real shape is known */
+  function previewsSoon(ms) {
+    if (previewsSoon.t) { if (ms <= 120) return; clearTimeout(previewsSoon.t); }
+    previewsSoon.t = setTimeout(function () {
+      previewsSoon.t = 0; drawBgShop();
+      document.querySelectorAll('dialog[open] .bgmini').forEach(function (m) { if (m._what) drawMini(m, m._what); });
+    }, ms);
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(refitStagePictures); previewsSoon(500); });
   window.addEventListener('orientationchange', function () { setTimeout(refitStagePictures, 60); setTimeout(refitStagePictures, 400); }); /* some phones report the new size late */
   /* 12B: refit whenever the stage itself changes size */
   if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(refitStagePictures); }).observe(document.getElementById('stage'));
@@ -5018,8 +5027,78 @@ Press the space bar. Your script begins.</textarea>
     freshBg(key);
   }
   function xml(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  /* a page as it will look, words and contents included. what: opening, closing, faces, slide, video or quote */
+  /* Every preview is the real page (Dane, 2026-12-28: "keep the preview accurate"): a small copy of it, taken at this screen's own size.
+     A waiting image, or a sample where nothing is loaded yet, is tried on the page and taken off again before the screen can show it. */
+  var pageLook = null;
+  function samplePage(word) {
+    var play = word === 'Your video';
+    return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="' + (play ? '#15131c' : '#f4f1ea') + '"/><text x="800" y="' + (play ? 690 : 480) + '" text-anchor="middle" font-family="Georgia, serif" font-size="96" fill="' + (play ? '#fff' : '#43305e') + '">' + word + '</text>' + (play ? '<circle cx="800" cy="420" r="104" fill="#dfbc6d"/><path d="M766 361v118l98-59z" fill="#15131c"/>' : '') + '</svg>');
+  }
+  function tryOnBg(key, p, undo) {
+    var els = [document.getElementById(bgOf(key)[1])], off = [];
+    if (key === 'healees') document.querySelectorAll('#layerT1 .scenebg, #layerT2 .scenebg, #layerT3 .scenebg, #layerTQ .scenebg, #layerStory .scenebg').forEach(function (e) { els.push(e); });
+    var was = [bgCustom[key], bgWords[key], bgDim[key], bgPos[key], bgLook[key]], layer = document.getElementById('layerHealees'), own = layer.classList.contains('ownpicture');
+    els.forEach(function (e) { var d = e.dataset, o = [e.style.backgroundImage, d.bgUrl || '', d.bgIw || '', d.bgIh || '']; off.push(function () { e.style.backgroundImage = o[0]; d.bgUrl = o[1]; d.bgIw = o[2]; d.bgIh = o[3]; }); });
+    function fit() { shadeBg(key); fitAllSceneBgs(); applyLogo(); }
+    undo.push(function () {
+      off.forEach(function (f) { f(); }); layer.classList.toggle('ownpicture', own);
+      [bgCustom, bgWords, bgDim, bgPos, bgLook].forEach(function (o, i) { if (was[i] === undefined) delete o[key]; else o[key] = was[i]; });
+      if (key === 'healees') document.querySelector('#layerTQ .scenebg').style.clipPath = '';
+      fit();
+    });
+    els.forEach(function (e) { e.style.backgroundImage = 'url("' + p.url + '")'; e.dataset.bgUrl = p.url; e.dataset.bgIw = p.w; e.dataset.bgIh = p.h; });
+    if (key === 'healees') layer.classList.add('ownpicture'); else { bgCustom[key] = true; bgWords[key] = p.words !== false; }
+    bgDim[key] = p.words === false ? 0 : p.dim; bgPos[key] = p.pos; bgLook[key] = p.look;
+    fit();
+  }
+  function realPage(box, what) {
+    var st = document.getElementById('stage'), W = st && st.clientWidth, H = st && st.clientHeight;
+    if (!W || !H || !box.attachShadow || !document.adoptedStyleSheets || document.fullscreenElement) return false;
+    var key = what === 'opening' || what === 'closing' ? what : 'healees', p = bgDraft[key], bg = document.getElementById(bgOf(key)[1]), id = { opening: 'layerOpening', closing: 'layerClosing', faces: 'layerHealees', quote: 'layerTQ' }[what], n, undo = [], sample = 0;
+    if (!id) { /* the first slide or video that is loaded; with none, a sample on a free page */
+      n = [1, 2, 3].filter(function (i) { var t = teach[i].type; return what === 'slide' ? t === 'img' : t === 'yt' || t === 'video'; })[0];
+      if (!n && what === 'video' && window.storyYtId) id = 'layerStory';
+      if (!n && !id) { n = sample = [1, 2, 3].filter(function (i) { return !teach[i].type; })[0]; if (!n) return false; }
+      id = id || 'layerT' + n;
+    }
+    var own0 = document.querySelector('#' + id + ' .scenebg').dataset, on = loadedHealees(), look = JSON.stringify([what, id, sample, W, H, document.body.className, p ? [p.url, p.pos, p.words !== false] : 0, bg.dataset.bgUrl && bg.dataset.bgUrl.slice(-60), bg.dataset.bgIw, bg.dataset.bgIh, own0 && [own0.bgUrl && own0.bgUrl.slice(-60), own0.bgIw, own0.bgIh], bgWords[key], bgDim[key], bgPos[key], bgLook[key], ownBg(key), healeePage, perPage, on.map(function (i) { return healees[i].name + String(healees[i].photo).slice(-40); }), document.getElementById('topText').textContent, document.getElementById('extraText').textContent, document.getElementById('openText').textContent, document.getElementById('showLogo').checked, customLogoUrl, teach.Q.text, teach.Q.by, quoteTrying, n && teach[n].url && String(teach[n].url).slice(-60), n && teach[n].ytId, n && teachText[n], window.storyYtId]);
+    if (box._look === look) return true;
+    try {
+      if (!pageLook) { pageLook = new CSSStyleSheet(); pageLook.replaceSync([].map.call(document.querySelectorAll('style'), function (e) { return e.textContent; }).join('\n')); }
+      if (p) tryOnBg(key, p, undo);
+      if (what === 'faces' && !on.length) { [0, 1].slice(0, perPage).forEach(function (i) { var w = healees[i].name; healees[i].name = 'Healee'; undo.push(function () { healees[i].name = w; }); }); renderFaces(); undo.unshift(renderFaces); }
+      if (sample) { var free = document.querySelector('#layerT' + n + ' .scenebg'), had = [free.dataset.bgUrl || '', free.dataset.bgIw || '', free.dataset.bgIh || ''];
+        undo.push(function () { teach[n].type = null; teach[n].url = null; free.dataset.bgUrl = had[0]; free.dataset.bgIw = had[1]; free.dataset.bgIh = had[2]; applyTeaching(n); });
+        free.dataset.bgUrl = bg.dataset.bgUrl || ''; free.dataset.bgIw = bg.dataset.bgIw || ''; free.dataset.bgIh = bg.dataset.bgIh || '';
+        teach[n].type = 'img'; teach[n].url = samplePage(what === 'slide' ? 'Your slide' : 'Your video'); applyTeaching(n); fitSceneBg(free); }
+      if (what === 'quote' && !quoteTrying && !teach.Q.text) { undo.push(function () { quoteTrying = ''; applyQuote(); }); quoteTrying = { t: 'Your quote', by: '' }; applyQuote(); }
+      var layer = document.getElementById(id), copy = layer.cloneNode(true), scene = layer.querySelector('.scenebg'), r = { left: 0, top: 0, width: W, height: H };
+      copy.classList.add('on'); copy.querySelectorAll('iframe').forEach(function (f) { f.remove(); });
+      copy.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.muted = true; if (v.getAttribute('src')) v.src = v.src.split('#')[0] + '#t=0.1'; });
+      if (W / H < 1.3 || W / H > 2.4) { /* an upright or very wide screen: the part with the picture on it */
+        if (isOwnBg(scene)) r = ownBox(W, H); else if (key === 'healees' && what !== 'quote') r = lakeRect(W, H); else { r = sceneBgRect(W, H, 1600, 900); if (what === 'quote') r.top = (H - r.height) / 2; }
+        r = { left: Math.max(0, r.left), top: Math.max(0, r.top), width: Math.min(W, r.width), height: Math.min(H, r.height) };
+        var tx = layer.querySelector('.teachtext.shown'), up = tx ? Math.max(0, tx.offsetTop - 10) : r.top;
+        if (up < r.top) { r.height += r.top - up; r.top = up; }
+      }
+      var body = document.createElement('body'), stage = document.createElement('div'), root = box.shadowRoot || box.attachShadow({ mode: 'open' });
+      root.adoptedStyleSheets = [pageLook];
+      body.inert = true; body.className = document.body.className; body.style.cssText = 'position:absolute;left:0;top:0;margin:0!important;padding:0!important;background:none;transform-origin:0 0;width:' + W + 'px;height:' + H + 'px;min-height:0;max-width:none;overflow:visible;pointer-events:none';
+      stage.id = 'stage'; stage.style.cssText = 'position:absolute;left:0;top:0;margin:0!important;border:0!important;width:' + W + 'px!important;height:' + H + 'px!important;max-width:none!important;max-height:none!important;min-height:0!important';
+      stage.appendChild(copy); body.appendChild(stage); root.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.load(); }); root.textContent = ''; root.appendChild(body);
+      box._size = function () { var k = box.clientWidth / r.width; body.style.transform = 'scale(' + k + ') translate(' + -r.left + 'px,' + -r.top + 'px)'; };
+      box._ratio = r.width / r.height; box.style.aspectRatio = r.width + ' / ' + r.height; box._look = look;
+    } catch (e) { box._look = ''; }
+    finally { undo.reverse().forEach(function (f) { try { f(); } catch (e) {} }); }
+    if (!box._look) return false;
+    if (!box._watch && window.ResizeObserver) { box._watch = new ResizeObserver(function () { if (box._size) box._size(); }); box._watch.observe(box); }
+    box._size(); if (box.closest('#bgAll')) box.closest('#bgAll').style.width = 'min(96vw, calc((100vh - 90px) * ' + box._ratio + '))'; /* the whole page and its buttons fit the screen */
+    return true;
+  }
+  /* the same in outline, for the few browsers that can't copy a page. what: opening, closing, faces, slide, video or quote */
   function drawMini(box, what) {
+    box._what = what; if (realPage(box, what)) return;
+    if (box.shadowRoot) { box.shadowRoot.innerHTML = '<slot></slot>'; box.shadowRoot.adoptedStyleSheets = []; box.style.aspectRatio = ''; if (box.closest('#bgAll')) box.closest('#bgAll').style.width = ''; box._look = box._ratio = box._size = null; }
     var key = what === 'opening' || what === 'closing' ? what : 'healees';
     var p = bgDraft[key], own = !!p || ownBg(key), bg = document.getElementById(bgOf(key)[1]);
     var words = p ? p.words !== false : own ? bgWords[key] : true, dim = p ? (words ? p.dim : 0) : own ? bgDim[key] || 0 : 0;
@@ -5104,7 +5183,7 @@ Press the space bar. Your script begins.</textarea>
           if (d === 'see') document.querySelector('#backgroundPanel [data-preview="' + key + '"]').click();
           else c.querySelector('[data-do="pick"]').focus({ preventScroll: true });
         });
-        c.querySelector('.bgcut input').addEventListener('input', function () { if (bgDraft[key]) { bgDraft[key].pos = +this.value; drawBgShop(); } });
+        c.querySelector('.bgcut input').addEventListener('input', function () { if (bgDraft[key]) { bgDraft[key].pos = +this.value; drawCut(c, bgDraft[key]); previewsSoon(120); } });
         if (key !== 'healees') c.querySelector('.bgwords input').addEventListener('change', function () {
           if (bgDraft[key]) bgDraft[key].words = this.checked;
           else { bgWords[key] = this.checked; bgDim[key] = this.checked ? bgDim[key + 'Need'] || 0 : 0; freshBg(key); }
