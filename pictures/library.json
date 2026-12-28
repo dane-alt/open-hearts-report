@@ -1,0 +1,54 @@
+{
+  "opening": [
+    {
+      "name": "Sunrise meadow",
+      "file": "sunrise-meadow.gif",
+      "thumb": "sunrise-meadow.jpg"
+    },
+    {
+      "name": "Wisteria arch",
+      "file": "wisteria-arch.gif",
+      "thumb": "wisteria-arch.jpg"
+    },
+    {
+      "name": "Northern lights",
+      "file": "northern-lights.gif",
+      "thumb": "northern-lights.jpg"
+    }
+  ],
+  "healees": [
+    {
+      "name": "Energy waterfalls",
+      "file": "energy-waterfalls.gif",
+      "thumb": "energy-waterfalls.jpg"
+    },
+    {
+      "name": "Crystal grotto",
+      "file": "crystal-grotto.gif",
+      "thumb": "crystal-grotto.jpg"
+    },
+    {
+      "name": "Waterfall valley",
+      "file": "waterfall-valley.gif",
+      "thumb": "waterfall-valley.jpg"
+    }
+  ],
+  "closing": [
+    {
+      "name": "Open hearts over the lake",
+      "file": "open-hearts-over-the-lake.gif",
+      "thumb": "open-hearts-over-the-lake.jpg",
+      "look": "openhearts"
+    },
+    {
+      "name": "Starry blossoms",
+      "file": "starry-blossoms.gif",
+      "thumb": "starry-blossoms.jpg"
+    },
+    {
+      "name": "Rose quartz stream",
+      "file": "rose-quartz-stream.gif",
+      "thumb": "rose-quartz-stream.jpg"
+    }
+  ]
+}
