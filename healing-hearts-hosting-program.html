@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-28T03:56Z">
+<meta name="program-version" content="2026-12-28T08:48Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -1972,6 +1972,7 @@
   .bgcut { margin:0 0 12px; } .bgcut svg { max-width:100%; height:auto; display:block; margin:0 0 6px; border-radius:6px; } .bgcut label { display:block; color:#ddd; font-size:14px; line-height:1.35; } .bgcut input { display:block; width:100%; max-width:300px; accent-color:#dfbc6d; margin-top:6px; }
   .bgallrow { text-align:center; margin-top:14px; } .bgallrow button { padding:12px 22px; font-size:17px; }
   #bgAll { border:0; padding:0; margin:auto; background:#000; color:#fff; width:min(96vw, calc((100vh - 90px) * 16 / 9)); max-width:none; max-height:none; overflow:hidden; border-radius:10px; } #bgAll::backdrop { background:rgba(0,0,0,.92); }
+  #bgAsk { border:1px solid #dfbc6d; border-radius:14px; background:#111; color:#fff; padding:14px; margin:auto; box-sizing:border-box; width:min(96vw, 460px); max-height:94vh; overflow-y:auto; } #bgAsk::backdrop { background:rgba(0,0,0,.85); } #bgAsk h3 { margin:14px 0 4px; text-align:center; font-size:19px; color:#dfbc6d; } #bgAsk .bgtip { text-align:center; margin:0; } #bgAsk .bgallbar button { margin:0; width:auto; min-width:110px; padding:13px 20px; font-size:18px; } @media (max-height:520px) and (orientation:landscape) { #bgAsk { width:min(96vw, 680px); } #bgAsk[open] { display:flex; gap:14px; align-items:center; } #bgAsk .bgmini { flex:0 1 min(58%, calc((94vh - 34px) * 16 / 9)); } #bgAsk .bgaskside { flex:1 1 auto; } }
   #bgLib { border:1px solid #dfbc6d; border-radius:14px; background:#111; color:#fff; padding:14px; margin:auto; box-sizing:border-box; width:min(96vw, 460px); max-height:min(92vh, 620px); } #bgLib[open] { display:flex; flex-direction:column; } #bgLib::backdrop { background:rgba(0,0,0,.85); } #bgLib h3 { margin:0 0 12px; text-align:center; font-size:19px; color:#dfbc6d; }
   .bggrid { overflow-y:auto; } .bgpic { display:flex; gap:14px; align-items:center; padding:12px 4px; border-bottom:1px solid #333; } .bgpic img { display:block; flex:none; width:192px; height:108px; object-fit:cover; border:2px solid #444; border-radius:8px; background:#000; } .bgpic.on img { border-color:#dfbc6d; }
   .bgpic b { display:block; font-size:16px; line-height:1.3; margin:0 0 9px; overflow-wrap:anywhere; } .bgpic button { padding:10px 13px; font-size:15px; } .bgpic.on button { background:#dfbc6d; color:#000; border-color:#dfbc6d; } @media (max-width:360px) { .bgpic img { width:160px; height:90px; } }
@@ -2219,6 +2220,7 @@
 </head>
 <body class="no-device-selected">
 <dialog id="missingBox" aria-labelledby="missingText"><p id="missingText"></p><button type="button" id="missingAdd"></button><button type="button" id="missingNone"></button></dialog>
+<dialog id="bgAsk" aria-labelledby="bgAskText"><div class="bgmini" role="img"></div><div class="bgaskside"><h3 id="bgAskText">Confirm this image?</h3><p class="bgtip"></p><div class="bgallbar"><button type="button" class="orangebtn" id="bgAskYes">Yes</button><button type="button" id="bgAskNo">No</button></div></div></dialog>
 <button type="button" id="backToPicture" class="hidden">Back to the picture</button>
   <!-- STAGE -->
   <div id="stage">
@@ -4311,6 +4313,7 @@ Press the space bar. Your script begins.</textarea>
     if (id !== 'story' || prev !== id) ytLayerReset('layerStory');
     if (prev === 'quote' && id !== 'quote' && quoteTrying) { quoteTrying = ''; applyQuote(); } /* a preview is only a look */
     if (id === 'quote') fitTeaching('Q');
+    if (id === 'story') fitStory();
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
   }
   function nextImage() {
@@ -4711,6 +4714,8 @@ Press the space bar. Your script begins.</textarea>
     if (el.style.backgroundSize !== size) el.style.backgroundSize = size;
     if (el.style.backgroundPosition !== pos) el.style.backgroundPosition = pos;
     if (el.style.backgroundRepeat !== 'no-repeat') el.style.backgroundRepeat = 'no-repeat';
+    var page = /^layer(T[123Q]|Story)$/.exec(el.parentNode && el.parentNode.id || '');
+    if (page && typeof teach !== 'undefined' && teach) { if (page[1] === 'Story') fitStory(); else fitTeaching(page[1].slice(1)); }
     if (el.id === 'bgHealees') { /* the lit crystals and the twinkles share the picture's own size and place */
       document.querySelectorAll('.crystals').forEach(function (c) { c.style.backgroundSize = size; c.style.backgroundPosition = pos; });
       document.querySelector('.healee-glow').style.cssText = 'inset:auto;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
@@ -4729,6 +4734,24 @@ Press the space bar. Your script begins.</textarea>
         c.style.padding = (r.height * 0.10) + 'px ' + (r.width * 0.04) + 'px ' + (r.height * 0.04) + 'px';
       }
     }
+  }
+  /* the part of a page where a gold frame may be: inside its background picture, with some of the picture left on all four sides */
+  function frameRoom(el, W, H) {
+    var r = isOwnBg(el) ? ownBox(W, H) : lakeRect(W, H), l = Math.max(0, r.left), t = Math.max(0, r.top), right = Math.min(W, r.left + r.width), b = Math.min(H, r.top + r.height);
+    var m = W / H <= 0.75 ? Math.max(10, (b - t) * 0.05) : (b - t) * 0.034;
+    return { m: m, l: l + m, t: t + m, r: right - m, b: b - m };
+  }
+  /* the story video keeps its usual size and place where that fits; otherwise it is made smaller, in the middle of the picture */
+  function fitStory() {
+    var st = document.getElementById('stage'), layer = document.getElementById('layerStory'), yt = layer.querySelector('.teachyt'), frame = yt.querySelector('.ytframe');
+    if (!st || !st.clientWidth || !window.storyYtId) return;
+    yt.style.cssText = 'display:flex'; frame.style.width = ''; frame.style.boxSizing = '';
+    var W = st.clientWidth, H = st.clientHeight, q = frameRoom(layer.querySelector('.scenebg'), W, H), w = frame.offsetWidth, h = frame.offsetHeight, x = yt.offsetLeft + frame.offsetLeft, y = yt.offsetTop + frame.offsetTop;
+    if (!w || (x - 7 >= q.l && y - 7 >= q.t && x + w + 7 <= q.r && y + h + 7 <= q.b)) return;
+    var bar = document.getElementById('miniBar'), low = bar && st.contains(bar) && bar.offsetHeight ? Math.min(q.b, bar.offsetTop - 10) : q.b, p = parseFloat(getComputedStyle(frame).paddingLeft) + 3;
+    w = Math.min(w, q.r - q.l - 14, (low - q.t - 14 - 2 * p) * 16 / 9 + 2 * p); h = (w - 2 * p) * 9 / 16 + 2 * p;
+    yt.style.cssText = 'display:flex;justify-content:flex-start;padding:0;inset:auto;left:0;width:100%;top:' + (q.t + low - h) / 2 + 'px';
+    frame.style.boxSizing = 'border-box'; frame.style.width = w + 'px';
   }
   function fitAllSceneBgs() {
     document.querySelectorAll('.scenebg').forEach(fitSceneBg);
@@ -4757,7 +4780,7 @@ Press the space bar. Your script begins.</textarea>
   });
   function refitStagePictures() {
     fitAllSceneBgs();
-    if (typeof teach !== 'undefined' && teach) { [1, 2, 3].forEach(fitTeaching); fitTeaching('Q'); layQuote(document.getElementById('quoteMini')); }
+    if (typeof teach !== 'undefined' && teach) { [1, 2, 3].forEach(fitTeaching); fitTeaching('Q'); fitStory(); layQuote(document.getElementById('quoteMini')); }
     if (typeof applyLogo === 'function') applyLogo();
   }
   window.addEventListener('resize', function () { requestAnimationFrame(refitStagePictures); });
@@ -5065,7 +5088,7 @@ Press the space bar. Your script begins.</textarea>
           (key === 'healees' ? '<div class="bgchips" role="group" aria-label="Show on the image">' + MINI.map(function (m) { return '<button type="button" class="chip" data-behind="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' : '') +
           '</div><div class="bgright"><h3>' + t[3] + '</h3><p class="bgtip">' + t[4] + '</p><p class="bgsay loadedname" role="status"></p>' +
           '<div class="bgcut" style="display:none"><div class="bgwhole"></div><label>The dark part is cut off. Slide to choose what stays.<input type="range" min="0" max="100" value="50"></label></div><div class="bgbtns">' +
-          '<button type="button" class="orangebtn" data-do="use">Use this image</button><button type="button" data-do="cancel">Cancel</button>' +
+          '<button type="button" class="orangebtn" data-do="use">Yes</button><button type="button" data-do="cancel">No</button>' +
           '<button type="button" class="uploadimage" data-do="pick">' + t[5] + '</button><button type="button" data-do="lib">Choose an image from library</button><button type="button" data-do="see">Preview</button><button type="button" data-do="back">Original image</button></div>' +
           (key === 'healees' ? '' : '<label class="bgwords"><input type="checkbox"> <span>Show the program\u2019s words</span></label>') + '</div>';
         c.addEventListener('click', function (e) {
@@ -5090,7 +5113,7 @@ Press the space bar. Your script begins.</textarea>
         host.appendChild(c);
       }
       var mb = p ? p.blob.size / 1048576 : 0;
-      var text = c._note || (p ? 'Your new image. Not used yet.' + (mb > GIF_SAFE ? ' It is large (' + Math.round(mb) + ' MB), so older phones may show it slowly.' : p.w < 1280 ? ' It is small, so it may look soft.' : '') : own ? '\u2713 Your image: ' + (bgNames[key] || 'in use') : 'The original image');
+      var text = c._note || (p ? 'Confirm this image?' + (mb > GIF_SAFE ? ' It is large (' + Math.round(mb) + ' MB), so older phones may show it slowly.' : p.w < 1280 ? ' It is small, so it may look soft.' : '') : own ? '\u2713 Your image: ' + (bgNames[key] || 'in use') : 'The original image');
       var say = c.querySelector('.bgsay');
       if (say.textContent !== text) say.textContent = text;
       say.classList.toggle('new', !!p || !!c._note);
@@ -5114,6 +5137,27 @@ Press the space bar. Your script begins.</textarea>
       c._note = ''; bgDraft[key] = p; drawBgShop();
     });
   }
+  /* an image still waiting for its Yes or No: asked when the preview closes, and before the host goes on with a player button or closes the bar (Dane, 2026-12-28) */
+  function askBgs(then) {
+    var d = document.getElementById('bgAsk'), t = BGS.filter(function (b) { return bgDraft[b[0]]; })[0];
+    if (!t) { if (then) then(); return; }
+    function done(yes) {
+      var key = t[0];
+      if (yes) useBg(key, bgDraft[key]); else URL.revokeObjectURL(bgDraft[key].url);
+      delete bgDraft[key]; d.close(); drawBgShop(); askBgs(then);
+    }
+    d.querySelector('.bgtip').textContent = t[3] + ' page: ' + bgDraft[t[0]].name;
+    document.getElementById('bgAskYes').onclick = function () { done(true); };
+    document.getElementById('bgAskNo').onclick = function () { done(false); };
+    if (!d.open) d.showModal();
+    d.querySelector('.bgmini').setAttribute('aria-label', 'How the ' + t[3] + ' page looks'); drawMini(d.querySelector('.bgmini'), t[0] === 'healees' ? bgBehind : t[0]);
+  }
+  document.getElementById('bgAsk').addEventListener('keydown', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#miniBar button, #btnBackgrounds');
+    if (!b || e.defaultPrevented || !BGS.some(function (t) { return bgDraft[t[0]]; })) return;
+    e.preventDefault(); e.stopPropagation(); askBgs(function () { b.click(); });
+  }, true);
   /* three image libraries, one for each page: pictures/library.json beside the program holds
      { "opening": [...], "healees": [...], "closing": [...] }, each a list of { name, file, thumb }. "look": "openhearts" gives a closing image its own line */
   var picLibrary = {}, picsAsked = 0, PICS = (/^https?:$/.test(location.protocol) ? '' : 'https://dane-alt.github.io/open-hearts-report/') + 'pictures/';
@@ -5157,6 +5201,7 @@ Press the space bar. Your script begins.</textarea>
     document.getElementById('bgAllBack').addEventListener('click', function () { show(at - 1); });
     document.getElementById('bgAllNext').addEventListener('click', function () { show(at + 1); });
     document.getElementById('bgAllClose').addEventListener('click', function () { if (d.close) d.close(); else d.removeAttribute('open'); });
+    d.addEventListener('close', function () { askBgs(); });
     d.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
   })();
   document.getElementById('fileBgShop').addEventListener('change', function () {
@@ -6458,11 +6503,14 @@ Press the space bar. Your script begins.</textarea>
     }
     var fp = parseFloat(getComputedStyle(frame).paddingLeft) + 10; /* frame and its gold edge */
     var room = t.type === 'quote' && !portrait ? W * 0.8 : W * 0.96; /* a quote leaves room for the sky around it */
+    var back = layer.querySelector('.scenebg'), q = t.type === 'quote' && !isOwnBg(back) ? null : frameRoom(back, W, H); /* the night sky fills the whole page */
+    if (q) { room = Math.min(room, q.r - q.l); pad = Math.max(pad, q.t); low = Math.max(low, H - q.b); }
+    var above = q && portrait && words ? q.t - q.m - tx.offsetHeight - 10 : 0; /* on an upright screen the words stand just above the picture, so the slide keeps its size */
+    if (above >= 6) words = 0; else above = 0;
     var w = Math.max(40, Math.min(room - 2 * fp, (H - pad - low - words - 2 * fp) * a)), h = w / a;
-    var total = words + h + 2 * fp, lake = lakeRect(W, H);
-    var mid = portrait && t.type !== 'quote' ? lake.top + lake.height / 2 : (pad + H - low) / 2;
-    var top = Math.max(portrait && t.type !== 'quote' ? Math.min(lake.top + 12, H - low - total) : pad, Math.min(mid - total / 2, H - low - total));
-    tx.style.top = top + 'px';
+    var total = words + h + 2 * fp, mid = (pad + H - low) / 2;
+    var top = Math.max(pad, Math.min(mid - total / 2, H - low - total));
+    tx.style.top = (above || top) + 'px';
     if (t.type === 'yt') {
       yt.style.cssText = 'display:flex;justify-content:flex-start;padding:0;inset:auto;left:0;width:100%;top:' + (top + words + 7) + 'px';
       frame.style.width = (w + 2 * (fp - 7)) + 'px'; frame.style.boxSizing = 'border-box';
@@ -6678,6 +6726,7 @@ Press the space bar. Your script begins.</textarea>
       playBtn.style.display = 'block';
       note.style.display = CAN_EMBED ? 'none' : 'block';
       playBtn.onclick = function () { ytLayerStart('layerStory', window.storyYtId); };
+      fitStory();
     }
     applyQuote();
     if (typeof updateSeqButtons === 'function') updateSeqButtons();
@@ -6836,6 +6885,7 @@ Press the space bar. Your script begins.</textarea>
   document.addEventListener('keydown', function (e) {
     var t = e.target;
     if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable) return;
+    if (/^(Space|Arrow(Left|Right)|Page(Up|Down))$/.test(e.code) && !(window.__scriptOpen && window.__scriptOpen()) && BGS.some(function (b) { return bgDraft[b[0]]; })) { e.preventDefault(); askBgs(); return; }
     if (e.code === 'Space') { if (window.__scriptOpen && window.__scriptOpen()) return; /* 6: the script has the space bar */ e.preventDefault(); spaceDown = true; togglePlayStop(); }
     else if (e.key === 'f' || e.key === 'F') fadeOut();
     else if (e.key === 'n' || e.key === 'N') goNext();
