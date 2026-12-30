@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-30T20:03Z">
+<meta name="program-version" content="2026-12-30T23:02Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2216,8 +2216,18 @@
   .partbox { margin-top:10px; padding:14px 16px 16px; border:1px solid #333; border-radius:14px; } .partbox > .infovideo { margin-top:0; }
   .partbox ul { padding-left:1.25em; margin:10px 0; font-size:17px; } .partbox > ul li { margin:0 0 8px; line-height:1.45; }
   #teachPicker > .infovideo, #storiesPicker > .infovideo, #quotePicker > .infovideo, #bgShop > .infovideo { margin-top:0; }
-  .tut { text-align:center; } .tutbox { margin-top:10px; text-align:left; } .tut .infovideo { margin:0; } .tut.attop { margin:0 0 18px; }
-  .tutbtn, .tutbtn:hover { width:auto; min-width:0; margin:0; padding:7px 16px; border:1px solid #dfbc6d; border-radius:999px; background:#dfbc6d; color:#1c150e; font-size:16px; font-weight:700; line-height:1.2; cursor:pointer; } .tutbtn span { display:inline-block; min-width:.7em; } .tutbtn:focus-visible { outline:3px solid #fff; }
+  /* Every feature's tutorial (Dane, 2026-12-30): "Tutorial" with its own minus sits on the feature's own bar, at the left, and the video joins the bar right below, at full
+     size. The top 118 of the film's 1080 lines (its dark title strip) stay hidden behind the bar */
+  .bartop { display:grid; grid-template-columns:minmax(0,1fr); } .bartop > * { grid-area:1/1; }
+  .tutswitch, .tutswitch:hover { align-self:center; justify-self:start; position:relative; z-index:1; width:auto; min-width:0; height:40px; margin:0 0 0 12px; padding:0 14px; border:2px solid #1c150e; border-radius:20px; background:#dfbc6d; color:#000; font-size:17px; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; }
+  .tutswitch span { display:inline-block; min-width:.7em; margin-left:4px; font-size:1.25em; font-weight:400; line-height:.8; } .tutswitch:focus-visible { outline:3px solid #fff; } .tutswitch[hidden] { display:none; }
+  .bartop:has(.tutswitch:not([hidden])) > .goldbar { padding-left:142px; padding-right:142px; } .bartop:has(.tutswitch[aria-expanded=true]:not([hidden])) > .goldbar { border-radius:12px 12px 0 0; }
+  .lessonbox .infovideo { margin:0; } .lessonbox .infoframe { max-width:none; aspect-ratio:1920/962; border-radius:0 0 12px 12px; }
+  .lessonbox .infoframe video, .lessonbox .infoframe img { inset:auto 0 0 0; height:auto; aspect-ratio:16/9; } .lessonbox .infoplay { border-radius:0 0 12px 12px; }
+  @media (max-width:760px) { .tutswitch, .tutswitch:hover { margin-left:8px; padding:0 9px; font-size:15px; } .bartop:has(.tutswitch:not([hidden])) > .goldbar { padding-left:106px; padding-right:36px; } }
+  .scriptkind { display:flex; gap:8px; margin:0 0 14px; } .scriptkind button { flex:1 1 0; min-width:0; min-height:46px; margin:0; padding:8px 6px; font-size:min(18px, 4.3vw); border-radius:10px; background:#111; color:#fff; border:1px solid #777; } .scriptkind button[aria-pressed="true"] { background:#dfbc6d; color:#1c150e; border-color:#dfbc6d; font-weight:800; }
+  .readymade, .readymade:hover { display:block; width:auto; min-width:0; margin:8px 0 0 auto; padding:4px 2px; border:0; background:none; color:#dfbc6d; font-size:16px; text-decoration:underline; cursor:pointer; } .readymade[hidden] { display:none; }
+  #hostScriptView.wheel { box-shadow:0 0 0 2px #dfbc6d; } #hostScriptView { cursor:pointer; user-select:none; -webkit-user-select:none; }
   .myscript { display:block; font-size:18px; line-height:1.4; } .myscript textarea { display:block; width:100%; box-sizing:border-box; margin-top:8px; padding:12px 14px; background:#e6e6e6; color:#111; font-size:17px; line-height:1.45; border-radius:10px; resize:vertical; }
   .scriptswitch { position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; padding:14px 16px; border:1px solid #555; border-radius:12px; background:#1c1c1c; font-size:19px; font-weight:700; line-height:1.3; cursor:pointer; }
   .scriptswitch input { position:absolute; opacity:0; width:1px; height:1px; margin:0; } .scriptswitch .knob { flex:0 0 auto; position:relative; width:84px; height:38px; border-radius:19px; background:#4a4a4a; color:#fff; font-size:16px; line-height:38px; } .scriptswitch .knob::before { content:"Off"; position:absolute; right:14px; } .scriptswitch .knob::after { content:""; position:absolute; top:4px; left:4px; width:30px; height:30px; border-radius:50%; background:#fff; transition:left .15s; }
@@ -2333,7 +2343,7 @@
   <div id="hostScriptStrip" class="hidden">
     <div class="strip-instructions">Share only the picture in Zoom. <b>Space bar</b> or <b>Enter</b> = next line.</div>
     <div id="hostScriptView" tabindex="0"></div>
-    <div id="scriptKeys">Space bar: next line. Up arrow: back a line.<button type="button" id="btnChangeWords">Change the words</button></div>
+    <div id="scriptKeys"><b>Next line:</b> space bar or &darr;. <b>Back:</b> &uarr;. <b>Mouse wheel:</b> click the script first.<button type="button" id="btnChangeWords">Change the words</button></div>
     <input type="file" id="scriptUploadFile" accept=".txt,.md,text/plain" style="display:none">
     <div id="stripMiniBarSlot"></div>
   </div>
@@ -2713,11 +2723,12 @@
     </div>
 
     <div class="optional-part">
-      <button type="button" class="goldbar" id="btnScript" aria-expanded="false" aria-controls="scriptPart"><span class="bar-words">Add a scrolling script</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <button type="button" class="goldbar" id="btnScript" aria-expanded="false" aria-controls="scriptPart" data-video="Add a scrolling script"><span class="bar-words">Add a scrolling script</span><span class="toggle-sign" aria-hidden="true">+</span></button>
       <!-- Dane, 2026-12-30: as easy and simple as possible. The video, one box, one switch, one line. The box has no id on purpose, so a saved setup stays as it was. -->
       <div id="scriptPart" class="partbox" style="display:none">
-        <div class="tut attop"><button type="button" class="tutbtn" aria-expanded="false" data-video="Add a scrolling script">Tutorial <span aria-hidden="true">+</span></button><div class="tutbox" style="display:none"></div></div>
-        <label class="myscript"><b>Your script.</b> Change any words, or paste your own. It saves itself.<textarea rows="9" autocomplete="off" spellcheck="true"></textarea></label>
+        <div class="scriptkind" role="group" aria-label="Your script"><button type="button" data-kind="words" aria-pressed="true">Word for word</button><button type="button" data-kind="points" aria-pressed="false">Key points</button></div>
+        <label class="myscript"><b>Your script.</b> Change any words, or paste your own. Both save themselves.<textarea rows="9" autocomplete="off" spellcheck="true"></textarea></label>
+        <button type="button" class="readymade" hidden></button>
         <label class="scriptswitch forComputer"><span>Show my script under the picture</span><input type="checkbox" role="switch" autocomplete="off"><span class="knob" aria-hidden="true"></span></label>
         <p class="scriptline forComputer first" role="status"></p>
         <p class="scriptline forComputer">In Zoom, share only the picture. Then your guests don&rsquo;t see your script.</p>
@@ -3815,7 +3826,7 @@ Press the space bar. Your script begins.</textarea>
   optionalBar('btnTeach', 'teachPicker');
   optionalBar('btnMusic', 'musicPart');
   optionalBar('btnMeditation', 'meditationPart');
-  optionalBar('btnScript', 'scriptPart', function () { window.__simpleScript(); window.__openLesson('scriptPart'); });
+  optionalBar('btnScript', 'scriptPart', function () { window.__simpleScript(); });
   optionalBar('btnDual', 'dualPart');
   optionalBar('btnTutorials', 'tutorialsBox', function () { window.__listTutorials(); });
   document.getElementById('btnToMusic').addEventListener('click', function () { document.getElementById('musicSection').scrollIntoView({ behavior: 'smooth' }); });
@@ -4516,7 +4527,7 @@ Press the space bar. Your script begins.</textarea>
     showScene('opening');
     renderList();
   }
-  document.getElementById('miniReset').addEventListener('click', resetShow);
+  document.getElementById('miniReset').addEventListener('click', function () { resetShow(); if (window.__scriptToTop) window.__scriptToTop(); /* and the script goes back to its first line (Dane, 2026-12-30) */ });
   (function () {
     var box = document.getElementById('missingBox'), text = document.getElementById('missingText'), add = document.getElementById('missingAdd'), none = document.getElementById('missingNone'), back = document.getElementById('backToPicture');
     var ask = { miniNextSeq: { key: 'images', text: 'No images or healees loaded.', add: 'Add images', none: 'OK, none today', to: 'healeesSection' },
@@ -4696,29 +4707,25 @@ Press the space bar. Your script begins.</textarea>
       v.addEventListener('timeupdate', watch); v.addEventListener('seeked', function () { last = v.currentTime; });
       v.addEventListener('play', function () { last = v.currentTime; setTimeout(function () { if (!v.paused && big.classList.contains('atstop')) { big.classList.remove('atstop'); big.classList.add('hidden'); } }, 0); run(); });
     }
-    /* each optional part shows its own tutorial on top, as soon as there is one with its name */
-    document.querySelectorAll('.goldbar[data-video]').forEach(function (btn) {
-      btn.addEventListener('click', function () { setTimeout(function () {
-        var box = document.getElementById(btn.getAttribute('aria-controls')), name = btn.getAttribute('data-video'), old = box.querySelector(':scope > .infovideo'), it = videoFor(name);
-        if (old) tidy(old);
-        if (btn.getAttribute('aria-expanded') === 'true' && it && it.src) build(box, name, it);
-      }, 0); });
-    });
-    /* a tutorial at the top of a part: open the first time, and folded once the host has folded it (Dane, 2026-12-30) */
+    /* Each feature's tutorial (Dane, 2026-12-30): open the first time, and after that as the host left it, open or folded, also after a reload.
+       "Tutorial" and its minus sit on the feature's own bar while the feature is open; the bar's own minus closes the feature. */
     function folded() { try { return JSON.parse(localStorage.getItem('ohp_folded_lessons') || '[]'); } catch (e) { return []; } }
-    function setLesson(btn, on) {
-      var box = btn.nextElementSibling, it = videoFor(btn.getAttribute('data-video'));
-      [].forEach.call(box.querySelectorAll('.infovideo'), tidy);
-      box.style.display = on ? '' : 'none'; btn.setAttribute('aria-expanded', on); btn.lastElementChild.textContent = on ? '\u2212' : '+';
-      if (on && it && it.src) build(box, btn.getAttribute('data-video'), it);
-    }
-    window.__openLesson = function (part) { var b = document.getElementById(part).querySelector('.attop .tutbtn'); if (b.getAttribute('aria-expanded') !== 'true' && folded().indexOf(b.getAttribute('data-video')) < 0) setLesson(b, true); };
-    document.querySelectorAll('.attop .tutbtn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var on = btn.getAttribute('aria-expanded') !== 'true', name = btn.getAttribute('data-video'), list = folded().filter(function (n) { return n !== name; });
+    document.querySelectorAll('.goldbar[data-video]').forEach(function (bar) {
+      var name = bar.getAttribute('data-video'), top = document.createElement('div'), sw = document.createElement('button'), box = document.createElement('div'), was = false;
+      top.className = 'bartop'; bar.parentNode.insertBefore(top, bar); top.appendChild(bar); top.appendChild(sw); top.parentNode.insertBefore(box, top.nextSibling);
+      sw.type = 'button'; sw.className = 'tutswitch'; sw.hidden = true; sw.innerHTML = 'Tutorial<span aria-hidden="true">+</span>'; box.className = 'lessonbox';
+      function show(on) {
+        var it = videoFor(name), open = bar.getAttribute('aria-expanded') === 'true' && !!(it && it.src); on = on && open;
+        [].forEach.call(box.querySelectorAll('.infovideo'), tidy);
+        sw.hidden = !open; sw.setAttribute('aria-expanded', on); sw.lastChild.textContent = on ? '\u2212' : '+';
+        if (on) build(box, name, it);
+      }
+      sw.addEventListener('click', function () {
+        var on = sw.getAttribute('aria-expanded') !== 'true', list = folded().filter(function (n) { return n !== name; });
         if (!on) list.push(name); try { localStorage.setItem('ohp_folded_lessons', JSON.stringify(list)); } catch (e) {}
-        setLesson(btn, on);
+        show(on);
       });
+      new MutationObserver(function () { var now = bar.getAttribute('aria-expanded') === 'true'; if (now !== was) { was = now; show(now && folded().indexOf(name) < 0); } }).observe(bar, { attributes: true, attributeFilter: ['aria-expanded'] });
     });
     /* the list of all tutorials: every one there is for the devices chosen in Step 1 */
     window.__listTutorials = function () {
@@ -6506,6 +6513,7 @@ Press the space bar. Your script begins.</textarea>
     window.addEventListener('resize', function () { if (!strip.classList.contains('hidden') && view.clientWidth !== scriptWide) renderScript(); });
     window.__scriptOpen = function () { return !strip.classList.contains('hidden') && !(document.fullscreenElement || document.webkitFullscreenElement); };
     window.__renderHostScript = function () { renderScript(); };
+    window.__scriptToTop = function () { scriptIdx = 0; renderScript(); };
     function renderScript() {
       /* 6: a long line is shown as rows that fit the box, so the bold row is always readable in full */
       var at = scriptRows[scriptIdx];
@@ -6664,21 +6672,46 @@ Press the space bar. Your script begins.</textarea>
        It is a second view of the script in the checklist, so both always hold the same words. */
     (function () {
       var part = document.getElementById('scriptPart'), box = part.querySelector('textarea'), sw = part.querySelector('.scriptswitch input'), line = part.querySelector('.scriptline.first');
+      var POINTS = ['Thank the healers for being here', 'Share some love for the healees', 'Take a moment to feel grateful', 'Invite people to share at the end'].map(function (t) { return '\u2022 ' + t; }).join('\n');
+      /* two scripts, word for word and key points. Both keep the host's own words, and the ready-made words are always one press away, and back */
+      var kinds = [].slice.call(part.querySelectorAll('.scriptkind button')), again = part.querySelector('.readymade'), two = {}, held = null;
+      try { two = JSON.parse(localStorage.getItem('ohp_two_scripts') || '{}') || {}; } catch (e) {}
+      function keep() { try { localStorage.setItem('ohp_two_scripts', JSON.stringify(two)); } catch (e) {} }
+      function kind() { return !useDefaultEl.checked && two.kind === 'points' ? 'points' : 'words'; }
+      function readyOf(k) { return k === 'points' ? POINTS : scriptEl.value.trim(); }
       function words() { return [ownScriptEl.value.trim(), useDefaultEl.checked ? scriptEl.value.trim() : ''].filter(Boolean).join('\n\n'); }
       function tell(el) { ['input', 'change'].forEach(function (n) { el.dispatchEvent(new Event(n, { bubbles: true })); }); }
-      function show() { if (document.activeElement !== box && box.value !== words()) box.value = words(); }
+      function show() {
+        var k = kind(), mine = words() !== readyOf(k), what = k === 'points' ? 'points' : 'words'; if (document.activeElement !== box && box.value !== words()) box.value = words();
+        kinds.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kind') === k); });
+        again.hidden = !mine && !two['last_' + k]; again.textContent = mine ? 'Use the ready-made ' + what : 'Bring back my ' + what;
+      }
+      function use(t, k) { /* t is what scrolls now, in script k */
+        t = t.trim(); var ready = !t || t === readyOf(k), def = ready && k === 'words'; if (two.kind !== k) { two.kind = k; keep(); }
+        ownScriptEl.value = def ? '' : ready ? POINTS : t; tell(ownScriptEl);
+        if (useDefaultEl.checked !== def) { useDefaultEl.checked = def; tell(useDefaultEl); }
+        show();
+      }
       window.__simpleScript = function () {
         var on = window.__scrollerMode === 'scroller', narrow = window.innerWidth <= 760; show(); sw.checked = on;
         line.textContent = on && narrow ? 'Make this window wider to see your script.' : 'Press the space bar for the next line.';
       };
-      box.addEventListener('input', function () {
-        var t = box.value.trim(), ready = !t || t === scriptEl.value.trim();
-        ownScriptEl.value = ready ? '' : box.value; tell(ownScriptEl);
-        if (useDefaultEl.checked !== ready) { useDefaultEl.checked = ready; tell(useDefaultEl); }
+      kinds.forEach(function (b) { b.addEventListener('click', function () {
+        var from = kind(), to = b.getAttribute('data-kind'); if (from === to) return;
+        two[from] = words() === readyOf(from) ? '' : words(); keep(); use(two[to] || '', to); box.value = words(); box.scrollTop = 0;
+        if (addChecklistEl.checked) { addChecklistEl.checked = false; tell(addChecklistEl); } /* what is in the box is what scrolls */
+        window.__scriptToTop();
+      }); });
+      again.addEventListener('click', function () {
+        var k = kind(), now = words(), mine = now !== readyOf(k), t = mine ? '' : two['last_' + k]; if (mine) two['last_' + k] = now;
+        use(t, k); keep(); box.value = words(); show(); window.__scriptToTop();
       });
+      box.addEventListener('focus', function () { held = words(); });
+      box.addEventListener('input', function () { use(box.value, kind()); });
+      box.addEventListener('blur', function () { var k = kind(); if (held && held !== readyOf(k) && words() === readyOf(k)) { two['last_' + k] = held; keep(); } held = null; }); /* emptied by mistake? it can come back */
       box.addEventListener('blur', function () { setTimeout(show, 0); });
       /* a whole script pasted over the untouched ready-made one takes its place (Ctrl+Z brings it back) */
-      box.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (box.value.trim() === scriptEl.value.trim() && (t.length > 120 || /\n.*\n/.test(t.trim()))) box.select(); });
+      box.addEventListener('paste', function (e) { var t = e.clipboardData ? e.clipboardData.getData('text') : ''; if (box.value.trim() === readyOf(kind()) && (t.length > 120 || /\n.*\n/.test(t.trim()))) box.select(); });
       sw.addEventListener('change', function () {
         var first = null; try { first = localStorage.getItem('ohp_scroller_mode'); } catch (e) {}
         /* the first time ever: it starts with the first words in the box. A host who used the script before keeps the checklist on top */
@@ -6688,7 +6721,7 @@ Press the space bar. Your script begins.</textarea>
       });
       [ownScriptEl, useDefaultEl, scriptEl].forEach(function (el) { el.addEventListener('input', show); el.addEventListener('change', show); });
       document.getElementById('btnChangeWords').addEventListener('click', function () {
-        showMoreInfo(); if (part.style.display === 'none') document.getElementById('btnScript').click();
+        setWheel(false); showMoreInfo(); if (part.style.display === 'none') document.getElementById('btnScript').click();
         part.querySelector('.myscript').scrollIntoView({ block: 'center' }); box.focus({ preventScroll: true }); box.setSelectionRange(0, 0); box.scrollTop = 0;
       });
       window.__simpleScript();
@@ -6705,6 +6738,28 @@ Press the space bar. Your script begins.</textarea>
     });
     scriptEl.addEventListener('input', renderScript);
     checklistEl.addEventListener('input', renderScript);
+    /* The mouse wheel moves the script once the mouse has clicked in it, one line a notch, and the page stays still while the mouse is over the
+       hosting area. A click anywhere but the script and the controls gives the wheel back to the page (Dane, 2026-12-30) */
+    var wheelOn = false, wheelSum = 0, wheelAt = 0, wheelStep = 0, wheelMoved = false, wheelEnd = 0;
+    function setWheel(on) { wheelOn = on; wheelSum = 0; view.classList.toggle('wheel', on); }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || !e.target.closest) return;
+      if (e.target.closest('#hostScriptView')) setWheel(window.__scriptOpen());
+      else if (wheelOn && !e.target.closest('#belowStageControls, #hostScriptStrip')) setWheel(false);
+    }, true);
+    function wheelLine(up) { wheelStep = Date.now(); wheelSum = 0; wheelMoved = true; if (up) backScript(); else advanceScript(); }
+    document.addEventListener('wheel', function (e) {
+      if (!wheelOn || e.ctrlKey || !window.__scriptOpen() || !e.target.closest || !e.target.closest('#stage, #belowStageControls, #hostScriptStrip')) return;
+      e.preventDefault();
+      var now = Date.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 100 : 1), w = Math.abs(e.wheelDeltaY || 0);
+      if (!d) return;
+      if (now - wheelAt > 250 || d * wheelSum < 0) { wheelSum = 0; wheelMoved = false; }
+      wheelAt = now; wheelSum += d; clearTimeout(wheelEnd);
+      /* a mouse notch is one line. A touchpad sends many small moves and glides on: one line for every 90, not too fast to read, and a short swipe is one line */
+      if (w >= 120 && w % 120 === 0 && Math.abs(w - 3 * Math.abs(e.deltaY)) > 1) { if (now - wheelStep >= 40) wheelLine(d < 0); return; }
+      if (Math.abs(wheelSum) >= 90) { if (now - wheelStep >= 140) wheelLine(d < 0); return; }
+      if (!wheelMoved) wheelEnd = setTimeout(function () { if (wheelOn && !wheelMoved && Math.abs(wheelSum) >= 3) wheelLine(wheelSum < 0); }, 160);
+    }, { passive: false });
     /* Arrow keys scroll the script while it is showing */
     /* after a mouse press on a hosting button or slider, the keyboard goes back to the script */
     var hostArea = '#stage, #belowStageControls, #hostScriptStrip', byMouse = false;
