@@ -2240,6 +2240,12 @@
   .infosay { margin:6px 0 0 !important; text-align:center; font-size:16px; color:inherit; } .infosay:empty { display:none; }
   .quick-item:not(.optional-item) .infosay { color:#dfbc6d; }
   @media print { .infovideo { display:none; } }
+  /* Welcome to the admin section (Dane, 2026-12-29) */
+  .admin-welcome { margin:0 0 18px; }
+  #adminSetupSection:not(.hidden) { display:flow-root; }
+  #adminWelcome { margin-top:84px; }
+  .admin-welcome > .learn-sub-body { padding:14px 18px 18px !important; }
+  .admin-welcome video { display:block; width:100%; height:auto; aspect-ratio:16/9; max-width:760px; background:#000; border-radius:12px; margin:14px auto 4px; }
 </style>
 </head>
 <body class="no-device-selected">
@@ -2854,6 +2860,23 @@
   <button type="button" class="quietbtn" id="btnAdminSetupToggle" aria-expanded="false" style="font-size:20px; padding:20px 18px;"><span>Administrators: set this program up for your group</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="adminSetupSection" class="collapsewrap hidden">
     <button type="button" class="closex" id="adminSetupClose" aria-label="Close" style="top:34px;">&times;</button>
+  <details class="learn-sub post-session-dropdown admin-welcome" id="adminWelcome" open><summary class="goldbar">Welcome to the admin section</summary><div class="learn-sub-body">
+    <h3>License and intention to use this program</h3>
+    <ul><li>It is free to use, free of charge.</li><li>It is free to modify.</li></ul>
+    <h3>About Dane E. Rose</h3>
+    <p>Chairman of the Board, Happiness Data, and creator of this program. Watch a brief video here.</p>
+    <video id="adminWelcomeVideo" controls playsinline preload="none" poster="videos/welcome-from-dane.jpg" src="videos/welcome-from-dane.mp4" aria-label="Dane E. Rose: Creating the Coherent Healing Program"></video>
+  </div></details>
+  <details class="learn-sub post-session-dropdown admin-welcome" id="adminTutorialIntro"><summary class="goldbar">Tutorial: adapt this program to your group</summary><div class="learn-sub-body adminguide">
+    <ol>
+      <li><b>Logo:</b> <a href="#adminLogoRow" id="linkTutorialLogo">upload your own round logo</a>, or hide it.</li>
+      <li><b>Pictures and opening words:</b> <a href="#backgroundPanel">replace them under Background Images</a>. Press Preview to see each one.</li>
+      <li><b>Healees and music:</b> under <b>Admin configuration</b>, set how many of each to show.</li>
+      <li><b>Reports, script and checklist:</b> in the same place, enter your group&rsquo;s email, script and checklist.</li>
+      <li><b>Give it to your hosts:</b> send them your setup file: <b>Done hosting? &rarr; Send my setup to a new host</b>.</li>
+      <li><b>Your own link:</b> follow <b>How to host this on GitHub</b>, at the end of this section.</li>
+    </ol>
+  </div></details>
   <div class="bottombox adminguide" id="adminGuide">
     <h3>Administrator guide</h3>
     <p><b>You should never need to ask Dane a single question.</b> Everything is here, step by step.</p>
@@ -9244,6 +9267,15 @@ Press the space bar. Your script begins.</textarea>
   window.addEventListener('pageshow', function (e) { if (e.persisted) check(false); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - asked > 600000) check(false); });
   setInterval(function () { if (!document.hidden && Date.now() - asked > 1800000) check(false); }, 60000);
+})();
+</script>
+<script>
+/* The welcome video stops when its bar or the admin section is closed (2026-12-29) */
+(function () {
+  var v = document.getElementById('adminWelcomeVideo'), sec = document.getElementById('adminSetupSection');
+  document.getElementById('adminWelcome').addEventListener('toggle', function () { if (!this.open) v.pause(); });
+  new MutationObserver(function () { if (sec.classList.contains('hidden')) v.pause(); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+  document.getElementById('linkTutorialLogo').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('linkLogoUpload').click(); });
 })();
 </script>
 </body>
