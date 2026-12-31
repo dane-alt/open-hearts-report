@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2026-12-30T23:38Z">
+<meta name="program-version" content="2026-12-31T00:28Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2222,6 +2222,7 @@
   .tutswitch, .tutswitch:hover { align-self:center; justify-self:start; position:relative; z-index:1; width:auto; min-width:0; height:40px; margin:0 0 0 12px; padding:0 14px; border:2px solid #1c150e; border-radius:20px; background:#dfbc6d; color:#000; font-size:17px; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; }
   .tutswitch span { display:inline-block; min-width:.7em; margin-left:4px; font-size:1.25em; font-weight:400; line-height:.8; } .tutswitch:focus-visible { outline:3px solid #fff; } .tutswitch[hidden] { display:none; }
   .bartop:has(.tutswitch:not([hidden])) > .goldbar { padding-left:142px; padding-right:142px; } .bartop:has(.tutswitch[aria-expanded=true]:not([hidden])) > .goldbar { border-radius:12px 12px 0 0; }
+  .bartop > #btnMoreInfo { margin-top:0; } .bartop:has(> #btnMoreInfo) { margin-top:26px; }
   .lessonbox .infovideo { margin:0; } .lessonbox .infoframe { max-width:none; aspect-ratio:1920/962; border-radius:0 0 12px 12px; }
   .lessonbox .infoframe video, .lessonbox .infoframe img { inset:auto 0 0 0; height:auto; aspect-ratio:16/9; } .lessonbox .infoplay { border-radius:0 0 12px 12px; }
   @media (max-width:760px) { .tutswitch, .tutswitch:hover { margin-left:8px; padding:0 9px; font-size:15px; } .bartop:has(.tutswitch:not([hidden])) > .goldbar { padding-left:106px; padding-right:36px; } }
@@ -2429,7 +2430,7 @@
 
 
 
-  <button type="button" class="goldbar mainbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words more-name">Advanced Features and Tutorials</span><span class="bar-note more-note">(for when you have time to explore)</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <button type="button" class="goldbar mainbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox" data-video="Take the tour" data-word="Tour"><span class="bar-words more-name">Advanced Features and Tutorials</span><span class="bar-note more-note">(for when you have time to explore)</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="moreInfoBox" style="display:none">
     <div class="optional-part" id="bgPart">
       <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" data-video="Customize your background" aria-controls="bgShop"><span class="bar-words">Customize your background</span><span class="toggle-sign" aria-hidden="true">+</span></button>
@@ -4553,7 +4554,7 @@ Press the space bar. Your script begins.</textarea>
      src: a short MP4 beside this file (best), or a YouTube link. first: the still picture. words: captions, if any.
      For one kind of device, add it to the name: 'Share screen with Zoom | android' (windows, mac, android, iphone, two). */
   var INFO_VIDEOS = {
-    'Your first session': { src: 'videos/your-first-session-with-stops.mp4', first: 'videos/your-first-session-with-stops.jpg', words: 'videos/your-first-session-with-stops.vtt', stops: [36.29, 63.62, 101.16, 124.62, 158.41, 176.31, 197.35, 223.68, 261.07, 290.11, 347.05] },
+    'Your first session': { src: 'videos/your-first-session-with-tutorials.mp4', first: 'videos/your-first-session-with-tutorials.jpg', words: 'videos/your-first-session-with-tutorials.vtt', stops: [36.29, 63.62, 101.16, 124.62, 158.41, 176.31, 197.35, 223.68, 261.07, 290.11, 347.05] },
     'Broadcast from your laptop, watch on your phone': { src: 'videos/broadcast-from-your-laptop-watch-on-your-phone.mp4', first: 'videos/broadcast-from-your-laptop-watch-on-your-phone.jpg', words: 'videos/broadcast-from-your-laptop-watch-on-your-phone.vtt' },
     'Broadcast from your phone, watch on your laptop': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' },
     'Turn on mic and camera | windows': { src: 'videos/turn-on-mic-and-camera.mp4', first: 'videos/turn-on-mic-and-camera.jpg', words: 'videos/turn-on-mic-and-camera.vtt' },
@@ -4593,7 +4594,11 @@ Press the space bar. Your script begins.</textarea>
     'Pre-record a guided meditation over music': { src: 'videos/record-meditation.mp4', first: 'videos/record-meditation.jpg', words: 'videos/record-meditation.vtt' },
     'Preload a script that scrolls while you host': { src: 'videos/script-options.mp4', first: 'videos/script-options.jpg', words: 'videos/script-options.vtt' },
     'Learn more about hosting from 2 devices': { src: 'videos/dual-hosting.mp4', first: 'videos/dual-hosting.jpg', words: 'videos/dual-hosting.vtt' },
+    'Take the tour': { src: 'videos/take-the-tour.mp4', first: 'videos/take-the-tour.jpg', words: 'videos/take-the-tour.vtt' },
     'Add a scrolling script': { src: 'videos/add-a-scrolling-script-2.mp4', first: 'videos/add-a-scrolling-script-2.jpg', words: 'videos/add-a-scrolling-script-2.vtt' },
+    'Customize your background': { src: 'videos/customize-your-background.mp4', first: 'videos/customize-your-background.jpg', words: 'videos/customize-your-background.vtt' },
+    'Add a story of change': { src: 'videos/add-a-story-of-change.mp4', first: 'videos/add-a-story-of-change.jpg', words: 'videos/add-a-story-of-change.vtt' },
+    'Share an inspiring quote': { src: 'videos/share-an-inspiring-quote.mp4', first: 'videos/share-an-inspiring-quote.jpg', words: 'videos/share-an-inspiring-quote.vtt' },
     'Set up your script': { src: 'videos/set-up-your-script.mp4', first: 'videos/set-up-your-script.jpg', words: 'videos/set-up-your-script.vtt' },
     'Tips for hosting a session': { src: 'videos/tips-for-hosting-a-session.mp4', first: 'videos/tips-for-hosting-a-session.jpg', words: 'videos/tips-for-hosting-a-session.vtt' },
     'Send my setup to a new host': { src: 'videos/send-my-setup-to-a-new-host.mp4', first: 'videos/send-my-setup-to-a-new-host.jpg', words: 'videos/send-my-setup-to-a-new-host.vtt' },
@@ -4713,7 +4718,7 @@ Press the space bar. Your script begins.</textarea>
     document.querySelectorAll('.goldbar[data-video]').forEach(function (bar) {
       var name = bar.getAttribute('data-video'), top = document.createElement('div'), sw = document.createElement('button'), box = document.createElement('div'), was = false;
       top.className = 'bartop'; bar.parentNode.insertBefore(top, bar); top.appendChild(bar); top.appendChild(sw); top.parentNode.insertBefore(box, top.nextSibling);
-      sw.type = 'button'; sw.className = 'tutswitch'; sw.hidden = true; sw.innerHTML = 'Tutorial<span aria-hidden="true">+</span>'; box.className = 'lessonbox';
+      sw.type = 'button'; sw.className = 'tutswitch'; sw.hidden = true; sw.innerHTML = (bar.getAttribute('data-word') || 'Tutorial') + '<span aria-hidden="true">+</span>'; box.className = 'lessonbox';
       function show(on) {
         var it = videoFor(name), open = bar.getAttribute('aria-expanded') === 'true' && !!(it && it.src); on = on && open;
         [].forEach.call(box.querySelectorAll('.infovideo'), tidy);
@@ -6722,7 +6727,7 @@ Press the space bar. Your script begins.</textarea>
       [ownScriptEl, useDefaultEl, scriptEl].forEach(function (el) { el.addEventListener('input', show); el.addEventListener('change', show); });
       document.getElementById('btnChangeWords').addEventListener('click', function () {
         setWheel(false); showMoreInfo(); if (part.style.display === 'none') document.getElementById('btnScript').click();
-        part.querySelector('.myscript').scrollIntoView({ block: 'center' }); box.focus({ preventScroll: true }); box.setSelectionRange(0, 0); box.scrollTop = 0;
+        setTimeout(function () { part.querySelector('.myscript').scrollIntoView({ block: 'center' }); }, 0); box.focus({ preventScroll: true }); box.setSelectionRange(0, 0); box.scrollTop = 0;
       });
       window.__simpleScript();
     })();
