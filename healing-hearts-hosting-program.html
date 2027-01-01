@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2027-01-01T06:31Z">
+<meta name="program-version" content="2027-01-01T07:34Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2064,6 +2064,7 @@
   #sosTab label { flex:0 0 34px; width:34px; display:flex; align-items:center; justify-content:center; margin:0; cursor:pointer; } #sosBox { width:20px; height:20px; margin:0; accent-color:#1c1c1c; cursor:pointer; } #sosBox:focus-visible { outline:3px solid #fff; outline-offset:1px; }
   #sosTab span { flex:1 1 auto; writing-mode:vertical-rl; transform:rotate(180deg); font-size:14px; font-weight:700; line-height:34px; letter-spacing:.3px; text-align:center; }
   body.sos #sosTab { background:#e8590c; } body.sos #hostScriptView { outline:2px solid #ff8a3d; outline-offset:-2px; }
+  @media (max-width:760px) { body.laptop-hosting:not(.phone-hosting) #hostScriptStrip:not(.hidden) { display:block !important; } }
   .scriptrow { display:flex; gap:8px; } .scriptrow #hostScriptView { flex:1 1 auto; min-width:0; }
   .scriptarrows { flex:0 0 56px; display:flex; flex-direction:column; gap:6px; }
   .scriptarrows button, .scriptarrows button:hover { flex:1 1 0; width:100%; min-width:0; min-height:0; margin:0; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid #fff; border-radius:10px; background:#1c1c1c; color:#fff; cursor:pointer; }
@@ -2597,7 +2598,7 @@
     </div>
 
     <div class="optional-part" id="bgPart">
-      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" aria-controls="bgShop"><span class="bar-words">Use your own background image</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" data-video="Use your own background image" aria-controls="bgShop"><span class="bar-words">Use your own background image</span><span class="toggle-sign" aria-hidden="true">+</span></button>
       <div id="bgShop" style="display:none">
         <div class="bghelp">Press an image, and upload your own. A box then lets you put our text over it. Preview it before you host.</div>
         <div class="bgsize"><b>Best size: 1920 × 1080 pixels</b><span>Wide, 16:9. Other shapes zoom in to fill the page, and you see first what is cut off.</span><span>Dots per inch (DPI) make no difference on a screen. Keep a GIF under 10 MB.</span></div>
@@ -2659,7 +2660,7 @@
       <ul><li><b>Echo:</b> turn off the phone&rsquo;s microphone and Zoom audio.</li><li><b>No music:</b> check that the phone shares its sound, at full volume.</li><li><b>Your face shows twice:</b> stop the phone&rsquo;s video.</li></ul></div>
           <div data-how="same"><p>This works with <b>one phone and one computer</b>. Choose one of each.</p></div>
         </div>
-        <details class="learn-sub nextline" data-video="The simplest setup, from start to finish"><summary>The simplest setup, from start to finish</summary></details>
+        <details class="learn-sub nextline" data-how="phone" data-video="The simplest setup, from start to finish"><summary>The simplest setup, from start to finish</summary></details>
         <details class="learn-sub nextline" data-video="Broadcast from your laptop, watch on your phone"><summary>Broadcast from your laptop, watch on your phone</summary></details>
         <details class="learn-sub nextline" data-video="Broadcast from your phone, watch on your laptop"><summary>Broadcast from your phone, watch on your laptop</summary></details>
 
@@ -4641,7 +4642,7 @@ Press the space bar. Your script begins.</textarea>
      src: a short MP4 beside this file (best), or a YouTube link. first: the still picture. words: captions, if any.
      For one kind of device, add it to the name: 'Share screen with Zoom | android' (windows, mac, android, iphone, two). */
   var INFO_VIDEOS = {
-    'Your first session': { src: 'videos/your-first-session-with-tutorials-3.mp4', first: 'videos/your-first-session-with-tutorials-3.jpg', words: 'videos/your-first-session-with-tutorials-3.vtt', stops: [36.29, 63.62, 101.16, 124.62, 158.41, 176.31, 197.35, 223.68, 261.07, 290.11, 347.05] },
+    'Your first session': { src: 'videos/your-first-session-with-tutorials-4.mp4', first: 'videos/your-first-session-with-tutorials-4.jpg', words: 'videos/your-first-session-with-tutorials-4.vtt', stops: [36.29, 63.62, 101.16, 124.62, 158.41, 176.31, 197.35, 223.68, 261.07, 290.11, 347.05] },
     'Broadcast from your laptop, watch on your phone': { src: 'videos/broadcast-from-your-laptop-watch-on-your-phone.mp4', first: 'videos/broadcast-from-your-laptop-watch-on-your-phone.jpg', words: 'videos/broadcast-from-your-laptop-watch-on-your-phone.vtt' },
     'Broadcast from your phone, watch on your laptop': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' },
     'Turn on mic and camera | windows': { src: 'videos/turn-on-mic-and-camera.mp4', first: 'videos/turn-on-mic-and-camera.jpg', words: 'videos/turn-on-mic-and-camera.vtt' },
@@ -4654,9 +4655,6 @@ Press the space bar. Your script begins.</textarea>
     'Set your Zoom background | two': { src: 'videos/zoom-background.mp4', first: 'videos/zoom-background.jpg', words: 'videos/zoom-background.vtt' },
     'Test your sound | windows': { src: 'videos/test-your-sound-2.mp4', first: 'videos/test-your-sound-2.jpg', words: 'videos/test-your-sound-2.vtt' },
     'Test your sound | mac': { src: 'videos/test-your-sound-2.mp4', first: 'videos/test-your-sound-2.jpg', words: 'videos/test-your-sound-2.vtt' },
-    'The simplest setup, from start to finish | windows': { src: 'videos/the-simplest-setup-from-start-to-finish.mp4', first: 'videos/the-simplest-setup-from-start-to-finish.jpg', words: 'videos/the-simplest-setup-from-start-to-finish.vtt' },
-    'The simplest setup, from start to finish | mac': { src: 'videos/the-simplest-setup-from-start-to-finish.mp4', first: 'videos/the-simplest-setup-from-start-to-finish.jpg', words: 'videos/the-simplest-setup-from-start-to-finish.vtt' },
-    'The simplest setup, from start to finish | two': { src: 'videos/the-simplest-setup-from-start-to-finish.mp4', first: 'videos/the-simplest-setup-from-start-to-finish.jpg', words: 'videos/the-simplest-setup-from-start-to-finish.vtt' },
     'Share screen with Zoom | windows': { src: 'videos/share-screen-with-zoom-2.mp4', first: 'videos/share-screen-with-zoom-2.jpg', words: 'videos/share-screen-with-zoom-2.vtt' },
     'Share screen with Zoom | mac': { src: 'videos/share-screen-with-zoom-2.mp4', first: 'videos/share-screen-with-zoom-2.jpg', words: 'videos/share-screen-with-zoom-2.vtt' },
     'Share sound with Zoom': { src: 'videos/share-sound-with-zoom-2.mp4', first: 'videos/share-sound-with-zoom-2.jpg', words: 'videos/share-sound-with-zoom-2.vtt' },
@@ -4669,38 +4667,38 @@ Press the space bar. Your script begins.</textarea>
     'Turn volume to 100%': { src: 'videos/turn-volume-to-100.mp4', first: 'videos/turn-volume-to-100.jpg', words: 'videos/turn-volume-to-100.vtt' },
     'Preview presentation': { src: 'videos/preview-presentation-2.mp4', first: 'videos/preview-presentation-2.jpg', words: 'videos/preview-presentation-2.vtt' },
     'Set Do Not Disturb': { src: 'videos/set-do-not-disturb-2.mp4', first: 'videos/set-do-not-disturb-2.jpg', words: 'videos/set-do-not-disturb-2.vtt' },
-    'Optional full screen | windows': { src: 'videos/optional-full-screen-2.mp4', first: 'videos/optional-full-screen-2.jpg', words: 'videos/optional-full-screen-2.vtt' },
-    'Optional full screen | mac': { src: 'videos/optional-full-screen-2.mp4', first: 'videos/optional-full-screen-2.jpg', words: 'videos/optional-full-screen-2.vtt' },
+    'Optional full screen | windows': { src: 'videos/optional-full-screen-3.mp4', first: 'videos/optional-full-screen-3.jpg', words: 'videos/optional-full-screen-3.vtt' },
+    'Optional full screen | mac': { src: 'videos/optional-full-screen-3.mp4', first: 'videos/optional-full-screen-3.jpg', words: 'videos/optional-full-screen-3.vtt' },
     'Know your controls | windows': { src: 'videos/know-your-controls-2.mp4', first: 'videos/know-your-controls-2.jpg', words: 'videos/know-your-controls-2.vtt' },
     'Know your controls | mac': { src: 'videos/know-your-controls-2.mp4', first: 'videos/know-your-controls-2.jpg', words: 'videos/know-your-controls-2.vtt' },
     'Size your browser': { src: 'videos/size-your-browser-2.mp4', first: 'videos/size-your-browser-2.jpg', words: 'videos/size-your-browser-2.vtt' },
     'Hear your voice over the music': { src: 'videos/hear-your-voice-over-the-music.mp4', first: 'videos/hear-your-voice-over-the-music.jpg', words: 'videos/hear-your-voice-over-the-music.vtt' },
     'Plug in headphones': { src: 'videos/plug-in-headphones.mp4', first: 'videos/plug-in-headphones.jpg', words: 'videos/plug-in-headphones.vtt' },
     'Optional: post event': { src: 'videos/post-your-event-2.mp4', first: 'videos/post-your-event-2.jpg', words: 'videos/post-your-event-2.vtt' },
-    'Preload videos or slides for optional teaching': { src: 'videos/teaching-slides-and-videos-2.mp4', first: 'videos/teaching-slides-and-videos-2.jpg', words: 'videos/teaching-slides-and-videos-2.vtt' },
+    'Preload videos or slides for optional teaching': { src: 'videos/teaching-slides-and-videos-3.mp4', first: 'videos/teaching-slides-and-videos-3.jpg', words: 'videos/teaching-slides-and-videos-3.vtt' },
     'Pre-record a guided meditation over music': { src: 'videos/record-meditation.mp4', first: 'videos/record-meditation.jpg', words: 'videos/record-meditation.vtt' },
     'Hosting with multiple devices | android': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' },
     'Hosting with multiple devices | iphone': { src: 'videos/broadcast-from-your-phone-watch-on-your-laptop.mp4', first: 'videos/broadcast-from-your-phone-watch-on-your-laptop.jpg', words: 'videos/broadcast-from-your-phone-watch-on-your-laptop.vtt' },
-    'Hosting with multiple devices': { src: 'videos/dual-hosting-2.mp4', first: 'videos/dual-hosting-2.jpg', words: 'videos/dual-hosting-2.vtt' },
-    'Customize your background': { src: 'videos/customize-your-background-2.mp4', first: 'videos/customize-your-background-2.jpg', words: 'videos/customize-your-background-2.vtt' },
-    'Add a story of change': { src: 'videos/add-a-story-of-change-2.mp4', first: 'videos/add-a-story-of-change-2.jpg', words: 'videos/add-a-story-of-change-2.vtt' },
-    'Gather Data For Science Today': { src: 'videos/gather-data-for-science-1.mp4', first: 'videos/gather-data-for-science-1.jpg', words: 'videos/gather-data-for-science-1.vtt' },
-    'Add an inspiring quote': { src: 'videos/add-an-inspiring-quote-2.mp4', first: 'videos/add-an-inspiring-quote-2.jpg', words: 'videos/add-an-inspiring-quote-2.vtt' },
+    'Hosting with multiple devices': { src: 'videos/dual-hosting-3.mp4', first: 'videos/dual-hosting-3.jpg', words: 'videos/dual-hosting-3.vtt' },
+    'Use your own background image': { src: 'videos/use-your-own-background-image-1.mp4', first: 'videos/use-your-own-background-image-1.jpg', words: 'videos/use-your-own-background-image-1.vtt' },
+    'Add a story of change': { src: 'videos/add-a-story-of-change-3.mp4', first: 'videos/add-a-story-of-change-3.jpg', words: 'videos/add-a-story-of-change-3.vtt' },
+    'Gather Data For Science Today': { src: 'videos/gather-data-for-science-2.mp4', first: 'videos/gather-data-for-science-2.jpg', words: 'videos/gather-data-for-science-2.vtt' },
+    'Add an inspiring quote': { src: 'videos/add-an-inspiring-quote-3.mp4', first: 'videos/add-an-inspiring-quote-3.jpg', words: 'videos/add-an-inspiring-quote-3.vtt' },
     'Tips for hosting a session': { src: 'videos/tips-for-hosting-a-session-2.mp4', first: 'videos/tips-for-hosting-a-session-2.jpg', words: 'videos/tips-for-hosting-a-session-2.vtt' },
-    'Send my setup to a new host': { src: 'videos/send-your-setup-to-a-new-host-2.mp4', first: 'videos/send-your-setup-to-a-new-host-2.jpg', words: 'videos/send-your-setup-to-a-new-host-2.vtt' },
-    'Open a setup someone sent me': { src: 'videos/open-a-setup-someone-sent-you-2.mp4', first: 'videos/open-a-setup-someone-sent-you-2.jpg', words: 'videos/open-a-setup-someone-sent-you-2.vtt' },
+    'Send my setup to a new host': { src: 'videos/send-your-setup-to-a-new-host-3.mp4', first: 'videos/send-your-setup-to-a-new-host-3.jpg', words: 'videos/send-your-setup-to-a-new-host-3.vtt' },
+    'Open a setup someone sent me': { src: 'videos/open-a-setup-someone-sent-you-3.mp4', first: 'videos/open-a-setup-someone-sent-you-3.jpg', words: 'videos/open-a-setup-someone-sent-you-3.vtt' },
     'Learn about Zoom': { src: 'videos/learn-about-zoom.mp4', first: 'videos/learn-about-zoom.jpg', words: 'videos/learn-about-zoom.vtt' },
     'Phone landscape mode | android': { src: 'videos/phone-landscape-mode.mp4', first: 'videos/phone-landscape-mode.jpg', words: 'videos/phone-landscape-mode.vtt' },
     'Phone landscape mode | iphone': { src: 'videos/phone-landscape-mode.mp4', first: 'videos/phone-landscape-mode.jpg', words: 'videos/phone-landscape-mode.vtt' },
-    'Save this program': { src: 'videos/save-this-program-2.mp4', first: 'videos/save-this-program-2.jpg', words: 'videos/save-this-program-2.vtt' },
+    'Save this program': { src: 'videos/save-this-program-3.mp4', first: 'videos/save-this-program-3.jpg', words: 'videos/save-this-program-3.vtt' },
     'Enter Zoom meeting | windows': { src: 'videos/enter-zoom-meeting.mp4', first: 'videos/enter-zoom-meeting.jpg', words: 'videos/enter-zoom-meeting.vtt' },
     'Enter Zoom meeting | mac': { src: 'videos/enter-zoom-meeting.mp4', first: 'videos/enter-zoom-meeting.jpg', words: 'videos/enter-zoom-meeting.vtt' },
     'Enter Zoom meeting | android': { src: 'videos/enter-zoom-meeting-phone.mp4', first: 'videos/enter-zoom-meeting-phone.jpg', words: 'videos/enter-zoom-meeting-phone.vtt' },
     'Enter Zoom meeting | iphone': { src: 'videos/enter-zoom-meeting-phone.mp4', first: 'videos/enter-zoom-meeting-phone.jpg', words: 'videos/enter-zoom-meeting-phone.vtt' },
-    'Enter Zoom meeting | two': { src: 'videos/dual-hosting-2.mp4', first: 'videos/dual-hosting-2.jpg', words: 'videos/dual-hosting-2.vtt' },
+    'Enter Zoom meeting | two': { src: 'videos/dual-hosting-3.mp4', first: 'videos/dual-hosting-3.jpg', words: 'videos/dual-hosting-3.vtt' },
     'Turn on mic and camera | android': { src: 'videos/turn-on-mic-and-camera-phone.mp4', first: 'videos/turn-on-mic-and-camera-phone.jpg', words: 'videos/turn-on-mic-and-camera-phone.vtt' },
     'Turn on mic and camera | iphone': { src: 'videos/turn-on-mic-and-camera-phone.mp4', first: 'videos/turn-on-mic-and-camera-phone.jpg', words: 'videos/turn-on-mic-and-camera-phone.vtt' },
-    'Turn on mic and camera | two': { src: 'videos/dual-hosting-2.mp4', first: 'videos/dual-hosting-2.jpg', words: 'videos/dual-hosting-2.vtt' },
+    'Turn on mic and camera | two': { src: 'videos/dual-hosting-3.mp4', first: 'videos/dual-hosting-3.jpg', words: 'videos/dual-hosting-3.vtt' },
     'Turn on Original sound in Zoom | android': { src: 'videos/turn-on-original-sound-in-zoom-phone.mp4', first: 'videos/turn-on-original-sound-in-zoom-phone.jpg', words: 'videos/turn-on-original-sound-in-zoom-phone.vtt' },
     'Turn on Original sound in Zoom | iphone': { src: 'videos/turn-on-original-sound-in-zoom-phone.mp4', first: 'videos/turn-on-original-sound-in-zoom-phone.jpg', words: 'videos/turn-on-original-sound-in-zoom-phone.vtt' },
     'Share screen with Zoom | android': { src: 'videos/share-screen-with-zoom-phone.mp4', first: 'videos/share-screen-with-zoom-phone.jpg', words: 'videos/share-screen-with-zoom-phone.vtt' },
@@ -6752,7 +6750,7 @@ Press the space bar. Your script begins.</textarea>
       if (mayShow() === strip.classList.contains('hidden')) setStrip(mayShow());
       placeMiniBar();
     };
-    function mayShow() { return window.innerWidth > 760 && window.__hostingMode !== 'phone' && (window.__hostingDevices || []).length > 0; }
+    function mayShow() { return (window.innerWidth > 760 || document.body.classList.contains('laptop-hosting') && !onPhone()) && window.__hostingMode !== 'phone' && (window.__hostingDevices || []).length > 0; }
     /* a small window with no notes in it keeps its picture as large as before, and the box waits just under it */
     function fitStrip() {
       var on = !strip.classList.contains('hidden') && (hasNotes() || !window.matchMedia('(max-width:787px), (max-height:600px)').matches);
