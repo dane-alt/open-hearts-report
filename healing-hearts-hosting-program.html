@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2027-01-01T06:18Z">
+<meta name="program-version" content="2027-01-01T06:31Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -1987,9 +1987,17 @@
   .bgwords { display:flex; gap:8px; align-items:center; margin-top:12px; color:#ddd; font-size:15px; cursor:pointer; } .bgwords input { width:20px; height:20px; accent-color:#dfbc6d; }
   @media (max-width:760px) { .bgcard { display:block; } .bgright { margin-top:12px; } .bgbtns button { flex:1 1 100%; } .bgbtns [data-do=see], .bgbtns [data-do=back], .bgbtns [data-do=cancel], .bgbtns [data-do=use] { flex:1 1 40%; } }
   #openingArt, #closingArt.own { filter:drop-shadow(0 0 9px rgba(0,0,0,.55)) drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
-  #closingArt.own { filter:brightness(0) invert(1) drop-shadow(0 0 9px rgba(0,0,0,.55)) drop-shadow(0 1px 3px rgba(0,0,0,.6)); } #closingArt.own #closingArtPatch { display:none; }
+  .extraart, #closingArt.own { filter:brightness(0) invert(1) drop-shadow(0 0 9px rgba(0,0,0,.55)) drop-shadow(0 1px 3px rgba(0,0,0,.6)); } #closingArt.own #closingArtPatch { display:none; }
   .logoimg.light { filter:brightness(0) invert(1) drop-shadow(0 0 6px rgba(0,0,0,.6)); }
   #layerOpening.piconly #openText { display:none; }
+  #layerHealees.notext #topText, #layerHealees.notext #extraText { visibility:hidden; } /* the photos keep their size and place */
+  /* five images, one open at a time (Dane, 2027-01-01) */
+  #bgTabs { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; }
+  #bgTabs button { width:auto; min-width:0; margin:0; padding:9px 4px 8px; border:2px solid #dfbc6d; border-radius:12px; background:#1a1a1a; color:#fff; font-size:17px; font-weight:700; line-height:1.2; cursor:pointer; } #bgTabs button small { display:block; margin-top:2px; font-size:15px; font-weight:400; }
+  #bgTabs button.on { background:#dfbc6d; color:#000; } #bgTabs button:focus-visible { outline:3px solid #fff; outline-offset:2px; } #bgTabs .tick { font-weight:700; }
+  @media (max-width:640px) { #bgTabs { grid-template-columns:repeat(6, minmax(0,1fr)); } #bgTabs button { grid-column:span 2; } #bgTabs button:nth-child(n+4) { grid-column:span 3; } }
+  .bgnone { display:flex; align-items:center; justify-content:center; text-align:center; color:#bbb; font-size:16px; } .bglogo { margin:14px auto 0; max-width:640px; text-align:center; text-wrap:balance; }
+  .bgbtns + .bgwords { margin:14px 0 0; } .bgwords + .bgbtns { margin-top:12px; } .bgwords { font-size:17px; line-height:1.3; color:#fff; } .bgwords input { flex:none; width:24px; height:24px; }
   .goldbar[data-chosen] .bar-words::after { content:" \2713"; }
   #postSessionSetupDropdown { margin:22px 0; border:0; border-radius:0; background:transparent; overflow:visible; }
   #postSessionSetupDropdown > .learn-sub-body { margin-top:10px; padding:16px; border:1px solid #333; border-radius:14px; }
@@ -2353,6 +2361,18 @@
       <img class="logoimg" id="logoClosing" alt="">
     </div>
 
+    <div class="layer" id="layerExtra4">
+      <div class="scenebg" id="bgExtra4"></div>
+      <svg id="extraArt4" class="logopatch extraart" viewBox="0 0 1600 900" role="img" aria-label="Thank you, Open Hearts Family! Open hearts gathered in the field can change matter itself. Love heals all."></svg>
+      <img class="logoimg" id="logoExtra4" alt="">
+    </div>
+
+    <div class="layer" id="layerExtra5">
+      <div class="scenebg" id="bgExtra5"></div>
+      <svg id="extraArt5" class="logopatch extraart" viewBox="0 0 1600 900" role="img" aria-label="Thank you, Open Hearts Family! Open hearts gathered in the field can change matter itself. Love heals all."></svg>
+      <img class="logoimg" id="logoExtra5" alt="">
+    </div>
+
     <div id="miniBar">
       <button id="miniPlay"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:6px;"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><span id="miniPlayLabel">Play</span></button>
       <button id="miniFade">Fade song</button>
@@ -2574,6 +2594,21 @@
     </div>
   </div>
   </div><!-- /scienceSection -->
+    </div>
+
+    <div class="optional-part" id="bgPart">
+      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" aria-controls="bgShop"><span class="bar-words">Use your own background image</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <div id="bgShop" style="display:none">
+        <div class="bghelp">Press an image, and upload your own. A box then lets you put our text over it. Preview it before you host.</div>
+        <div class="bgsize"><b>Best size: 1920 × 1080 pixels</b><span>Wide, 16:9. Other shapes zoom in to fill the page, and you see first what is cut off.</span><span>Dots per inch (DPI) make no difference on a screen. Keep a GIF under 10 MB.</span></div>
+        <div id="bgTabs" role="group" aria-label="The five images"></div>
+        <div id="bgCards"></div>
+        <div class="bgallrow"><button type="button" id="btnBgAll">Preview all pages</button></div>
+        <p class="bgtip bglogo">Your own logo, or other words in the center of the Welcome: open <span class="more-name">In-depth Tutorials and Features</span>, then the administrators’ part.</p>
+        <input type="file" id="fileBgShop" accept="image/*" style="display:none">
+        <dialog id="bgAll" aria-label="Preview all pages"><div class="bgmini" role="img"></div><div class="bgallbar"><button type="button" id="bgAllBack">Back</button><span id="bgAllName" role="status"></span><button type="button" id="bgAllNext">Next</button><button type="button" id="bgAllClose">Close</button></div></dialog>
+        <dialog id="bgLib"><h3></h3><div class="bggrid"></div><div class="bgallbar"><button type="button" id="bgLibClose">Close</button></div></dialog>
+      </div>
     </div>
   </div>
 
@@ -2852,19 +2887,6 @@ Change any words here. They save themselves. Untick Emergency, and your notes ar
       <audio id="medPlayback" preload="metadata" aria-label="Your recorded voice" style="display:none"></audio>
     </div>
   </div>
-      </div>
-    </div>
-
-    <div class="optional-part" id="bgPart">
-      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" data-video="Customize your background" aria-controls="bgShop"><span class="bar-words">Customize your background</span><span class="toggle-sign" aria-hidden="true">+</span></button>
-      <div id="bgShop" style="display:none">
-        <div class="bghelp">Optional: give the three pages your own images, still or moving (GIF).</div>
-        <div class="bgsize"><b>Best size: 1920 × 1080 pixels</b><span>Wide, 16:9. Other shapes zoom in to fill the page, and you see first what is cut off.</span><span>Dots per inch (DPI) make no difference on a screen. Keep a GIF under 10 MB.</span></div>
-        <div id="bgCards"></div>
-        <div class="bgallrow"><button type="button" id="btnBgAll">Preview all pages</button></div>
-        <input type="file" id="fileBgShop" accept="image/*" style="display:none">
-        <dialog id="bgAll" aria-label="Preview all pages"><div class="bgmini" role="img"></div><div class="bgallbar"><button type="button" id="bgAllBack">Back</button><span id="bgAllName" role="status"></span><button type="button" id="bgAllNext">Next</button><button type="button" id="bgAllClose">Close</button></div></dialog>
-        <dialog id="bgLib"><h3></h3><div class="bggrid"></div><div class="bgallbar"><button type="button" id="bgLibClose">Close</button></div></dialog>
       </div>
     </div>
 
@@ -3319,7 +3341,7 @@ Press the space bar. Your script begins.</textarea>
   function nothingFor(id) {
     if (id === 'miniPlay') return !tracks.length && !noneToday.music;
     var something = loadedHealees().length || window.storyYtId || (teach.Q && teach.Q.type) || [1, 2, 3].some(function (n) { return teach[n] && teach[n].type; });
-    return !something && !noneToday.images && scene !== 'closing';
+    return !something && !noneToday.images && !atEnd();
   }
   var noneToday = { images: false, music: false }; /* the host said OK; Reset or a new session asks again */
   var currentObj = null;
@@ -3826,7 +3848,7 @@ Press the space bar. Your script begins.</textarea>
   function markBars() {
     var t = document.getElementById('emergencyTime');
     [['btnStories', window.storyYtId], ['btnQuote', teach.Q && teach.Q.text], ['btnTeach', teach[1].type || teach[2].type || teach[3].type],
-     ['btnBackgrounds', ownBg('opening') || ownBg('healees') || ownBg('closing')], ['postSessionSetupDropdown', t && t.value.trim()]].forEach(function (p) {
+     ['btnBackgrounds', BGS.some(function (b) { return ownBg(b[0]); })], ['postSessionSetupDropdown', t && t.value.trim()]].forEach(function (p) {
       var b = document.getElementById(p[0]); if (b && b.tagName === 'DETAILS') b = b.querySelector('summary');
       if (b && b.hasAttribute('data-chosen') !== !!p[1]) b.toggleAttribute('data-chosen', !!p[1]);
     });
@@ -4398,8 +4420,10 @@ Press the space bar. Your script begins.</textarea>
   }
 
   /* ============ SCENES ============ */
-  var LAYERS = { opening:'layerOpening', t1:'layerT1', t2:'layerT2', t3:'layerT3', quote:'layerTQ', story:'layerStory', healees:'layerHealees', closing:'layerClosing' };
-  var ORDER = ['opening', 't1', 't2', 't3', 'quote', 'story', 'healees', 'closing'];
+  var LAYERS = { opening:'layerOpening', t1:'layerT1', t2:'layerT2', t3:'layerT3', quote:'layerTQ', story:'layerStory', healees:'layerHealees', closing:'layerClosing', extra4:'layerExtra4', extra5:'layerExtra5' };
+  var ORDER = ['opening', 't1', 't2', 't3', 'quote', 'story', 'healees', 'closing', 'extra4', 'extra5'];
+  /* the healing is over from the Thank You page on; a host's images 4 and 5 come after it */
+  function atEnd() { return scene === 'closing' || scene === 'extra4' || scene === 'extra5'; }
   var scene = 'opening';
   // YouTube story/teaching videos play to the end and STOP: single-video
   // embeds (no playlist), rel=0, and an API watcher that stops playback
@@ -4518,11 +4542,13 @@ Press the space bar. Your script begins.</textarea>
     var pc = loadedHealees().length ? Math.max(1, pageCount()) : 0; /* no healee today: straight on to Thank You */
     for (var p = 0; p < pc; p++) steps.push({ scene: 'healees', page: p });
     steps.push({ scene: 'closing' });
+    ['extra4', 'extra5'].forEach(function (k) { if (ownBg(k)) steps.push({ scene: k }); });
     return steps;
   }
   function stepName(st) {
     if (st.scene === 'opening') return 'Opening';
     if (st.scene === 'closing') return 'Closing';
+    if (/^extra/.test(st.scene)) return 'Image ' + st.scene.slice(5);
     if (st.scene === 'story') return 'Story of Change';
     if (st.scene === 'quote') return 'Quote';
     if (st.scene === 'healees') { var pc = pageCount(); return pc > 1 ? ('Healees ' + (st.page + 1) + ' of ' + pc) : 'Healees'; }
@@ -4956,7 +4982,7 @@ Press the space bar. Your script begins.</textarea>
     var size = r.width + 'px ' + r.height + 'px';
     var pos = r.left + 'px ' + r.top + 'px', clip = '';
     if (own) { /* a host's own picture zooms in until it fills the page: no empty edges, never stretched */
-      var iw = parseFloat(el.dataset.bgIw) || 1600, ih = parseFloat(el.dataset.bgIh) || 900, z = Math.max(r.width / iw, r.height / ih), at = posOf(el.id === 'bgOpening' ? 'opening' : el.id === 'bgClosing' ? 'closing' : 'healees') / 100;
+      var iw = parseFloat(el.dataset.bgIw) || 1600, ih = parseFloat(el.dataset.bgIh) || 900, z = Math.max(r.width / iw, r.height / ih), at = posOf({ bgOpening: 'opening', bgClosing: 'closing', bgExtra4: 'extra4', bgExtra5: 'extra5' }[el.id] || 'healees') / 100;
       size = iw * z + 'px ' + ih * z + 'px'; pos = r.left + (r.width - iw * z) * at + 'px ' + (r.top + (r.height - ih * z) * at) + 'px';
       if (!r.full) clip = 'inset(' + r.top + 'px 0px ' + (st.clientHeight - r.top - r.height) + 'px 0px)';
     }
@@ -5082,8 +5108,14 @@ Press the space bar. Your script begins.</textarea>
   /* a bright picture is shaded just enough for white words to stay easy to read */
   function shadeBg(key) {
     var d = bgDim[key] || 0;
-    document.querySelectorAll({ opening: '#bgOpening', healees: '#bgHealees, #layerT1 .scenebg, #layerT2 .scenebg, #layerT3 .scenebg, #layerTQ .scenebg, #layerStory .scenebg', closing: '#bgClosing' }[key])
+    document.querySelectorAll({ opening: '#bgOpening', healees: '#bgHealees, #layerT1 .scenebg, #layerT2 .scenebg, #layerT3 .scenebg, #layerTQ .scenebg, #layerStory .scenebg', closing: '#bgClosing', extra4: '#bgExtra4', extra5: '#bgExtra5' }[key])
       .forEach(function (e) { e.style.boxShadow = d ? 'inset 0 0 0 9999px rgba(0,0,0,' + d + ')' : ''; });
+  }
+  /* images 4 and 5 have no picture of our own: without the host's image the page is not there */
+  function isExtra(key) { return key === 'extra4' || key === 'extra5'; }
+  function dropExtra(key) {
+    var el = document.getElementById({ extra4: 'bgExtra4', extra5: 'bgExtra5' }[key]);
+    el.style.backgroundImage = ''; el.dataset.bgUrl = ''; bgCustom[key] = false; if (scene === key) showScene('closing');
   }
   function setBg(id, url) {
     var el = document.getElementById(id);
@@ -5101,6 +5133,7 @@ Press the space bar. Your script begins.</textarea>
     setBg('bgOpening', DEFAULT_OPENING); setBg('bgHealees', DEFAULT_HEALEES); setBg('bgClosing', DEFAULT_CLOSING);
     var dw=document.getElementById('diagramWelcomeImg'); if(dw) dw.src=DEFAULT_OPENING;
     bgCustom = { opening: false, closing: false }; bgWords = {}; bgDim = {}; bgPos = {}; bgLook = {}; followHealeeBg();
+    ['extra4', 'extra5'].forEach(function (k) { dropExtra(k); });
     ['opening', 'healees', 'closing'].forEach(shadeBg); fitSceneBg(document.getElementById('bgOpening'));
     for (var k in HINTS) document.getElementById(k).textContent = HINTS[k];
     applyLogo();
@@ -5173,6 +5206,18 @@ Press the space bar. Your script begins.</textarea>
       placeLogoEl('logoOpening', 715, wordsOn('opening') ? 252 : 222, 146, 172, 'bgOpening');
       placeLogoEl('logoClosing', 727, 397, 146, 172, 'bgClosing');
     }
+    document.getElementById('layerHealees').classList.toggle('notext', bgWords.healees === false && document.getElementById('layerHealees').classList.contains('ownpicture'));
+    ['4', '5'].forEach(function (n) { /* our text on images 4 and 5: the Thank You words and the logo */
+      var key = 'extra' + n, words = wordsOn(key), art = document.getElementById('extraArt' + n), logo = document.getElementById('logoExtra' + n);
+      if (words && !art.firstChild) {
+        var g = document.getElementById('closingWords').cloneNode(true), m = document.getElementById('closingArtLogo').cloneNode(true); g.removeAttribute('id'); m.removeAttribute('id'); m.setAttribute('class', 'extralogo');
+        art.appendChild(g); art.appendChild(m);
+      }
+      art.style.display = words ? 'block' : 'none'; placeLogoEl('extraArt' + n, 0, 0, 1600, 900, 'bgExtra' + n);
+      if (art.firstChild) art.querySelector('.extralogo').style.display = show && !customLogoUrl ? '' : 'none';
+      logo.style.display = words && show && customLogoUrl ? 'block' : 'none';
+      if (customLogoUrl) { logo.src = customLogoUrl; logo.classList.add('custom'); placeLogoEl('logoExtra' + n, 708, 398, 184, 184, 'bgExtra' + n); }
+    });
     document.getElementById('btnLogoReset').style.display = customLogoUrl ? '' : 'none';
   }
   window.addEventListener('resize', applyLogo);
@@ -5217,15 +5262,20 @@ Press the space bar. Your script begins.</textarea>
     initPictures();
     if (typeof window.applyStory === 'function') window.applyStory(); /* the story page uses the healees picture too */
     bgNames = { opening: '', healees: '', closing: '' };
-    deleteFile('bg_opening'); deleteFile('bg_healees'); deleteFile('bg_closing');
+    ['opening', 'healees', 'closing', 'extra4', 'extra5'].forEach(function (k) { deleteFile('bg_' + k); });
     bgDraft = {}; drawBgShop();
   });
-  /* ============ CUSTOMIZE YOUR BACKGROUND (Dane, 2026-12-27) ============ */
-  /* One small workshop for the Welcome, Healee and Thank You pictures. It uses the same pictures, the same
+  /* ============ USE YOUR OWN BACKGROUND IMAGE (Dane, 2026-12-27; five images and the text box, 2027-01-01) ============ */
+  /* One small workshop for the Welcome, Healees and Thank You pictures, and two more after them. It uses the same pictures, the same
      saving and the same setup file as Background Images in the administrators part: there is only one set. */
-  var BGS = [['opening', 'bgOpening', 'hintImgOpening', 'Welcome', 'Any image works here.', 'Upload a welcome image'],
-             ['healees', 'bgHealees', 'hintImgHealees', 'Healee', 'It is also behind your slides, videos and quote. They cover most of it, so choose an image without words.', 'Upload a Healee backdrop'],
-             ['closing', 'bgClosing', 'hintImgClosing', 'Thank You', 'Any image works here.', 'Upload a closing thank you image']];
+  var BGS = [['opening', 'bgOpening', 'hintImgOpening', 'Welcome', 'Our text here: the welcome words and the logo. If your image already has its own words, leave the box empty.', 'Upload your image'],
+             ['healees', 'bgHealees', 'hintImgHealees', 'Healees', 'We suggest our own image here. Our text is sized around the healees\u2019 photos. To use yours, choose one without words, keep the box ticked, and preview it first. It also sits behind your slides, videos and quote.', 'Upload your image'],
+             ['closing', 'bgClosing', 'hintImgClosing', 'Thank You', 'Our text here: the thank you words and the logo. If your image already has its own words, leave the box empty.', 'Upload your image'],
+             ['extra4', 'bgExtra4', '', 'Optional', 'It shows after Thank You, when you press Next image. Our text here: the thank you words and the logo.', 'Upload your image'],
+             ['extra5', 'bgExtra5', '', 'Optional', 'It shows last, after image 4. Our text here: the thank you words and the logo.', 'Upload your image']];
+  var bgOpen = 'opening';
+  function bgTitle(key) { var t = bgOf(key), n = BGS.indexOf(t) + 1; return 'Image ' + n + (isExtra(key) ? '' : ': ' + t[3]); }
+  function bgHint(id, words) { if (id) document.getElementById(id).textContent = words; }
   var MINI = [['faces', 'Healees'], ['slide', 'Slide'], ['video', 'Video'], ['quote', 'Quote']];
   var bgDraft = {}, bgPicking = '', bgCards = {}, bgBehind = 'faces', GIF_SAFE = 10;
   function bgOf(key) { return BGS.filter(function (b) { return b[0] === key; })[0]; }
@@ -5261,10 +5311,11 @@ Press the space bar. Your script begins.</textarea>
   }
   function useBg(key, p) {
     var t = bgOf(key);
-    if (key !== 'healees') { bgCustom[key] = true; bgWords[key] = p.words !== false; }
-    bgDim[key] = p.words === false ? 0 : p.dim; bgDim[key + 'Need'] = p.dim; bgPos[key] = p.pos; if (p.look) bgLook[key] = p.look; else delete bgLook[key];
+    if (key !== 'healees') bgCustom[key] = true;
+    bgWords[key] = p.words !== false;
+    bgDim[key] = p.words === false && key !== 'healees' ? 0 : p.dim; bgDim[key + 'Need'] = p.dim; bgPos[key] = p.pos; if (p.look) bgLook[key] = p.look; else delete bgLook[key];
     setBg(t[1], p.url);
-    document.getElementById(t[2]).textContent = '\u2713 ' + p.name; bgNames[key] = p.name;
+    bgHint(t[2], '\u2713 ' + p.name); bgNames[key] = p.name;
     idbPut('bg_' + key, { blob: p.blob, name: p.name, type: p.blob.type });
     freshBg(key);
   }
@@ -5272,8 +5323,8 @@ Press the space bar. Your script begins.</textarea>
     var t = bgOf(key);
     if (key !== 'healees') bgCustom[key] = false;
     delete bgWords[key]; delete bgDim[key]; delete bgDim[key + 'Need']; delete bgPos[key]; delete bgLook[key];
-    setBg(t[1], DEFAULT_BGS()[key]);
-    document.getElementById(t[2]).textContent = HINTS[t[2]]; bgNames[key] = ''; deleteFile('bg_' + key);
+    if (isExtra(key)) dropExtra(key); else setBg(t[1], DEFAULT_BGS()[key]);
+    bgHint(t[2], HINTS[t[2]]); bgNames[key] = ''; deleteFile('bg_' + key);
     freshBg(key);
   }
   function xml(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -5297,14 +5348,14 @@ Press the space bar. Your script begins.</textarea>
       fit();
     });
     els.forEach(function (e) { e.style.backgroundImage = 'url("' + p.url + '")'; e.dataset.bgUrl = p.url; e.dataset.bgIw = p.w; e.dataset.bgIh = p.h; });
-    if (key === 'healees') layer.classList.add('ownpicture'); else { bgCustom[key] = true; bgWords[key] = p.words !== false; }
-    bgDim[key] = p.words === false ? 0 : p.dim; bgPos[key] = p.pos; bgLook[key] = p.look;
+    if (key === 'healees') layer.classList.add('ownpicture'); else bgCustom[key] = true;
+    bgWords[key] = p.words !== false; bgDim[key] = p.words === false && key !== 'healees' ? 0 : p.dim; bgPos[key] = p.pos; bgLook[key] = p.look;
     fit();
   }
   function realPage(box, what) {
     var st = document.getElementById('stage'), W = st && st.clientWidth, H = st && st.clientHeight;
     if (!W || !H || !box.attachShadow || !document.adoptedStyleSheets || document.fullscreenElement) return false;
-    var key = what === 'opening' || what === 'closing' ? what : 'healees', p = bgDraft[key], bg = document.getElementById(bgOf(key)[1]), id = { opening: 'layerOpening', closing: 'layerClosing', faces: 'layerHealees', quote: 'layerTQ' }[what], n, undo = [], sample = 0;
+    var key = bgOf(what) ? what : 'healees', p = bgDraft[key], bg = document.getElementById(bgOf(key)[1]), id = { opening: 'layerOpening', closing: 'layerClosing', faces: 'layerHealees', quote: 'layerTQ', extra4: 'layerExtra4', extra5: 'layerExtra5' }[what], n, undo = [], sample = 0;
     if (!id) { /* the first slide or video that is loaded; with none, a sample on a free page */
       n = [1, 2, 3].filter(function (i) { var t = teach[i].type; return what === 'slide' ? t === 'img' : t === 'yt' || t === 'video'; })[0];
       if (!n && what === 'video' && window.storyYtId) id = 'layerStory';
@@ -5347,11 +5398,12 @@ Press the space bar. Your script begins.</textarea>
   }
   /* the same in outline, for the few browsers that can't copy a page. what: opening, closing, faces, slide, video or quote */
   function drawMini(box, what) {
-    box._what = what; if (realPage(box, what)) return;
+    box._what = what; var none = isExtra(what) && !bgDraft[what] && !ownBg(what); if (!none && realPage(box, what)) return;
     if (box.shadowRoot) { box.shadowRoot.innerHTML = '<slot></slot>'; box.shadowRoot.adoptedStyleSheets = []; box.style.aspectRatio = ''; if (box.closest('#bgAll')) box.closest('#bgAll').style.width = ''; box._look = box._ratio = box._size = null; }
-    var key = what === 'opening' || what === 'closing' ? what : 'healees';
+    if (none) { none = '<div class="bgnone">No image yet</div>'; if (box._html !== none) { box._html = none; box.innerHTML = none; } return; }
+    var key = bgOf(what) ? what : 'healees';
     var p = bgDraft[key], own = !!p || ownBg(key), bg = document.getElementById(bgOf(key)[1]);
-    var words = p ? p.words !== false : own ? bgWords[key] : true, dim = p ? (words ? p.dim : 0) : own ? bgDim[key] || 0 : 0;
+    var words = p ? p.words !== false : own ? bgWords[key] : true, dim = p ? (words || key === 'healees' ? p.dim : 0) : own ? bgDim[key] || 0 : 0;
     var url = p ? p.url : own ? bg.dataset.bgUrl : DEFAULT_BGS()[key], pos = p ? p.pos : own ? posOf(key) : 50;
     if (what === 'quote' && !own) url = STARRY;
     var logo = document.getElementById('showLogo').checked && !customLogoUrl, open = '<svg viewBox="0 0 1600 900" aria-hidden="true"', gold = ' fill="none" stroke="#dfbc6d" stroke-width="12"', html;
@@ -5364,7 +5416,7 @@ Press the space bar. Your script begins.</textarea>
             : '<rect' + at + ' fill="url(#bgGlow)"/><path transform="translate(' + (X + wi / 2) + ' ' + (Y + hi / 2) + ') scale(' + wi / 260 + ')" fill="#fff" d="M0 48C-30 22-50 4-50-18-50-34-38-44-25-44-14-44-5-38 0-28 5-38 14-44 25-44 38-44 50-34 50-18 50 4 30 22 0 48z"/>') +
           '<rect' + at + gold + '/><text x="' + (X + wi / 2) + '" y="' + (Y + hi + 58) + '" font-weight="400" font-size="' + (two ? 40 : 50) + '">' + xml(h ? String(h.name || '').split('\u2026')[0].slice(0, 18) : 'Healee') + '</text>';
       }
-      var line = document.getElementById('inTopText').value.trim(), cut = line.length > 34 ? line.indexOf(' ', Math.floor(line.length / 2)) : -1, lines = cut > 0 ? [line.slice(0, cut), line.slice(cut + 1)] : [line];
+      var line = words === false ? '' : document.getElementById('inTopText').value.trim(), cut = line.length > 34 ? line.indexOf(' ', Math.floor(line.length / 2)) : -1, lines = cut > 0 ? [line.slice(0, cut), line.slice(cut + 1)] : [line];
       html += open + ' fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-weight="bold"><defs><radialGradient id="bgGlow"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".45" stop-color="#b06a35"/><stop offset="1" stop-color="#3b2340"/></radialGradient></defs>' +
         lines.map(function (w, i) { return '<text x="800" y="' + (lines.length > 1 ? 118 + i * 52 : 150) + '" font-size="' + Math.min(46, 1450 / Math.max(1, w.length * .56)) + '">' + xml(w) + '</text>'; }).join('') + g + '</svg>';
     } else if (what === 'slide' || what === 'video') {
@@ -5409,17 +5461,24 @@ Press the space bar. Your script begins.</textarea>
     var host = document.getElementById('bgCards');
     if (!host || document.getElementById('bgShop').style.display === 'none') return;
     loadPics();
-    BGS.forEach(function (t) {
-      var key = t[0], c = bgCards[key], p = bgDraft[key], own = ownBg(key);
+    var tabs = document.getElementById('bgTabs');
+    if (!tabs.firstChild) BGS.forEach(function (t, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.image = t[0]; b.innerHTML = 'Image ' + (i + 1) + '<small></small>';
+      b.addEventListener('click', function () { bgOpen = t[0]; drawBgShop(); }); tabs.appendChild(b);
+    });
+    BGS.forEach(function (t, i) {
+      var key = t[0], c = bgCards[key], p = bgDraft[key], own = ownBg(key), tab = tabs.children[i], small = (own ? '\u2713 ' : '') + t[3];
+      tab.classList.toggle('on', key === bgOpen); tab.setAttribute('aria-pressed', key === bgOpen); if (tab.lastChild.textContent !== small) tab.lastChild.textContent = small;
       if (!c) {
         c = bgCards[key] = document.createElement('div'); c.className = 'slotbox bgcard';
         c.innerHTML = '<div class="bgleft"><div class="bgmini" role="img"></div>' +
           (key === 'healees' ? '<div class="bgchips" role="group" aria-label="Show on the image">' + MINI.map(function (m) { return '<button type="button" class="chip" data-behind="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' : '') +
-          '</div><div class="bgright"><h3>' + t[3] + '</h3><p class="bgtip">' + t[4] + '</p><p class="bgsay loadedname" role="status"></p>' +
+          '</div><div class="bgright"><h3>' + bgTitle(key) + (isExtra(key) ? ' (optional)' : '') + '</h3><p class="bgtip">' + t[4] + '</p><p class="bgsay loadedname" role="status"></p>' +
           '<div class="bgcut" style="display:none"><div class="bgwhole"></div><label>The dark part is cut off. Slide to choose what stays.<input type="range" min="0" max="100" value="50"></label></div><div class="bgbtns">' +
+          '<button type="button" class="uploadimage" data-do="pick">' + t[5] + '</button><button type="button" data-do="lib">Choose an image from library</button></div>' +
+          '<label class="bgwords"><input type="checkbox"> <span></span></label><div class="bgbtns">' +
           '<button type="button" class="orangebtn" data-do="use">Yes</button><button type="button" data-do="cancel">No</button>' +
-          '<button type="button" class="uploadimage" data-do="pick">' + t[5] + '</button><button type="button" data-do="lib">Choose an image from library</button><button type="button" data-do="see">Preview</button><button type="button" data-do="back">Original image</button></div>' +
-          (key === 'healees' ? '' : '<label class="bgwords"><input type="checkbox"> <span>Show the program\u2019s words</span></label>') + '</div>';
+          '<button type="button" data-do="see">Preview</button><button type="button" data-do="back">' + (isExtra(key) ? 'Remove image' : 'Original image') + '</button></div></div>';
         c.addEventListener('click', function (e) {
           var b = e.target.closest('button'); if (!b) return;
           if (b.dataset.behind) { bgBehind = b.dataset.behind; drawBgShop(); return; }
@@ -5430,38 +5489,40 @@ Press the space bar. Your script begins.</textarea>
           if (d === 'cancel') { URL.revokeObjectURL(bgDraft[key].url); delete bgDraft[key]; }
           if (d === 'back') originalBg(key);
           c._note = ''; drawBgShop();
-          if (d === 'see') document.querySelector('#backgroundPanel [data-preview="' + key + '"]').click();
+          if (d === 'see' && isExtra(key)) { applyLogo(); showScene(key); window.scrollTo(0, 0); }
+          else if (d === 'see') document.querySelector('#backgroundPanel [data-preview="' + key + '"]').click();
           else c.querySelector('[data-do="pick"]').focus({ preventScroll: true });
         });
         c.querySelector('.bgcut input').addEventListener('input', function () { if (bgDraft[key]) { bgDraft[key].pos = +this.value; drawCut(c, bgDraft[key]); previewsSoon(120); } });
-        if (key !== 'healees') c.querySelector('.bgwords input').addEventListener('change', function () {
+        c.querySelector('.bgwords input').addEventListener('change', function () {
           if (bgDraft[key]) bgDraft[key].words = this.checked;
-          else { bgWords[key] = this.checked; bgDim[key] = this.checked ? bgDim[key + 'Need'] || 0 : 0; freshBg(key); }
+          else { bgWords[key] = this.checked; if (key !== 'healees') bgDim[key] = this.checked ? bgDim[key + 'Need'] || 0 : 0; freshBg(key); }
           drawBgShop();
         });
         host.appendChild(c);
       }
+      c.style.display = key === bgOpen ? '' : 'none'; if (key !== bgOpen) return;
       var mb = p ? p.blob.size / 1048576 : 0;
-      var text = c._note || (p ? 'Confirm this image?' + (mb > GIF_SAFE ? ' It is large (' + Math.round(mb) + ' MB), so older phones may show it slowly.' : p.w < 1280 ? ' It is small, so it may look soft.' : '') : own ? '\u2713 Your image: ' + (bgNames[key] || 'in use') : 'The original image');
+      var text = c._note || (p ? 'Confirm this image?' + (mb > GIF_SAFE ? ' It is large (' + Math.round(mb) + ' MB), so older phones may show it slowly.' : p.w < 1280 ? ' It is small, so it may look soft.' : '') : own ? '\u2713 Your image: ' + (bgNames[key] || 'in use') : isExtra(key) ? '' : 'The original image');
       var say = c.querySelector('.bgsay');
       if (say.textContent !== text) say.textContent = text;
       say.classList.toggle('new', !!p || !!c._note);
-      [['use', p], ['cancel', p], ['pick', !p], ['lib', !p && picsFor(key).length], ['see', !p], ['back', !p && own]].forEach(function (b) { c.querySelector('[data-do="' + b[0] + '"]').style.display = b[1] ? '' : 'none'; });
-      if (key !== 'healees') {
-        c.querySelector('.bgwords').style.display = p || own ? '' : 'none';
-        c.querySelector('.bgwords span').textContent = (p ? p.look : lineOf(key)) ? 'Show this image\u2019s own line' : 'Show the program\u2019s words';
-        c.querySelector('.bgwords input').checked = p ? p.words !== false : bgWords[key] === true;
-      } else c.querySelectorAll('[data-behind]').forEach(function (b) { b.classList.toggle('on', b.dataset.behind === bgBehind); b.setAttribute('aria-pressed', b.dataset.behind === bgBehind); });
-      c.querySelector('.bgmini').setAttribute('aria-label', 'How the ' + t[3] + ' page looks');
+      [['use', p], ['cancel', p], ['pick', !p], ['lib', !p && picsFor(key).length], ['see', !p && (own || !isExtra(key))], ['back', !p && own]].forEach(function (b) { c.querySelector('[data-do="' + b[0] + '"]').style.display = b[1] ? '' : 'none'; });
+      c.querySelector('.bgwords').style.display = p || own ? '' : 'none';
+      c.querySelector('.bgwords span').textContent = (p ? p.look : lineOf(key)) ? 'Show this image\u2019s own line' : 'Use our text over your background';
+      c.querySelector('.bgwords input').checked = p ? p.words !== false : key === 'healees' ? bgWords[key] !== false : bgWords[key] === true;
+      if (key === 'healees') c.querySelectorAll('[data-behind]').forEach(function (b) { b.classList.toggle('on', b.dataset.behind === bgBehind); b.setAttribute('aria-pressed', b.dataset.behind === bgBehind); });
+      c.querySelector('.bgmini').setAttribute('aria-label', 'How ' + bgTitle(key) + ' looks');
       drawMini(c.querySelector('.bgmini'), key === 'healees' ? bgBehind : key);
       drawCut(c, p);
     });
   }
-  function tryPicture(key, f, sorry, look) {
+  function tryPicture(key, f, sorry, look, ours) {
     readPicture(f, function (p) {
       var c = bgCards[key];
       if (!p) { c._note = sorry; drawBgShop(); return; }
       if (bgDraft[key]) URL.revokeObjectURL(bgDraft[key].url);
+      p.words = !!ours || (key === 'healees' ? bgWords[key] !== false : ownBg(key) && bgWords[key] === true);
       if (look) { p.look = look; p.dim = 0; }
       c._note = ''; bgDraft[key] = p; drawBgShop();
     });
@@ -5475,15 +5536,15 @@ Press the space bar. Your script begins.</textarea>
       if (yes) useBg(key, bgDraft[key]); else URL.revokeObjectURL(bgDraft[key].url);
       delete bgDraft[key]; d.close(); drawBgShop(); askBgs(then);
     }
-    d.querySelector('.bgtip').textContent = t[3] + ' page: ' + bgDraft[t[0]].name;
+    d.querySelector('.bgtip').textContent = bgTitle(t[0]) + ', ' + bgDraft[t[0]].name;
     document.getElementById('bgAskYes').onclick = function () { done(true); };
     document.getElementById('bgAskNo').onclick = function () { done(false); };
     if (!d.open) d.showModal();
-    d.querySelector('.bgmini').setAttribute('aria-label', 'How the ' + t[3] + ' page looks'); drawMini(d.querySelector('.bgmini'), t[0] === 'healees' ? bgBehind : t[0]);
+    d.querySelector('.bgmini').setAttribute('aria-label', 'How ' + bgTitle(t[0]) + ' looks'); drawMini(d.querySelector('.bgmini'), t[0] === 'healees' ? bgBehind : t[0]);
   }
   document.getElementById('bgAsk').addEventListener('keydown', function (e) { e.stopPropagation(); });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#miniBar button, #btnBackgrounds');
+    var b = e.target.closest && e.target.closest('#miniBar button, #btnBackgrounds, #bgTabs button');
     if (!b || e.defaultPrevented || !BGS.some(function (t) { return bgDraft[t[0]]; })) return;
     e.preventDefault(); e.stopPropagation(); askBgs(function () { b.click(); });
   }, true);
@@ -5507,7 +5568,7 @@ Press the space bar. Your script begins.</textarea>
       b.addEventListener('click', function () {
         b.disabled = true; b.textContent = 'Opening\u2026';
         var no = 'That image did not load. Please try again.';
-        fetch(PICS + x.file).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (f) { tryPicture(key, new File([f], x.name, { type: f.type }), no, key === 'closing' && x.look === 'openhearts' ? x.look : ''); })
+        fetch(PICS + x.file).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (f) { tryPicture(key, new File([f], x.name, { type: f.type }), no, key === 'closing' && x.look === 'openhearts' ? x.look : '', true); })
           .catch(function () { bgCards[key]._note = no; drawBgShop(); }).then(function () { b.disabled = false; d.close(); });
       });
       g.appendChild(row);
@@ -5518,7 +5579,7 @@ Press the space bar. Your script begins.</textarea>
   document.getElementById('bgLib').addEventListener('keydown', function (e) { e.stopPropagation(); });
   /* Preview all: every kind of page, one after the other, with this host's own healees, slide, video and quote on it */
   (function () {
-    var d = document.getElementById('bgAll'), pages = [['opening', 'Welcome'], ['faces', 'Healees'], ['slide', 'Slide'], ['video', 'Video'], ['quote', 'Quote'], ['closing', 'Thank You']], at = 0;
+    var d = document.getElementById('bgAll'), pages = [['opening', 'Welcome'], ['faces', 'Healees'], ['slide', 'Slide'], ['video', 'Video'], ['quote', 'Quote'], ['closing', 'Thank You']], usual = pages, at = 0;
     function show(i) {
       at = Math.max(0, Math.min(pages.length - 1, i));
       drawMini(d.querySelector('.bgmini'), pages[at][0]);
@@ -5526,7 +5587,7 @@ Press the space bar. Your script begins.</textarea>
       document.getElementById('bgAllName').textContent = pages[at][1] + ' (' + (at + 1) + ' of ' + pages.length + ')';
       document.getElementById('bgAllBack').disabled = !at; document.getElementById('bgAllNext').disabled = at === pages.length - 1;
     }
-    document.getElementById('btnBgAll').addEventListener('click', function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); show(0); });
+    document.getElementById('btnBgAll').addEventListener('click', function () { pages = usual.concat([['extra4', 'Image 4'], ['extra5', 'Image 5']].filter(function (x) { return bgDraft[x[0]] || ownBg(x[0]); })); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); show(0); });
     document.getElementById('bgAllBack').addEventListener('click', function () { show(at - 1); });
     document.getElementById('bgAllNext').addEventListener('click', function () { show(at + 1); });
     document.getElementById('bgAllClose').addEventListener('click', function () { if (d.close) d.close(); else d.removeAttribute('open'); });
@@ -5934,7 +5995,7 @@ Press the space bar. Your script begins.</textarea>
     try { localStorage.setItem('ohp_session', all.code); localStorage.setItem('ohp_healing', healing.text); } catch (e) {}
   }
   /* music began (away from the Thank You page), then the Thank You page came: a healing has taken place */
-  function healingPlays() { var h = healing(); if (scene !== 'closing' && h.sent && !h.ran) playedTracks = playedTracks.slice(-1); if (scene !== 'closing' && h.code && (!h.ran || h.blank)) { healing({ ran: true, end: false, blank: '' }); if (h.blank) { refreshPost(); thanksOver(); } } }
+  function healingPlays() { var h = healing(); if (!atEnd() && h.sent && !h.ran) playedTracks = playedTracks.slice(-1); if (!atEnd() && h.code && (!h.ran || h.blank)) { healing({ ran: true, end: false, blank: '' }); if (h.blank) { refreshPost(); thanksOver(); } } }
   function healingEnds() { var h = healing(); if (h.ran && !h.end) healing({ end: true });
   }
   function newCode(from) {
@@ -5990,7 +6051,7 @@ Press the space bar. Your script begins.</textarea>
     var btn = document.getElementById(p[0]), box = document.getElementById(p[1]), label = btn.textContent;
     btn.addEventListener('click', function () {
       sessionCode(); if (nextHealing()) { newCode(); thanksOver(); }
-      healing({ at: Date.now(), done: healing().done || scene === 'closing' || !!healing().end, ran: false, end: false });
+      healing({ at: Date.now(), done: healing().done || atEnd() || !!healing().end, ran: false, end: false });
       refreshPost();
       function done() { btn.textContent = 'Copied. Paste it in the chat'; setTimeout(function () { btn.textContent = label; }, 2600); }
       function old() { box.select(); document.execCommand('copy'); done(); }
@@ -7591,12 +7652,12 @@ Press the space bar. Your script begins.</textarea>
         }
       }));
     });
-    [['opening', 'bgOpening', 'hintImgOpening'], ['healees', 'bgHealees', 'hintImgHealees'], ['closing', 'bgClosing', 'hintImgClosing']].forEach(function (t) {
+    [['opening', 'bgOpening', 'hintImgOpening'], ['healees', 'bgHealees', 'hintImgHealees'], ['closing', 'bgClosing', 'hintImgClosing'], ['extra4', 'bgExtra4', ''], ['extra5', 'bgExtra5', '']].forEach(function (t) {
       jobs.push(idbGet('bg_' + t[0]).then(function (rec) {
         if (rec && rec.blob) {
           setBg(t[1], URL.createObjectURL(rec.blob));
-          document.getElementById(t[2]).textContent = '✓ ' + rec.name;
-          if (t[0] === 'opening' || t[0] === 'closing') bgCustom[t[0]] = true;
+          bgHint(t[2], '✓ ' + rec.name);
+          if (t[0] !== 'healees') bgCustom[t[0]] = true;
           if (t[0] === 'healees') followHealeeBg();
           shadeBg(t[0]);
           if (t[0] === 'healees' && typeof window.applyStory === 'function') window.applyStory();
