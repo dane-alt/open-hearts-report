@@ -2357,7 +2357,11 @@
   /* Welcome to the admin section (Dane, 2026-12-29) */
   .admin-welcome { margin:0 0 18px; }
   #adminSetupSection:not(.hidden) { display:flow-root; }
+  #btnAdminSetupToggle, #btnAdminSetupToggle:hover { background:linear-gradient(180deg,#f2f2f2 0%,#c8c8c8 48%,#a8a8a8 100%); color:#111; border-color:#cdcdcd; }
+  #btnAdminSetupToggle .toggle-sign { color:#111; }
   #btnAdminSetupToggle[aria-expanded="true"] { border-radius:12px 12px 0 0; }
+  #adminSetupSection .goldbar, #adminSetupSection .goldbar:hover, #adminSetupSection .post-session-dropdown > summary.goldbar { background:linear-gradient(180deg,#f2f2f2 0%,#c8c8c8 48%,#ababab 100%); color:#111; border-color:#cdcdcd; }
+  #adminSetupSection .goldbar .toggle-sign, #adminSetupSection .goldbar::after { color:#111; }
   #adminSetupSection { border:1px solid #5d5d5d; border-top:0; border-radius:0 0 12px 12px; padding:14px 18px; box-sizing:border-box; }
   #adminSetupSection .admin-license { margin:0 0 12px; font-size:19px; line-height:1.4; }
   #adminSetupSection .admin-topic, #adminSetupSection .admin-topic-button { margin:12px 0 0; }
@@ -3040,12 +3044,13 @@
 
   <button type="button" class="quietbtn" id="btnAdminSetupToggle" aria-expanded="false"><span>Administrator settings for a new group</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="adminSetupSection" class="collapsewrap hidden">
+    <details class="learn-sub post-session-dropdown admin-welcome admin-topic" id="adminWelcome"><summary class="goldbar">Free use license by Dane Rose</summary><div class="learn-sub-body">
     <p class="admin-license"><b>License:</b> This program is free to use for voluntary coherence healing programs offered to support Joe Dispenza’s work. For that intention, you can modify or use this program in any way that helps.</p>
     <p class="admin-license">This program was created by Dane Rose.</p>
-    <details class="learn-sub post-session-dropdown admin-welcome admin-topic" id="adminWelcome"><summary class="goldbar">Introduction from the program's creator</summary><div class="learn-sub-body">
+    <p>Introduction from the program’s creator:</p>
     <video id="adminWelcomeVideo" controls playsinline preload="none" poster="videos/welcome-from-dane.jpg" src="videos/welcome-from-dane.mp4" aria-label="Dane E. Rose: Creating the Coherent Healing Program"></video>
     </div></details>
-    <button type="button" class="goldbar admin-topic-button" id="btnCustomizeToggle" aria-expanded="false"><span class="bar-words">Create and set your group's logo</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <button type="button" class="goldbar admin-topic-button" id="btnCustomizeToggle" aria-expanded="false"><span class="bar-words">Import your group’s logo</span><span class="toggle-sign" aria-hidden="true">+</span></button>
     <div id="customizeSection" class="collapsewrap hidden admin-topic-body">
       <p>Ask an AI to make a round logo for your group, then save the picture and click <b>Upload a circular logo here</b>. Use Preview to check it.</p>
       <p>The logo shows on the Welcome and Thank You pictures. Hide it, or upload your own round one.</p>
@@ -3059,16 +3064,14 @@
       </div>
 
     </div>
-    <button type="button" class="goldbar admin-topic-button" id="btnGithubToggle" aria-expanded="false"><span class="bar-words">Host this program on your own GitHub</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <button type="button" class="goldbar admin-topic-button" id="btnGithubToggle" aria-expanded="false"><span class="bar-words">Host a copy of this program on your own server</span><span class="toggle-sign" aria-hidden="true">+</span></button>
     <div id="githubSection" class="collapsewrap hidden admin-topic-body">
-      <p>GitHub Pages is free, and gives your group its own link.</p>
+      <p>Give your group its own web address and control its version independently. GitHub Pages is a free way to host it, or you can use your own web server.</p>
       <ol><li><b>Download the program file:</b> open <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">healing-hearts-hosting-program.html</a> and press the download button.</li><li><b>Create a free account</b> at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Signing in with Google is easiest.</li><li><b>Create a repository</b> (a folder): click <b>+ &rarr; New repository</b>, name it <b>coherent-healings</b>, leave it <b>Public</b> (anyone can see the file, so keep private details out of it), and click <b>Create repository</b>.</li><li><b>Upload the file:</b> click <b>Add file &rarr; Upload files</b>, drag it in, and click <b>Commit changes</b>, which means save.</li><li><b>Turn on Pages:</b> click <b>Settings &rarr; Pages</b>. Choose exactly these: <b>Deploy from a branch</b>, <b>main</b>, <b>/ (root)</b>. Click <b>Save</b>.</li><li><b>Get your link:</b> wait a minute or two and refresh. With your GitHub user name in place of <b>your-name</b>, your program is at <b>https://your-name.github.io/coherent-healings/healing-hearts-hosting-program.html</b>. Open it to check.</li><li><b>To update later,</b> upload the new file with the same name. Your link and everyone&rsquo;s saved setup stay the same.</li></ol>
 
     </div>
-    <details class="learn-sub post-session-dropdown admin-topic" id="adminGuide"><summary class="goldbar">Edit this program with AI</summary><div class="learn-sub-body">
-      <ol><li>Download <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">the program file</a> and give it to your AI.</li><li>Describe the change you want, and ask it to keep everything else exactly as it is.</li><li>Test the changed file with a pretend session. Upload it to your GitHub repository using the same file name.</li></ol>
-    </div></details>
-    <details class="learn-sub post-session-dropdown admin-topic" id="scienceAdminSettings"><summary class="goldbar">Set email address for science gathering</summary><div class="learn-sub-body">
+    <details class="learn-sub post-session-dropdown admin-topic" id="scienceAdminSettings"><summary class="goldbar">Set up your science gathering</summary><div class="learn-sub-body">
+      <p>Set the address that receives science reports and customize the messages that link to the forms. Test with a pretend healing before collecting real information.</p>
       <div class="rowline">
         <span class="lbl" style="width:auto">Science reports go to this email</span>
         <input type="email" id="scienceEmail" value="openheartsscience@gmail.com" style="flex:1; min-width:220px">
@@ -3079,13 +3082,43 @@
       <textarea id="postTemplate" rows="4" style="width:100%">Everyone else, if you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!</textarea>
 
     </div></details>
-    <button type="button" class="goldbar admin-topic-button" id="btnAdminToggle" aria-expanded="false"><span class="bar-words">Other group settings</span><span class="toggle-sign" aria-hidden="true">+</span></button>
-    <div id="adminSection" class="collapsewrap hidden admin-topic-body">
-      <p>Your settings are saved in this browser. Share them with hosts under <b>Preparing for your next hosting → Send my setup to a new host</b>.</p>
-      <h3 style="margin-top:22px;">Group event time zone</h3>
-      <div class="rowline"><label for="groupEventTimeZone" class="lbl" style="width:auto">Time zone for announcements</label><select id="groupEventTimeZone"><option value="Etc/GMT+5" data-short="EST" selected>EST (UTC−5, fixed)</option><option value="America/New_York" data-short="ET">Eastern time (seasonal)</option><option value="America/Chicago" data-short="CT">Central time (seasonal)</option><option value="America/Denver" data-short="MT">Mountain time (seasonal)</option><option value="America/Los_Angeles" data-short="PT">Pacific time (seasonal)</option><option value="America/Costa_Rica" data-short="CST">Costa Rica (UTC−6)</option><option value="UTC" data-short="UTC">UTC</option><option value="Europe/London" data-short="UK time">United Kingdom</option><option value="Asia/Bangkok" data-short="ICT">Thailand (UTC+7)</option><option value="Asia/Manila" data-short="PHT">Philippines (UTC+8)</option></select></div>
-      <p class="hint">Today, announcement times and the meeting bell use this group time zone. Send your setup file to hosts to share this setting.</p>
-      <h3 style="margin-top:22px;">Healees</h3>
+    <details class="learn-sub post-session-dropdown admin-topic" id="adminDefaultBackgrounds"><summary class="goldbar">Change default background images</summary><div class="learn-sub-body">
+    <div class="panel" id="backgroundPanel">
+    <h2>Background Images</h2>
+    <div class="rowline">
+      <span class="lbl">Opening image</span>
+      <button id="btnImgOpening">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
+      <span class="hint" id="hintImgOpening" style="margin:0">the welcome picture is built in — it gently sparkles</span>
+    </div>
+    <div class="rowline">
+      <span class="lbl">Healees backdrop</span>
+      <button id="btnImgHealees">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
+      <span class="hint" id="hintImgHealees" style="margin:0">the moonlit pond is built in</span>
+    </div>
+    <div class="rowline">
+      <span class="lbl">Closing image</span>
+      <button id="btnImgClosing">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="closing">Preview</button>
+      <span class="hint" id="hintImgClosing" style="margin:0">the thank-you picture is built in — it gently sparkles</span>
+    </div>
+    <div class="rowline">
+      <span class="lbl"></span>
+      <button id="btnImgReset">Restore the built-in pictures</button>
+    </div>
+    <div class="rowline">
+      <span class="lbl">Center of opening page</span>
+      <input type="text" id="inOpenText" value="LOVE HEALS ALL" placeholder="Words in the center of the opening page" style="flex:1">
+      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
+    </div>
+    <div class="hint">Wide pictures (16 by 9) fit best. Other shapes zoom in to fill the page.</div>
+  </div>
+
+
+
+    </div></details>
+    <details class="learn-sub post-session-dropdown admin-topic" id="adminHealeeDefaults"><summary class="goldbar">Change defaults for number of healees shown per page</summary><div class="learn-sub-body">
       <div class="rowline">
         <label class="lbl" style="width:auto" for="maxHealees">Most healees shown at one time</label>
         <select id="maxHealees" aria-label="Most healees shown at one time">
@@ -3093,7 +3126,10 @@
         </select>
       </div>
       <p class="hint">Extra photos and names stay saved, and come back if you raise the number.</p>
-      <h3 style="margin-top:22px;">Music tracks</h3>
+      <div class="rowline"><label class="lbl" for="adminPerPage" style="width:auto">Default number of healees per page</label><select id="adminPerPage" aria-label="Default number of healees per page"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <p class="hint">The setting is used for the next session. Share your setup file with hosts to give them the same defaults.</p>
+    </div></details>
+    <details class="learn-sub post-session-dropdown admin-topic" id="adminMusicDefaults"><summary class="goldbar">Change default music</summary><div class="learn-sub-body">
       <div class="rowline">
         <label class="lbl" style="width:auto" for="maxTracks">Most music tracks in one session</label>
         <select id="maxTracks" aria-label="Most music tracks in one session">
@@ -3101,6 +3137,15 @@
         </select>
       </div>
       <p class="hint">Extra songs stay saved, and come back if you raise the number.</p>
+      <p>Choose the tracks you want your group to start with. These are the current tracks saved in your setup; send your setup file to hosts to give them the same music. To use a personal audio file, upload it in the main Music and Meditation Tracks section.</p>
+      <div id="adminDefaultSongs"></div>
+    </div></details>
+    <details class="learn-sub post-session-dropdown admin-topic" id="adminGuide"><summary class="goldbar">Change the programming of this app</summary><div class="learn-sub-body">
+      <ol><li>Download <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">the program file</a> and give it to your AI.</li><li>Describe the change you want, and ask it to keep everything else exactly as it is.</li><li>Test the changed file with a pretend session. Upload it to your GitHub repository using the same file name.</li></ol>
+      <button type="button" class="goldbar admin-topic-button" id="btnAdminToggle" aria-expanded="false"><span class="bar-words">Advanced program settings</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <div id="adminSection" class="collapsewrap hidden admin-topic-body">
+      <div class="rowline"><label for="groupEventTimeZone" class="lbl" style="width:auto">Time zone for announcements</label><select id="groupEventTimeZone"><option value="Etc/GMT+5" data-short="EST" selected>EST (UTC−5, fixed)</option><option value="America/New_York" data-short="ET">Eastern time (seasonal)</option><option value="America/Chicago" data-short="CT">Central time (seasonal)</option><option value="America/Denver" data-short="MT">Mountain time (seasonal)</option><option value="America/Los_Angeles" data-short="PT">Pacific time (seasonal)</option><option value="America/Costa_Rica" data-short="CST">Costa Rica (UTC−6)</option><option value="UTC" data-short="UTC">UTC</option><option value="Europe/London" data-short="UK time">United Kingdom</option><option value="Asia/Bangkok" data-short="ICT">Thailand (UTC+7)</option><option value="Asia/Manila" data-short="PHT">Philippines (UTC+8)</option></select></div>
+      <p class="hint">Today, announcement times and the meeting bell use this group time zone. Send your setup file to hosts to share this setting.</p>
       <h3 style="margin-top:22px;">Tutorial videos</h3>
       <p>Paste your own YouTube links. Each button shows once you add its video.</p>
       <div class="tutorialfield">
@@ -3159,42 +3204,9 @@ In Zoom share Portion of Screen, with the box around the picture.
 Press the space bar. Your script begins.</textarea>
       </div>
 
-      <details class="learn-sub post-session-dropdown"><summary class="goldbar">Default background images</summary><div class="learn-sub-body">
-    <div class="panel" id="backgroundPanel">
-    <h2>Background Images</h2>
-    <div class="rowline">
-      <span class="lbl">Opening image</span>
-      <button id="btnImgOpening">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
-      <span class="hint" id="hintImgOpening" style="margin:0">the welcome picture is built in — it gently sparkles</span>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Healees backdrop</span>
-      <button id="btnImgHealees">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
-      <span class="hint" id="hintImgHealees" style="margin:0">the moonlit pond is built in</span>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Closing image</span>
-      <button id="btnImgClosing">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="closing">Preview</button>
-      <span class="hint" id="hintImgClosing" style="margin:0">the thank-you picture is built in — it gently sparkles</span>
-    </div>
-    <div class="rowline">
-      <span class="lbl"></span>
-      <button id="btnImgReset">Restore the built-in pictures</button>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Center of opening page</span>
-      <input type="text" id="inOpenText" value="LOVE HEALS ALL" placeholder="Words in the center of the opening page" style="flex:1">
-      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
-    </div>
-    <div class="hint">Wide pictures (16 by 9) fit best. Other shapes zoom in to fill the page.</div>
-  </div>
 
-
-      </div></details>
-    </div>
+      </div>
+    </div></details>
   </div><!-- /adminSetupSection -->
   </div><!-- /moreInfoBox -->
 
@@ -3857,6 +3869,7 @@ Press the space bar. Your script begins.</textarea>
       row.classList.toggle('sel', !!s && s === currentObj);
     });
     renderPlayingMark();
+    renderAdminDefaultSongs();
   }
   function renderPlayingMark() {
     var d = decks[activeDeck];
@@ -4113,6 +4126,21 @@ Press the space bar. Your script begins.</textarea>
     syncTracks();
     if (!currentObj) currentObj = slots[i];
     renderList(); queueSave();
+  }
+  function renderAdminDefaultSongs() {
+    var box=document.getElementById('adminDefaultSongs');
+    if (!box || !songLibrary || !Array.isArray(slots)) return;
+    box.textContent='';
+    for(var i=0;i<maxTracks;i++) (function(i) {
+      var line=document.createElement('div'); line.className='rowline';
+      var label=document.createElement('label'); label.className='lbl'; label.textContent='Default track '+(i+1)+':';
+      var sel=document.createElement('select'); sel.setAttribute('aria-label','Default track '+(i+1)); sel.style.flex='1';
+      var current=slots[i], initial=document.createElement('option'); initial.value=''; initial.textContent=current?current.name:'No track selected'; sel.appendChild(initial);
+      songLibrary.forEach(function(song,idx){if(song.personal)return;var op=document.createElement('option');op.value=String(idx);op.textContent=song.name;sel.appendChild(op);});
+      if(current){var clear=document.createElement('option');clear.value='clear';clear.textContent='Clear this default track';sel.appendChild(clear);}
+      sel.addEventListener('change',function(){if(this.value==='')return;if(this.value==='clear'){var cl=document.querySelector('#tslot'+(i+1)+' .tslot-clear');if(cl)cl.click();}else useLibrarySong(i,+this.value);});
+      line.appendChild(label);line.appendChild(sel);box.appendChild(line);
+    })(i);
   }
   function bindLibraryButtons() {
     [0, 1, 2, 3, 4, 5].forEach(function (i) {
@@ -5821,6 +5849,8 @@ Press the space bar. Your script begins.</textarea>
     });
   })();
   function renderFaces() {
+    var ad=document.getElementById('adminPerPage');
+    if(ad){Array.prototype.forEach.call(ad.options,function(o){o.disabled=+o.value>maxHealees;});ad.value=String(perPage);}
     var row = document.getElementById('facesRow');
     row.innerHTML = '';
     var loaded = loadedHealees();
@@ -6025,6 +6055,7 @@ Press the space bar. Your script begins.</textarea>
   window.addEventListener('resize', turnHealees);
   chipGroup('pageChips', 'pages', function (v) { perPage = Math.min(+v, maxHealees); healeePage = 0; renderFaces(); });
   document.querySelector('#pageChips [data-pages="2"]').classList.add('on');
+  document.getElementById('adminPerPage').addEventListener('change',function(){var c=document.querySelector('#pageChips [data-pages="'+this.value+'"]');if(c)c.click();queueSave();});
   document.getElementById('maxHealees').addEventListener('change', function () {
     applyMaxHealees(); renderSlots(); renderFaces(); if (typeof refreshPost === 'function') refreshPost();
   });
