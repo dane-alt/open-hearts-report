@@ -2306,6 +2306,7 @@
   #mainParts { margin-top:26px; } #mainParts > .optional-part { margin-top:14px; } #mainParts > .optional-part:first-child { margin-top:0; }
   #moreInfoBox > .optional-part { margin-top:16px; } #moreInfoBox > .optional-part:first-child { margin-top:0; }
   #btnScienceToggle.goldbar { display:block; }
+  #sciencePart { margin-top:14px; }
   #btnAdminSetupToggle { margin-top:22px; }
   .partbox { margin-top:10px; padding:14px 16px 16px; border:1px solid #333; border-radius:14px; } .partbox > .infovideo { margin-top:0; }
   .partbox ul { padding-left:1.25em; margin:10px 0; font-size:17px; } .partbox > ul li { margin:0 0 8px; line-height:1.45; }
@@ -2604,64 +2605,10 @@
       </div>
     </div>
 
-    <div class="optional-part">
-  <button type="button" class="goldbar" id="btnScienceToggle" aria-expanded="false" data-video="Gather Data For Science Today" aria-controls="scienceSection"><span class="bar-words">Gather Data For Science Today</span><span class="toggle-sign" aria-hidden="true">+</span></button>
-  <div id="scienceSection" class="collapsewrap hidden">
-  <div class="science-divider" style="position:relative; margin:34px 0 22px; text-align:center;">
-    <button type="button" class="closex" id="scienceClose" aria-label="Close" style="top:26px;">&times;</button>
-    <div style="border-top:3px solid #dfbc6d;"></div>
-    <div style="font-size:21px; font-weight:700; color:#dfbc6d; margin-top:14px; padding:0 44px;">Below this line is only for healings where scientific data will be gathered</div>
-    <div style="border-bottom:3px solid #dfbc6d; margin-top:14px;"></div>
-  </div>
 
-  <!-- TONIGHT -->
-  <div class="panel" id="healeePanel">
-    <h2>For your healees</h2>
-    <p class="hint" style="margin-top:0">Paste this in the Zoom chat on the Thank You page.</p>
-    <textarea id="healeePost" rows="12" style="width:100%; field-sizing:content" readonly aria-label="Message for your healees"></textarea>
-    <div class="rowline"><button type="button" id="btnHealeeLink">Copy for healees</button></div>
-  </div>
-  <div class="panel">
-    <h2>For everyone else who&rsquo;d like to share</h2>
-    <p class="hint" style="margin-top:0">Optional. Paste this in the Zoom chat on the Thank You page. It opens a short form.</p>
-    <textarea id="postText" rows="4" style="width:100%" readonly aria-label="Message for everyone else"></textarea>
-    <div class="rowline"><button type="button" id="btnLink">Copy for everyone else</button></div>
-  </div>
-  <div class="panel bigform">
-    <h2>Your host report</h2>
-    <p class="hint" style="margin-top:0">One minute, after your session.</p>
-    <div class="rowline" style="justify-content:center;">
-      <label class="lbl" style="width:auto" for="hostHeld">Healees held</label>
-      <input type="text" id="hostHeld" inputmode="numeric" maxlength="3" style="width:90px; flex:0 0 90px">
-      <label class="lbl" style="width:auto" for="hostTotal">People on Zoom</label>
-      <input type="text" id="hostTotal" inputmode="numeric" maxlength="4" style="width:90px; flex:0 0 90px">
-    </div>
-    <p class="hint" style="text-align:center;">Healees held fills in by itself from their names and photos.</p>
-    <p style="margin:18px 0 6px; text-align:center;">Were they on the Zoom?</p>
-    <div id="hostPresence"></div>
-    <label style="display:block; margin-top:18px;" id="hostBoostLabel">How much did it boost your well-being?</label>
-    <div class="chips" id="hostBoostChips" role="group" aria-labelledby="hostBoostLabel" style="margin-top:6px;"><button type="button" class="chip" data-boost="0">0%</button><button type="button" class="chip" data-boost="10">10%</button><button type="button" class="chip" data-boost="20">20%</button><button type="button" class="chip" data-boost="30">30%</button><button type="button" class="chip" data-boost="40">40%</button><button type="button" class="chip" data-boost="50">50%</button><button type="button" class="chip" data-boost="60">60%</button><button type="button" class="chip" data-boost="70">70%</button><button type="button" class="chip" data-boost="80">80%</button><button type="button" class="chip" data-boost="90">90%</button><button type="button" class="chip" data-boost="100">100%</button></div>
-    <label style="display:block; margin-top:18px;" for="hostShiftText">Did anything extraordinary happen?</label>
-    <textarea id="hostShiftText"></textarea>
-    <div class="rowline">
-      <label class="lbl" style="width:auto" for="hostName">Your first name</label>
-      <input type="text" id="hostName" style="flex:1">
-      <label class="lbl" style="width:auto" for="hostEmail">Your email</label>
-      <input type="email" id="hostEmail" style="flex:1">
-    </div>
-    <div class="submitbox">
-      <p class="authline" style="margin-top:0;">By sending, you agree that our admins and AI may read this to advance science. Your name and email stay private. Reports we share carry a number, not your name.</p>
-      <button type="button" id="hostSubmit">Send my report</button>
-      <p id="hostSay" class="hint" role="status" style="text-align:center; font-size:17px;"></p>
-      <textarea id="hostCopy" class="hidden" rows="8" readonly aria-label="Your report, to copy"></textarea>
-      <button type="button" id="hostByMail" class="hidden" style="display:block; margin:10px auto 0;">Send it by email</button>
-    </div>
-  </div>
-  </div><!-- /scienceSection -->
-    </div>
 
     <div class="optional-part" id="bgPart">
-      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" data-video="Use your own background image" aria-controls="bgShop"><span class="bar-words">Use your own background image</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+      <button type="button" class="goldbar" id="btnBackgrounds" aria-expanded="false" data-video="Use your own background image" aria-controls="bgShop"><span class="bar-words">Use your own background images</span><span class="toggle-sign" aria-hidden="true">+</span></button>
       <div id="bgShop" style="display:none">
         <div class="bghelp">Press an image, and upload your own. A box then lets you put our text over it. Preview it before you host.</div>
         <div class="bgsize"><b>Best size: 1920 × 1080 pixels</b><span>Wide, 16:9. Other shapes zoom in to fill the page, and you see first what is cut off.</span><span>Dots per inch (DPI) make no difference on a screen. Keep a GIF under 10 MB.</span></div>
@@ -2676,7 +2623,7 @@
     </div>
   </div>
 
-  <button type="button" class="goldbar mainbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words more-name">In-depth Tutorials and Features</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <button type="button" class="goldbar" id="btnMoreInfo" aria-expanded="false" aria-controls="moreInfoBox"><span class="bar-words more-name">In-depth Tutorials and Features</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="moreInfoBox" style="display:none">
     <div class="optional-part">
       <button type="button" class="goldbar" id="btnZoom" aria-expanded="false" aria-controls="zoomPart" data-video="Learn about Zoom"><span class="bar-words">All about Zoom</span><span class="toggle-sign" aria-hidden="true">+</span></button>
@@ -3302,6 +3249,62 @@ Press the space bar. Your script begins.</textarea>
     <button type="button" class="firsttime-close-bottom" id="adminSetupCloseBottom">&times; Close this screen</button>
   </div><!-- /adminSetupSection -->
   </div><!-- /moreInfoBox -->
+
+    <div class="optional-part" id="sciencePart">
+  <button type="button" class="goldbar" id="btnScienceToggle" aria-expanded="false" data-video="Gather Data For Science Today" aria-controls="scienceSection"><span class="bar-words">Gather Data For Science Today</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <div id="scienceSection" class="collapsewrap hidden">
+  <div class="science-divider" style="position:relative; margin:34px 0 22px; text-align:center;">
+    <button type="button" class="closex" id="scienceClose" aria-label="Close" style="top:26px;">&times;</button>
+    <div style="border-top:3px solid #dfbc6d;"></div>
+    <div style="font-size:21px; font-weight:700; color:#dfbc6d; margin-top:14px; padding:0 44px;">Below this line is only for healings where scientific data will be gathered</div>
+    <div style="border-bottom:3px solid #dfbc6d; margin-top:14px;"></div>
+  </div>
+
+  <!-- TONIGHT -->
+  <div class="panel" id="healeePanel">
+    <h2>For your healees</h2>
+    <p class="hint" style="margin-top:0">Paste this in the Zoom chat on the Thank You page.</p>
+    <textarea id="healeePost" rows="12" style="width:100%; field-sizing:content" readonly aria-label="Message for your healees"></textarea>
+    <div class="rowline"><button type="button" id="btnHealeeLink">Copy for healees</button></div>
+  </div>
+  <div class="panel">
+    <h2>For everyone else who&rsquo;d like to share</h2>
+    <p class="hint" style="margin-top:0">Optional. Paste this in the Zoom chat on the Thank You page. It opens a short form.</p>
+    <textarea id="postText" rows="4" style="width:100%" readonly aria-label="Message for everyone else"></textarea>
+    <div class="rowline"><button type="button" id="btnLink">Copy for everyone else</button></div>
+  </div>
+  <div class="panel bigform">
+    <h2>Your host report</h2>
+    <p class="hint" style="margin-top:0">One minute, after your session.</p>
+    <div class="rowline" style="justify-content:center;">
+      <label class="lbl" style="width:auto" for="hostHeld">Healees held</label>
+      <input type="text" id="hostHeld" inputmode="numeric" maxlength="3" style="width:90px; flex:0 0 90px">
+      <label class="lbl" style="width:auto" for="hostTotal">People on Zoom</label>
+      <input type="text" id="hostTotal" inputmode="numeric" maxlength="4" style="width:90px; flex:0 0 90px">
+    </div>
+    <p class="hint" style="text-align:center;">Healees held fills in by itself from their names and photos.</p>
+    <p style="margin:18px 0 6px; text-align:center;">Were they on the Zoom?</p>
+    <div id="hostPresence"></div>
+    <label style="display:block; margin-top:18px;" id="hostBoostLabel">How much did it boost your well-being?</label>
+    <div class="chips" id="hostBoostChips" role="group" aria-labelledby="hostBoostLabel" style="margin-top:6px;"><button type="button" class="chip" data-boost="0">0%</button><button type="button" class="chip" data-boost="10">10%</button><button type="button" class="chip" data-boost="20">20%</button><button type="button" class="chip" data-boost="30">30%</button><button type="button" class="chip" data-boost="40">40%</button><button type="button" class="chip" data-boost="50">50%</button><button type="button" class="chip" data-boost="60">60%</button><button type="button" class="chip" data-boost="70">70%</button><button type="button" class="chip" data-boost="80">80%</button><button type="button" class="chip" data-boost="90">90%</button><button type="button" class="chip" data-boost="100">100%</button></div>
+    <label style="display:block; margin-top:18px;" for="hostShiftText">Did anything extraordinary happen?</label>
+    <textarea id="hostShiftText"></textarea>
+    <div class="rowline">
+      <label class="lbl" style="width:auto" for="hostName">Your first name</label>
+      <input type="text" id="hostName" style="flex:1">
+      <label class="lbl" style="width:auto" for="hostEmail">Your email</label>
+      <input type="email" id="hostEmail" style="flex:1">
+    </div>
+    <div class="submitbox">
+      <p class="authline" style="margin-top:0;">By sending, you agree that our admins and AI may read this to advance science. Your name and email stay private. Reports we share carry a number, not your name.</p>
+      <button type="button" id="hostSubmit">Send my report</button>
+      <p id="hostSay" class="hint" role="status" style="text-align:center; font-size:17px;"></p>
+      <textarea id="hostCopy" class="hidden" rows="8" readonly aria-label="Your report, to copy"></textarea>
+      <button type="button" id="hostByMail" class="hidden" style="display:block; margin:10px auto 0;">Send it by email</button>
+    </div>
+  </div>
+  </div><!-- /scienceSection -->
+    </div>
 
   <div id="programVersion"></div>
 
