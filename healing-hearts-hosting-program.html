@@ -1029,7 +1029,11 @@
   .emergency-fields label { display:block; margin-bottom:6px; color:#eee; }
   .emergency-fields input { width:100%; box-sizing:border-box; }
   .emergency-fields .wide { grid-column:1 / -1; }
-  .emergency-preview { margin:20px auto 0; width:100%; max-width:420px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  .emergency-preview { margin:20px auto 0; width:100%; max-width:700px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  .emergency-copy-actions { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:700px; margin:14px auto 0; }
+  .emergency-copy-instructions { max-width:700px; margin:16px auto; padding-left:26px; color:#fff; line-height:1.5; text-align:left; }
+  .emergency-copy-instructions li { margin-bottom:12px; }
+  @media(max-width:640px) { .emergency-preview { max-width:340px; grid-template-columns:1fr; gap:0; } .emergency-copy-actions { max-width:340px; grid-template-columns:1fr; gap:8px; } }
   /* Wide template (1600x1000): blue image full-bleed edge to edge, no
      frame or border to crop, title overlay high in the sky only. */
   /* Verified Healing Sessions template: picture as-is, caption below. */
@@ -1052,6 +1056,7 @@
   #btnEmergencyOther { display:block; width:100%; margin-top:12px; padding:16px; font-size:19px; font-weight:bold;
     background:#2e2e2e; color:#fff; border:1px solid #999; border-radius:12px; cursor:pointer; }
   #btnEmergencyOther.step2 { font-size:20px; background:#dfbc6d; color:#000; border-color:#dfbc6d; }
+  .emergency-copy-actions #btnEmergencyCopy, .emergency-copy-actions #btnEmergencyOther { margin:0; min-height:56px; padding:12px; }
   #emergencyDate, #emergencyTime { width:100%; max-width:240px; min-height:64px; padding:14px 16px; font-size:24px; font-weight:bold; border-radius:12px; }
   .announce-date-time { max-width:240px; min-width:0; }
   .emergency-fields label[for="emergencyDate"], .emergency-fields label[for="emergencyTime"] { font-size:19px; font-weight:bold; }
@@ -2430,8 +2435,15 @@
       </div>
       <figcaption class="emergency-caption" id="emergencyPreviewCaption"></figcaption>
     </figure>
-    <button type="button" id="btnEmergencyCopy">Copy this announcement</button>
-    <p class="hint" id="emergencyHow1" style="text-align:center">Pick your WhatsApp group, check the image and caption together, then press Send.</p>
+    <div class="emergency-copy-actions">
+      <button type="button" id="btnEmergencyCopy">1. Copy image</button>
+      <button type="button" id="btnEmergencyOther" class="step2">2. Copy caption</button>
+    </div>
+    <ol class="emergency-copy-instructions" id="emergencyHow1">
+      <li>Click <b>Copy image</b>. Open WhatsApp, choose your chat and paste the image. <b>Do not click Send yet.</b></li>
+      <li>Come back here and click <b>Copy caption</b>. Return to WhatsApp. Click the caption field below the image and paste the text.</li>
+      <li>Check that the image and caption are together, then click <b>Send</b>. They will be one WhatsApp message, with readable text and clickable links. You can forward that single message to your other chats.</li>
+    </ol>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
@@ -9284,67 +9296,39 @@ Press the space bar. Your script begins.</textarea>
       cv.toBlob(function (blob) { if (blob && imgEl.src === src && !posterTimer) postPng = blob; }, 'image/png'); /* the only kind a computer can paste */
     }
     if (imgEl) { imgEl.addEventListener('load', preparePicture); if (imgEl.complete) preparePicture(); }
-    /* The announcement is one image with a real, accessible text caption.
-       Use native file+text sharing wherever supported. Windows WhatsApp's
-       custom link can prefill text but cannot carry a file with it; copy
-       the picture and prefill the caption, then let the host paste and
-       verify before sending. Keep one primary control. */
-    var btn1 = document.getElementById('btnEmergencyCopy');
-    var how1 = document.getElementById('emergencyHow1');
-    var mac = /Mac/.test(navigator.platform || ''), apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (mac && navigator.maxTouchPoints > 1);
-    var keys = mac ? 'Command + V' : 'Ctrl + V';
+    /* WhatsApp combines the picture with its caption when the user sends
+       them together. Copy each separately and do not open/send a text-only
+       WhatsApp message: that produces a link preview instead of the picture. */
+    var btn1 = document.getElementById('btnEmergencyCopy'), btn2 = document.getElementById('btnEmergencyOther');
     function say(t) { statusEl.textContent = t; }
-    function way() {
-      try {
-        var trial = postFile || new File(['x'], 'x.jpg', { type: 'image/jpeg' });
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [trial], text: announcementText() })) return 'share';
-      } catch (e) {}
-      return window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? 'copy' : 'save';
-    }
-    function describeWay() {
-      var w = way();
-      if (w === 'share') {
-        how1.textContent = 'Choose WhatsApp and your group. Check that the picture and the caption are together before pressing Send. If the caption is missing, select the text above, copy it and paste it below the picture.';
-      } else if (w === 'copy') {
-        how1.textContent = 'Copies the picture and opens WhatsApp with the text. Choose your group, paste the picture using ' + keys + ', and check the caption below it. If the caption is missing, copy the text above and paste it into WhatsApp’s caption field before pressing Send.';
-      } else {
-        how1.textContent = 'Saves the picture and copies the caption if permitted. Add the picture in WhatsApp, paste the caption underneath, then press Send.';
-      }
-    }
-    describeWay();
     function copyCaption() {
       var msg = announcementText();
       function old() {
         var t = document.createElement('textarea'); t.value = msg; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); } catch (e) {} t.remove();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove();
+        say(ok ? 'Caption copied. Paste it into the caption field below your image in WhatsApp, then click Send.' : 'Select and copy the caption text above, then paste it under your picture in WhatsApp.');
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(old); else old();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () {
+          say('Caption copied. Paste it into the caption field below your image in WhatsApp, then click Send.');
+        }, old);
+      } else old();
     }
     btn1.addEventListener('click', function () {
       if (!ready()) return;
-      var w = way(), caption = announcementText();
-      if (!postFile || (w === 'copy' && !postPng)) { say('The picture is still loading. Try again in a moment.'); return; }
-      if (w === 'share') {
-        if (apple) copyCaption();
-        navigator.share({ files: [postFile], text: caption }).then(function () {
-          say('Share sheet closed. In WhatsApp, check that the text is the caption below the picture before pressing Send.');
-        }, function (err) {
-          say(err && err.name === 'AbortError' ? 'Nothing was shared.' : 'Could not share the image and caption here. Save the image and copy its caption above.');
-        });
-      } else if (w === 'copy') {
-        var open = function () { var a = document.createElement('a'); a.href = 'whatsapp://send?text=' + encodeURIComponent(caption); document.body.appendChild(a); a.click(); a.remove(); };
-        navigator.clipboard.write([new ClipboardItem({ 'image/png': postPng })]).then(function () {
-          open(); say('Picture copied. In WhatsApp, choose your group and press ' + keys + '. Verify the caption below the picture before you send.');
-        }, function () {
-          say('The picture could not be copied. Right-click the picture above, choose Copy image, and paste it into WhatsApp. Select and copy the caption above if needed.');
-        });
-      } else {
-        copyCaption();
+      if (!postFile || !postPng) { say('The picture is still loading. Try again in a moment.'); return; }
+      function savePicture() {
         var a = document.createElement('a'), url = URL.createObjectURL(postFile); a.href = url; a.download = postFile.name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-        say('Picture saved. In WhatsApp, attach it and paste the caption into the caption field. Check both before sending.');
+        say('Image saved. In WhatsApp, attach the saved picture. Do not click Send yet. Return here and click Copy caption.');
       }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': postPng })]).then(function () {
+          say('Image copied. Open WhatsApp and paste the image, but do not click Send yet. Return here and click Copy caption.');
+        }, savePicture);
+      } else savePicture();
     });
+    btn2.addEventListener('click', function () { if (ready()) copyCaption(); });
     renderEmergency();
     setTimeout(renderEmergency, 600);
   })();
