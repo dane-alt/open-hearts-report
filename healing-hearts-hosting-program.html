@@ -9239,20 +9239,22 @@ Press the space bar. Your script begins.</textarea>
         g.fillStyle=color; g.fillText(text,540,y);
       }
       g.textAlign='center'; g.textBaseline='middle'; g.shadowColor='rgba(4,8,28,.8)'; g.shadowBlur=6; g.shadowOffsetY=2;
-      line(names?'For '+names:'',60,825,'#fff7e2');
-      line(host?'Hosted by: '+host:'',56,950,'#fff7e2');
+      line(names?'For '+names:'',78,912,'#fff7e2');
+      line(host?'Hosted by: '+host:'',56,1075,'#fff7e2');
     }
     var plainPic = new Image(), ownPic = false, posterTimer = 0;
     function drawPoster() {
       posterTimer = 0;
       if (ownPic || !imgEl || !plainPic.naturalWidth) return;
       var names=nameEl.value.trim(), host=hostEl.value.trim();
-      var cv=document.createElement('canvas'), g=cv.getContext('2d'), bottomStart=host?1010:920, bottomStrip=80;
-      cv.width=1080; cv.height=bottomStart+bottomStrip;
-      var sx=plainPic.naturalWidth/1080, sy=plainPic.naturalHeight/1350;
-      /* Keep the original upper artwork and move its original lower gold border up. */
-      g.drawImage(plainPic,0,0,plainPic.naturalWidth,bottomStart*sy,0,0,1080,bottomStart);
-      g.drawImage(plainPic,0,(1350-bottomStrip)*sy,plainPic.naturalWidth,bottomStrip*sy,0,bottomStart,1080,bottomStrip);
+      var cv=document.createElement('canvas'), g=cv.getContext('2d'), bottomStart=host?1010:920, bottomStrip=80, added=125, gapTop=840, gapEnd=853;
+      cv.width=1080; cv.height=bottomStart+added+bottomStrip;
+      var sy=plainPic.naturalHeight/1350;
+      /* Keep title and artwork, extend the dark space before the original heart, then preserve the original frame. */
+      g.drawImage(plainPic,0,0,plainPic.naturalWidth,gapTop*sy,0,0,1080,gapTop);
+      g.drawImage(plainPic,0,gapTop*sy,plainPic.naturalWidth,(gapEnd-gapTop)*sy,0,gapTop,1080,gapEnd-gapTop+added);
+      g.drawImage(plainPic,0,gapEnd*sy,plainPic.naturalWidth,(bottomStart-gapEnd)*sy,0,gapEnd+added,1080,bottomStart-gapEnd);
+      g.drawImage(plainPic,0,(1350-bottomStrip)*sy,plainPic.naturalWidth,bottomStrip*sy,0,bottomStart+added,1080,bottomStrip);
       drawPost(g,names,host);
       imgEl.src=cv.toDataURL('image/jpeg',0.93);
     }
