@@ -6189,6 +6189,7 @@ Press the space bar. Your script begins.</textarea>
     document.getElementById('btnAdminSetupToggle').addEventListener('click', function () {
       var sec = document.getElementById('adminSetupSection');
       if (sec.classList.contains('hidden')) return;
+      document.getElementById('btnAdminSetupToggle').scrollIntoView({ behavior:'smooth', block:'start' });
       [['btnCustomizeToggle','customizeSection'],['btnAdminToggle','adminSection'],['btnGithubToggle','githubSection']]
         .forEach(function (pair) {
           var s2 = document.getElementById(pair[1]), b2 = document.getElementById(pair[0]);
