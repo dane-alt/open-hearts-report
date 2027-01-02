@@ -2357,7 +2357,12 @@
   /* Welcome to the admin section (Dane, 2026-12-29) */
   .admin-welcome { margin:0 0 18px; }
   #adminSetupSection:not(.hidden) { display:flow-root; }
-  #adminWelcome { margin-top:84px; }
+  #btnAdminSetupToggle[aria-expanded="true"] { border-radius:12px 12px 0 0; }
+  #adminSetupSection { border:1px solid #5d5d5d; border-top:0; border-radius:0 0 12px 12px; padding:14px 18px; box-sizing:border-box; }
+  #adminSetupSection .admin-license { margin:0 0 12px; font-size:19px; line-height:1.4; }
+  #adminSetupSection .admin-topic, #adminSetupSection .admin-topic-button { margin:12px 0 0; }
+  #adminSetupSection .admin-topic-body { padding:12px 16px; border:1px solid #555; border-radius:0 0 12px 12px; }
+  #adminSetupSection .admin-topic-button[aria-expanded="true"] { border-radius:12px 12px 0 0; }
   .admin-welcome > .learn-sub-body { padding:14px 18px 18px !important; }
   .admin-welcome video { display:block; width:100%; height:auto; aspect-ratio:16/9; max-width:760px; background:#000; border-radius:12px; margin:14px auto 4px; }
 
@@ -3033,108 +3038,50 @@
     </div>
   </div>
 
-  <button type="button" class="quietbtn" id="btnAdminSetupToggle" aria-expanded="false" style="font-size:20px; padding:20px 18px;"><span>If you are an administrator adapting this app for a new group</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+  <button type="button" class="quietbtn" id="btnAdminSetupToggle" aria-expanded="false"><span>Administrator settings for a new group</span><span class="toggle-sign" aria-hidden="true">+</span></button>
   <div id="adminSetupSection" class="collapsewrap hidden">
-    <button type="button" class="closex" id="adminSetupClose" aria-label="Close" style="top:34px;">&times;</button>
-  <details class="learn-sub post-session-dropdown admin-welcome" id="adminWelcome" open><summary class="goldbar">Welcome to the admin section</summary><div class="learn-sub-body">
-    <h3>License and intention to use this program</h3>
-    <ul><li>It is free to use, free of charge.</li><li>It is free to modify.</li></ul>
-    <h3>About Dane E. Rose</h3>
-    <p>Chairman of the Board, Happiness Data, and creator of this program. Watch a brief video here.</p>
+    <p class="admin-license"><b>License:</b> This program is free to use for voluntary coherence healing programs offered to support Joe Dispenza’s work. For that intention, you can modify or use this program in any way that helps.</p>
+    <p class="admin-license">This program was created by Dane Rose.</p>
+    <details class="learn-sub post-session-dropdown admin-welcome admin-topic" id="adminWelcome"><summary class="goldbar">Introduction from the program's creator</summary><div class="learn-sub-body">
     <video id="adminWelcomeVideo" controls playsinline preload="none" poster="videos/welcome-from-dane.jpg" src="videos/welcome-from-dane.mp4" aria-label="Dane E. Rose: Creating the Coherent Healing Program"></video>
-  </div></details>
-  <details class="learn-sub post-session-dropdown admin-welcome" id="adminTutorialIntro"><summary class="goldbar">Tutorial: adapt this program to your group</summary><div class="learn-sub-body adminguide">
-    <ol>
-      <li><b>Logo:</b> <a href="#adminLogoRow" id="linkTutorialLogo">upload your own round logo</a>, or hide it.</li>
-      <li><b>Pictures and opening words:</b> <a href="#backgroundPanel">replace them under Background Images</a>. Press Preview to see each one.</li>
-      <li><b>Healees and music:</b> under <b>Admin configuration</b>, set how many of each to show.</li>
-      <li><b>Reports, script and checklist:</b> in the same place, enter your group&rsquo;s email, script and checklist.</li>
-      <li><b>Give it to your hosts:</b> send them your setup file: <b>Preparing for your next hosting &rarr; Send my setup to a new host</b>.</li>
-      <li><b>Your own link:</b> follow <b>How to host this on GitHub</b>, at the end of this section.</li>
-    </ol>
-  </div></details>
-  <div class="bottombox adminguide" id="adminGuide">
-    <h3>Administrator guide</h3>
-    <p><b>You should never need to ask Dane a single question.</b> Everything is here, step by step.</p>
+    </div></details>
+    <button type="button" class="goldbar admin-topic-button" id="btnCustomizeToggle" aria-expanded="false"><span class="bar-words">Create and set your group's logo</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <div id="customizeSection" class="collapsewrap hidden admin-topic-body">
+      <p>Ask an AI to make a round logo for your group, then save the picture and click <b>Upload a circular logo here</b>. Use Preview to check it.</p>
+      <p>The logo shows on the Welcome and Thank You pictures. Hide it, or upload your own round one.</p>
+      <div class="rowline" id="adminLogoRow">
+        <span class="lbl">Logo</span>
+        <label style="font-size:15px; color:#ddd; display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="checkbox" id="showLogo" checked> Show logo</label>
+        <button id="btnLogo">Upload a circular logo here</button>
+        <button id="btnLogoReset" style="display:none">Restore the Open Hearts logo</button>
+        <button type="button" class="previewbtn" data-preview="opening">Preview</button>
+        <span class="hint" id="hintLogo" style="margin:0">the Open Hearts logo is in use</span>
+      </div>
 
-    <h3>1. How to introduce this to your group</h3>
-    <p>Tell your group once, then send the link before each session. Words you can use:</p>
-    <div class="saythis" style="white-space:pre-line">&ldquo;We are using a free hosting aid called Hosting Coherent Healings. It shows our healees&rsquo; photos beautifully, plays the music in order, and guides the host step by step, so any of us can host.
-
-&bull; To take part, join the Zoom as usual.
-
-&bull; To host, open the link and play the video under the picture. It takes you through your first session.
-
-&bull; Your setup is saved in your browser for next time.&rdquo;</div>
-    <ul><li><b>Pin the link</b> in your group chat.</li><li><b>Ask hosts to save it</b> as a bookmark or an icon (<b><span class="more-name">In-depth Tutorials and Features</span> &rarr; Preparing for your next hosting &rarr; Save this program</b>).</li><li><b>Guests</b> need only Zoom.</li><li><b>Rotate hosts freely.</b> Each host&rsquo;s setup saves in their own browser, so nobody overwrites anybody else.</li></ul>
-
-    <h3>2. What this program does</h3>
-    <ul><li><b>One file.</b> The whole program is one web page. No installation, no account, no server of your own. Chrome works best.</li><li><b>Devices:</b> a computer, a phone held sideways, or both. It opens ready for a computer. Phone hosts choose it under <b class="more-name">In-depth Tutorials and Features</b>: open <b>Hosting with multiple devices</b>. The notes box needs a computer.</li><li><b>Order of a session:</b> Welcome, teaching pages, story of change, healees, Thank You. Pages you leave empty are skipped, and Thank You stays on screen.</li><li><b>Healees:</b> 1 to 6 at a time; you set the maximum below (3 to start). Photos show whole, in a gold frame, with a name and an optional line at the top.</li><li><b>Music:</b> 1 to 6 tracks (4 to start), from your computer or the public library. Each track has its own volume, from 0 to 150%. Between tracks, choose a pause or a crossfade of 1 to 4 seconds.</li><li><b>Preview transition</b> plays the last 30 seconds of one song into the first 30 of the next.</li><li><b>Story of change:</b> a Dr Joe Dispenza Stories of Transformation playlist is built in, or paste a YouTube link.</li><li><b>Teaching pages:</b> up to 3, each a picture, a video or a YouTube link, with an optional line above it. If you open the program as a saved file, a YouTube teaching opens in a new tab.</li><li><b>YouTube videos</b> need YouTube Premium, so guests see no ads. They stop at the end.</li><li><b>Notes:</b> four lines under the picture that only the host sees. The host types or pastes the words right there. A tick in the red Emergency tab shows an emergency script instead, which each host can change.</li><li><b>Saving:</b> everything saves in the browser, on that device, at that link. Another browser, device or link starts fresh. Only songs added to the public library and submitted science forms leave the device.</li><li><b>Science (optional):</b> an optional form for everyone and a host report. Each opens in the person’s own email app, addressed to the science email you set below. Names stay private, and reports that are shared carry numbers.</li></ul>
-
-    <h3>3. Host your own copy for free</h3>
-    <p><b>GitHub</b> is a free website that gives this program its own link for your group. The steps are under <b>How to host this on GitHub</b>, at the end of this section.</p>
-
-    <h3>4. Changing the program with Muse (or another AI)</h3>
-    <p><b>Muse helped create this app.</b> Muse is a free AI from Meta, and it knows this program best. Other AIs can edit it too.</p>
-    <ul><li><b>Open Muse</b> at <a href="https://muse.ai" target="_blank" rel="noopener">muse.ai</a>, or <a href="https://ai.meta.com/muse/download/" target="_blank" rel="noopener">download it</a> for phone or computer. It also links to WhatsApp.</li><li><b>Give Muse the program:</b> paste its link, or attach <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">the program file from GitHub</a>.</li><li><b>Ask in plain words,</b> like this:</li></ul>
-    <div class="promptbox">Muse, have a look at this program &mdash; Hosting Coherent Healings, at this link: https://dane-alt.github.io/open-hearts-report/healing-hearts-hosting-program.html (the file is at https://github.com/dane-alt/open-hearts-report). Please rebuild it with this change: [describe exactly what you want changed, in your own words]. Keep everything else exactly as it is, and send me the updated file when it is done.</div>
-    <ul><li><b>Test the new file</b> with a pretend session.</li><li><b>Upload it to GitHub</b> over the old one, with the same file name. Your link and everyone&rsquo;s saved setup stay the same.</li><li><b>Stuck?</b> Ask Muse to walk you through it, one click at a time.</li></ul>
-  </div>
-
-  <div class="bottombox">
-    <p>This hosting aid was designed originally for the Open Hearts coherent group. It is also intended to serve any coherent healing group. Any coherent group has free permission to use this hosting aid and to modify it.</p>
-  </div>
-
-    <div class="panel" id="backgroundPanel">
-    <h2>Background Images</h2>
-    <div class="rowline">
-      <span class="lbl">Opening image</span>
-      <button id="btnImgOpening">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
-      <span class="hint" id="hintImgOpening" style="margin:0">the welcome picture is built in — it gently sparkles</span>
     </div>
-    <div class="rowline">
-      <span class="lbl">Healees backdrop</span>
-      <button id="btnImgHealees">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
-      <span class="hint" id="hintImgHealees" style="margin:0">the moonlit pond is built in</span>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Closing image</span>
-      <button id="btnImgClosing">Replace…</button>
-      <button type="button" class="previewbtn" data-preview="closing">Preview</button>
-      <span class="hint" id="hintImgClosing" style="margin:0">the thank-you picture is built in — it gently sparkles</span>
-    </div>
-    <div class="rowline">
-      <span class="lbl"></span>
-      <button id="btnImgReset">Restore the built-in pictures</button>
-    </div>
-    <div class="rowline">
-      <span class="lbl">Center of opening page</span>
-      <input type="text" id="inOpenText" value="LOVE HEALS ALL" placeholder="Words in the center of the opening page" style="flex:1">
-      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
-    </div>
-    <div class="hint">Wide pictures (16 by 9) fit best. Other shapes zoom in to fill the page.</div>
-  </div>
+    <button type="button" class="goldbar admin-topic-button" id="btnGithubToggle" aria-expanded="false"><span class="bar-words">Host this program on your own GitHub</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <div id="githubSection" class="collapsewrap hidden admin-topic-body">
+      <p>GitHub Pages is free, and gives your group its own link.</p>
+      <ol><li><b>Download the program file:</b> open <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">healing-hearts-hosting-program.html</a> and press the download button.</li><li><b>Create a free account</b> at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Signing in with Google is easiest.</li><li><b>Create a repository</b> (a folder): click <b>+ &rarr; New repository</b>, name it <b>coherent-healings</b>, leave it <b>Public</b> (anyone can see the file, so keep private details out of it), and click <b>Create repository</b>.</li><li><b>Upload the file:</b> click <b>Add file &rarr; Upload files</b>, drag it in, and click <b>Commit changes</b>, which means save.</li><li><b>Turn on Pages:</b> click <b>Settings &rarr; Pages</b>. Choose exactly these: <b>Deploy from a branch</b>, <b>main</b>, <b>/ (root)</b>. Click <b>Save</b>.</li><li><b>Get your link:</b> wait a minute or two and refresh. With your GitHub user name in place of <b>your-name</b>, your program is at <b>https://your-name.github.io/coherent-healings/healing-hearts-hosting-program.html</b>. Open it to check.</li><li><b>To update later,</b> upload the new file with the same name. Your link and everyone&rsquo;s saved setup stay the same.</li></ol>
 
-  <button type="button" class="quietbtn" id="btnCustomizeToggle" aria-expanded="false">Make this program look like your group</button>
-  <div id="customizeSection" class="collapsewrap hidden">
-    <button type="button" class="closex" id="customizeClose" aria-label="Close" style="top:34px;">&times;</button>
-    <div class="bottombox">
-      <ol>
-        <li><b>Logo:</b> ask an AI for a clear, round logo, then <a href="#adminLogoRow" id="linkLogoUpload">upload it here</a>.</li>
-        <li><b>Pictures:</b> change them under Background Images, above.</li>
-        <li><b>Science email and message:</b> change them in Admin configuration, below.</li>
-      </ol>
     </div>
-  </div>
+    <details class="learn-sub post-session-dropdown admin-topic" id="adminGuide"><summary class="goldbar">Edit this program with AI</summary><div class="learn-sub-body">
+      <ol><li>Download <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">the program file</a> and give it to your AI.</li><li>Describe the change you want, and ask it to keep everything else exactly as it is.</li><li>Test the changed file with a pretend session. Upload it to your GitHub repository using the same file name.</li></ol>
+    </div></details>
+    <details class="learn-sub post-session-dropdown admin-topic" id="scienceAdminSettings"><summary class="goldbar">Set email address for science gathering</summary><div class="learn-sub-body">
+      <div class="rowline">
+        <span class="lbl" style="width:auto">Science reports go to this email</span>
+        <input type="email" id="scienceEmail" value="openheartsscience@gmail.com" style="flex:1; min-width:220px">
+      </div>
+      <p style="margin-top:14px;" class="healeeMsg"><b>Message for healees.</b> Keep <b>{LINK}</b> where the form link should appear.</p>
+      <textarea class="healeeMsg" id="healeeTemplate" rows="4" style="width:100%" aria-label="Message for healees">Dear Healee, thank you so much for participating in this research on the power of healing. Please tap and open the form now. It takes about a minute to fill out. If you'd like to rest and fill it out sometime in the next hour, great. Or if you'd like to do it now, that's also great. Stay with your healing experience. Focus on letting in your full healing experience, and share your data when you're ready. {LINK}</textarea>
+      <p style="margin-top:14px;"><b>Message for everyone else.</b></p>
+      <textarea id="postTemplate" rows="4" style="width:100%">Everyone else, if you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!</textarea>
 
-  <button type="button" class="quietbtn" id="btnAdminToggle" aria-expanded="false">Admin configuration</button>
-  <div id="adminSection" class="collapsewrap hidden">
-    <button type="button" class="closex" id="adminClose" aria-label="Close" style="top:34px;">&times;</button>
-    <div class="bottombox">
-      <h3>Admin configuration</h3>
-      <p>These settings are saved in this browser. To give them to your hosts, send them your setup file: <b>Preparing for your next hosting &rarr; Send my setup to a new host</b>.</p>
+    </div></details>
+    <button type="button" class="goldbar admin-topic-button" id="btnAdminToggle" aria-expanded="false"><span class="bar-words">Other group settings</span><span class="toggle-sign" aria-hidden="true">+</span></button>
+    <div id="adminSection" class="collapsewrap hidden admin-topic-body">
+      <p>Your settings are saved in this browser. Share them with hosts under <b>Preparing for your next hosting → Send my setup to a new host</b>.</p>
       <h3 style="margin-top:22px;">Group event time zone</h3>
       <div class="rowline"><label for="groupEventTimeZone" class="lbl" style="width:auto">Time zone for announcements</label><select id="groupEventTimeZone"><option value="Etc/GMT+5" data-short="EST" selected>EST (UTC−5, fixed)</option><option value="America/New_York" data-short="ET">Eastern time (seasonal)</option><option value="America/Chicago" data-short="CT">Central time (seasonal)</option><option value="America/Denver" data-short="MT">Mountain time (seasonal)</option><option value="America/Los_Angeles" data-short="PT">Pacific time (seasonal)</option><option value="America/Costa_Rica" data-short="CST">Costa Rica (UTC−6)</option><option value="UTC" data-short="UTC">UTC</option><option value="Europe/London" data-short="UK time">United Kingdom</option><option value="Asia/Bangkok" data-short="ICT">Thailand (UTC+7)</option><option value="Asia/Manila" data-short="PHT">Philippines (UTC+8)</option></select></div>
       <p class="hint">Today, announcement times and the meeting bell use this group time zone. Send your setup file to hosts to share this setting.</p>
@@ -3154,25 +3101,6 @@
         </select>
       </div>
       <p class="hint">Extra songs stay saved, and come back if you raise the number.</p>
-      <h3 style="margin-top:22px;">Logo</h3>
-      <p>The logo shows on the Welcome and Thank You pictures. Hide it, or upload your own round one.</p>
-      <div class="rowline" id="adminLogoRow">
-        <span class="lbl">Logo</span>
-        <label style="font-size:15px; color:#ddd; display:flex; gap:8px; align-items:center; cursor:pointer;"><input type="checkbox" id="showLogo" checked> Show logo</label>
-        <button id="btnLogo">Upload a circular logo here</button>
-        <button id="btnLogoReset" style="display:none">Restore the Open Hearts logo</button>
-        <button type="button" class="previewbtn" data-preview="opening">Preview</button>
-        <span class="hint" id="hintLogo" style="margin:0">the Open Hearts logo is in use</span>
-      </div>
-      <h3 style="margin-top:22px;">Science</h3>
-      <div class="rowline">
-        <span class="lbl" style="width:auto">Science reports go to this email</span>
-        <input type="email" id="scienceEmail" value="openheartsscience@gmail.com" style="flex:1; min-width:220px">
-      </div>
-      <p style="margin-top:14px;" class="healeeMsg"><b>Message for healees.</b> Keep <b>{LINK}</b> where the form link should appear.</p>
-      <textarea class="healeeMsg" id="healeeTemplate" rows="4" style="width:100%" aria-label="Message for healees">Dear Healee, thank you so much for participating in this research on the power of healing. Please tap and open the form now. It takes about a minute to fill out. If you'd like to rest and fill it out sometime in the next hour, great. Or if you'd like to do it now, that's also great. Stay with your healing experience. Focus on letting in your full healing experience, and share your data when you're ready. {LINK}</textarea>
-      <p style="margin-top:14px;"><b>Message for everyone else.</b></p>
-      <textarea id="postTemplate" rows="4" style="width:100%">Everyone else, if you’d like to share your experience, tap here: {LINK} Thanks so much for bringing light into the world!</textarea>
       <h3 style="margin-top:22px;">Tutorial videos</h3>
       <p>Paste your own YouTube links. Each button shows once you add its video.</p>
       <div class="tutorialfield">
@@ -3230,32 +3158,43 @@ Launch Zoom. First time, 1 hour before.
 In Zoom share Portion of Screen, with the box around the picture.
 Press the space bar. Your script begins.</textarea>
       </div>
+
+      <details class="learn-sub post-session-dropdown"><summary class="goldbar">Default background images</summary><div class="learn-sub-body">
+    <div class="panel" id="backgroundPanel">
+    <h2>Background Images</h2>
+    <div class="rowline">
+      <span class="lbl">Opening image</span>
+      <button id="btnImgOpening">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
+      <span class="hint" id="hintImgOpening" style="margin:0">the welcome picture is built in — it gently sparkles</span>
     </div>
-  </div>
-
-  <button type="button" class="quietbtn" id="btnGithubToggle" aria-expanded="false">How to host this on GitHub</button>
-  <div id="githubSection" class="collapsewrap hidden">
-    <button type="button" class="closex" id="githubClose" aria-label="Close" style="top:34px;">&times;</button>
-    <div class="bottombox">
-      <p>GitHub Pages is free, and gives your group its own link.</p>
-      <ol><li><b>Download the program file:</b> open <a href="https://github.com/dane-alt/open-hearts-report/blob/main/healing-hearts-hosting-program.html" target="_blank" rel="noopener">healing-hearts-hosting-program.html</a> and press the download button.</li><li><b>Create a free account</b> at <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Signing in with Google is easiest.</li><li><b>Create a repository</b> (a folder): click <b>+ &rarr; New repository</b>, name it <b>coherent-healings</b>, leave it <b>Public</b> (anyone can see the file, so keep private details out of it), and click <b>Create repository</b>.</li><li><b>Upload the file:</b> click <b>Add file &rarr; Upload files</b>, drag it in, and click <b>Commit changes</b>, which means save.</li><li><b>Turn on Pages:</b> click <b>Settings &rarr; Pages</b>. Choose exactly these: <b>Deploy from a branch</b>, <b>main</b>, <b>/ (root)</b>. Click <b>Save</b>.</li><li><b>Get your link:</b> wait a minute or two and refresh. With your GitHub user name in place of <b>your-name</b>, your program is at <b>https://your-name.github.io/coherent-healings/healing-hearts-hosting-program.html</b>. Open it to check.</li><li><b>To update later,</b> upload the new file with the same name. Your link and everyone&rsquo;s saved setup stay the same.</li></ol>
+    <div class="rowline">
+      <span class="lbl">Healees backdrop</span>
+      <button id="btnImgHealees">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="healees">Preview</button>
+      <span class="hint" id="hintImgHealees" style="margin:0">the moonlit pond is built in</span>
     </div>
+    <div class="rowline">
+      <span class="lbl">Closing image</span>
+      <button id="btnImgClosing">Replace…</button>
+      <button type="button" class="previewbtn" data-preview="closing">Preview</button>
+      <span class="hint" id="hintImgClosing" style="margin:0">the thank-you picture is built in — it gently sparkles</span>
+    </div>
+    <div class="rowline">
+      <span class="lbl"></span>
+      <button id="btnImgReset">Restore the built-in pictures</button>
+    </div>
+    <div class="rowline">
+      <span class="lbl">Center of opening page</span>
+      <input type="text" id="inOpenText" value="LOVE HEALS ALL" placeholder="Words in the center of the opening page" style="flex:1">
+      <button type="button" class="previewbtn" data-preview="opening">Preview</button>
+    </div>
+    <div class="hint">Wide pictures (16 by 9) fit best. Other shapes zoom in to fill the page.</div>
   </div>
 
-  <div class="bottombox">
-    <h3>About this hosting aid</h3>
-    <p>Dane Rose created this program as a volunteer project of <a href="https://happinessdata.org" target="_blank" rel="noopener">happinessdata.org</a>.</p>
-    <ul><li><b>For healees:</b> healings that are more professional and believable.</li><li><b>For healers:</b> hosting that is easier and more sustainable.</li><li><b>For science:</b> low-cost data on the impact of healings by age, location, gender, number of healers, whether the healee is present, and how many healees share a page.</li></ul>
-    <p>AIs can find patterns in the reports at zero cost, and an independent scientist can review them: names are replaced with numbers to create metadata, and no confidential information of any participant is involved.</p>
-  </div>
 
-  <div class="bottombox">
-    <h3>License</h3>
-    <p>The programming for this app was created by Muse, a free AI offered by Meta in the app store that can be linked to WhatsApp. This is a fair-use license: you are free to change any details in the program and host the program on your own hosting service, consistent with the intention of facilitating more free coherent healings inspired by Joe Dispenza.</p>
-    <p>Songs in the public library are shared freely, without any commercial interest, in the understanding that this hosting aid is used to share with friends and loved ones, not for commercial or financial services. The music and tracks shared in this program cannot be used commercially.</p>
-    <p>— Dane Rose, Happiness Data</p>
-  </div>
-    <button type="button" class="firsttime-close-bottom" id="adminSetupCloseBottom">&times; Close this screen</button>
+      </div></details>
+    </div>
   </div><!-- /adminSetupSection -->
   </div><!-- /moreInfoBox -->
 
@@ -6190,14 +6129,6 @@ Press the space bar. Your script begins.</textarea>
       var sec = document.getElementById('adminSetupSection');
       if (sec.classList.contains('hidden')) return;
       document.getElementById('btnAdminSetupToggle').scrollIntoView({ behavior:'smooth', block:'start' });
-      [['btnCustomizeToggle','customizeSection'],['btnAdminToggle','adminSection'],['btnGithubToggle','githubSection']]
-        .forEach(function (pair) {
-          var s2 = document.getElementById(pair[1]), b2 = document.getElementById(pair[0]);
-          if (s2 && s2.classList.contains('hidden')) { s2.classList.remove('hidden'); if (b2) b2.setAttribute('aria-expanded', 'true'); }
-        });
-    });
-    document.getElementById('adminSetupCloseBottom').addEventListener('click', function () {
-      document.getElementById('adminSetupClose').click();
     });
     wire('btnCustomizeToggle', 'customizeSection', 'customizeClose');
     wire('btnAdminToggle', 'adminSection', 'adminClose');
@@ -9643,7 +9574,6 @@ Press the space bar. Your script begins.</textarea>
   var v = document.getElementById('adminWelcomeVideo'), sec = document.getElementById('adminSetupSection');
   document.getElementById('adminWelcome').addEventListener('toggle', function () { if (!this.open) v.pause(); });
   new MutationObserver(function () { if (sec.classList.contains('hidden')) v.pause(); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
-  document.getElementById('linkTutorialLogo').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('linkLogoUpload').click(); });
 })();
 </script>
 </body>
