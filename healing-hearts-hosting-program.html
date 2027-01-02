@@ -1109,6 +1109,7 @@
   #emergencyPanel .emergency-fields label, #emergencyPanel .emergency-customize summary, #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .emergency-copy-actions button, #emergencyPanel .emergency-copy-instructions { font-family:inherit; font-size:16px; font-weight:400; line-height:1.25; }
   #emergencyPanel .emergency-copy-instructions b { font-weight:600; }
   #emergencyPanel .emergency-customize summary { color:#fff; }
+  #emergencyPanel .emergency-stage .emergency-customize { margin-top:6px; max-width:100%; box-sizing:border-box; }
   #emergencyPanel .emergency-copy-actions { max-width:none; grid-template-columns:1fr; gap:6px; text-align:left; justify-items:start; }
   #emergencyPanel .emergency-copy-actions p { color:#fff; font-family:inherit; font-size:16px; font-weight:400; line-height:1.25; margin:0 0 6px; }
   #emergencyPanel .emergency-fields label, #emergencyPanel > .emergency-fields > .wide:not(details) > label, #emergencyPanel .announce-date-time > label { font-size:16px; font-weight:600; margin:0; }
@@ -2478,15 +2479,15 @@
       <div class="announce-date-time"><label for="emergencyHour" id="emergencyTimeLabel">Time (EST)</label><div class="announce-time-controls"><select id="emergencyHour" aria-label="Hour"><option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><select id="emergencyMinute" aria-label="Minutes"><option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select><select id="emergencyPeriod" aria-label="AM or PM"><option value="AM">AM</option><option value="PM" selected>PM</option></select><input type="hidden" id="emergencyTime"></div></div>
       <div class="wide"><label for="emergencyHost">Hosted by</label><input id="emergencyHost" type="text" placeholder="Your name (enter once)" autocomplete="name"></div>
       <div class="wide"><label for="emergencyZoom">Zoom link</label><input type="text" id="emergencyZoom" placeholder="Paste your Zoom link once"></div>
+    </div>
+    <figure class="emergency-preview" aria-label="How your post will look">
+      <div class="emergency-stage">
+        <img class="emergency-img" id="emergencyPreviewImg" alt="Healing meditation illustration">
       <details class="emergency-customize" id="emergencyCustomize"><summary>Optionally change background image</summary>
         <div class="emergency-fields">
           <div class="wide"><label for="emergencyImgFile">Picture</label><input type="file" id="emergencyImgFile" accept="image/*"><button type="button" id="btnEmergencyRestoreImg">Restore default picture</button></div>
         </div>
       </details>
-    </div>
-    <figure class="emergency-preview" aria-label="How your post will look">
-      <div class="emergency-stage">
-        <img class="emergency-img" id="emergencyPreviewImg" alt="Healing meditation illustration">
       </div>
     </figure>
     <div class="emergency-copy-actions" id="emergencyHow1">
