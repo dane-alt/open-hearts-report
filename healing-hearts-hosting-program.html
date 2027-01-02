@@ -1025,10 +1025,10 @@
     .moreinfo { margin-left:43px; } }
 
   /* Emergency healing announcement */
-  #emergencyPanel { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-areas:"intro intro" "image fields" "image caption" "instructions actions" "instructions status"; gap:8px 18px; align-items:start; }
+  #emergencyPanel { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-areas:"fields image" "actions image" "instructions image" "status image"; gap:8px 24px; align-items:start; }
   #emergencyPanel > .emergency-preview { display:contents; }
-  #emergencyPanel .emergency-stage { grid-area:image; align-self:start; max-width:340px; width:100%; margin:0 auto; }
-  #emergencyPanel .emergency-stage .emergency-img { max-height:min(40vh,360px); object-fit:contain; }
+  #emergencyPanel .emergency-stage { grid-area:image; align-self:start; justify-self:center; max-width:100%; width:auto; margin:0; background:transparent; }
+  #emergencyPanel .emergency-stage .emergency-img { width:auto; max-width:100%; height:auto; max-height:min(60vh,540px); object-fit:contain; }
   #emergencyPanel .emergency-caption { grid-area:caption; }
   #emergencyPanel .emergency-caption strong:first-child { font-size:21px; }
   #emergencyPanel > .emergency-fields > .wide:not(details) { display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:6px; }
@@ -1047,7 +1047,7 @@
   #emergencyPanel .emergency-copy-instructions li { margin-bottom:7px; }
   #emergencyPanel #emergencyDate { width:100%; max-width:none; min-width:0; color-scheme:light; }
   @media(max-width:820px) {
-    #emergencyPanel { grid-template-columns:1fr; grid-template-areas:"intro" "fields" "image" "caption" "actions" "instructions" "status"; gap:12px; }
+    #emergencyPanel { grid-template-columns:1fr; grid-template-areas:"fields" "image" "actions" "instructions" "status"; gap:12px; }
     #emergencyPanel .emergency-stage { max-width:340px; }
     #emergencyPanel .emergency-stage .emergency-img { max-height:none; }
     #emergencyPanel .emergency-caption { width:100%; max-width:340px; margin:0 auto; }
@@ -1105,6 +1105,20 @@
   #btnEmergencyRestoreImg:hover { border-color:#dfbc6d; color:#dfbc6d; }
   .emergency-fields input[type="date"] { color-scheme:light; }
   @media (max-width:640px) { .emergency-fields { grid-template-columns:1fr; } }
+  #emergencyPanel > .emergency-fields { gap:7px; }
+  #emergencyPanel .emergency-fields label, #emergencyPanel .emergency-customize summary, #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .emergency-copy-actions button, #emergencyPanel .emergency-copy-instructions { font-family:inherit; font-size:16px; font-weight:400; line-height:1.25; }
+  #emergencyPanel .emergency-copy-instructions b { font-weight:600; }
+  #emergencyPanel .emergency-customize summary { color:#fff; }
+  #emergencyPanel .emergency-copy-actions { max-width:none; gap:8px; }
+  #emergencyPanel .emergency-copy-actions button { min-height:40px; padding:8px; margin:0; font-weight:600; }
+  #emergencyPanel .emergency-copy-instructions { max-width:none; padding-left:23px; box-sizing:border-box; }
+  #emergencyPanel #emergencyCopyStatus:empty { min-height:0; margin:0; }
+  @media(min-width:821px) {
+    #emergencyPanel { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto auto minmax(0,1fr); align-content:start; }
+    #emergencyPanel .emergency-stage { justify-self:start; }
+    #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .announce-date-controls button { min-height:35px; height:35px; }
+  }
+  @media(max-width:820px) { #emergencyPanel .emergency-stage .emergency-img { width:100%; max-height:none; } }
   /* ---------- COMPUTER CONTROLS BELOW STAGE (2026-12-18) ----------
      On a computer the controls sit in black space about 1cm below the
      picture, outside the Zoom Portion of Screen green box, with a
@@ -2452,7 +2466,6 @@
 
   <details class="learn-sub post-session-dropdown" id="postSessionSetupDropdown"><summary class="goldbar mainbar"><span class="bar-words">Post your upcoming event</span></summary><div class="learn-sub-body"><div id="postSessionSetupSlot">
   <div id="emergencyPanel">
-    <p class="hint" style="margin-top:0;text-align:center">Choose the time and check the date. Your host name and Zoom link are remembered.</p>
     <div class="emergency-fields">
       <div class="wide"><label for="emergencyName">Healees</label><input type="text" id="emergencyName" placeholder="Names come from Healees below" readonly></div>
       <div class="announce-date-time"><label for="emergencyDate">Date</label><div class="announce-date-controls"><button type="button" id="emergencyPrevDay" aria-label="Previous day" title="Previous day">‹</button><input type="date" id="emergencyDate"><button type="button" id="emergencyNextDay" aria-label="Next day" title="Next day">›</button></div></div>
@@ -2469,7 +2482,6 @@
       <div class="emergency-stage">
         <img class="emergency-img" id="emergencyPreviewImg" alt="Healing meditation illustration">
       </div>
-      <figcaption class="emergency-caption" id="emergencyPreviewCaption"></figcaption>
     </figure>
     <div class="emergency-copy-actions">
       <button type="button" id="btnEmergencyCopy">1. Copy image</button>
@@ -9319,16 +9331,7 @@ Press the space bar. Your script begins.</textarea>
       if(lastGroupZone!==groupZone()){lastGroupZone=groupZone();dateEl.value=groupToday();}
       document.getElementById('emergencyTimeLabel').textContent='Time ('+groupZoneLabel()+')';
       syncNames(); posterSoon();
-      var cap = document.getElementById('emergencyPreviewCaption');
-      if (!cap) return;
-      cap.textContent = '';
-      announcementText().split(/(\*[^*\n]+\*|https?:\/\/\S+)/).forEach(function (part) {
-        var el;
-        if (/^\*[^*]+\*$/.test(part)) { el = document.createElement('strong'); el.textContent = part.slice(1, -1); }
-        else if (/^https?:\/\//.test(part)) { el = document.createElement('a'); el.href = part; el.target = '_blank'; el.rel = 'noopener'; el.textContent = part; }
-        else el = document.createTextNode(part);
-        cap.appendChild(el);
-      });
+
     }
     [nameEl, dateEl, timeEl, zoomEl, hostEl].forEach(function (el) { el.addEventListener('input', renderEmergency); el.addEventListener('change', renderEmergency); });
     document.addEventListener('input', renderEmergency);
