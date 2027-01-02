@@ -1106,26 +1106,33 @@
   .emergency-fields input[type="date"] { color-scheme:light; }
   @media (max-width:640px) { .emergency-fields { grid-template-columns:1fr; } }
   #emergencyPanel > .emergency-fields { gap:7px; }
-  #emergencyPanel .emergency-fields label, #emergencyPanel .emergency-customize summary, #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .emergency-copy-actions button, #emergencyPanel .emergency-copy-instructions { font-family:inherit; font-size:16px; font-weight:400; line-height:1.25; }
+  #emergencyPanel .emergency-fields label, #emergencyPanel .emergency-customize summary, #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .emergency-copy-actions button, #emergencyPanel .emergency-copy-instructions { font-family:inherit; font-size:19px; font-weight:400; line-height:1.25; }
   #emergencyPanel .emergency-copy-instructions b { font-weight:600; }
   #emergencyPanel .emergency-customize summary { color:#fff; }
   #emergencyPanel .emergency-stage .emergency-customize { margin-top:6px; max-width:100%; box-sizing:border-box; }
   #emergencyPanel .emergency-copy-actions { max-width:none; grid-template-columns:1fr; gap:6px; text-align:left; justify-items:start; }
-  #emergencyPanel .emergency-copy-actions p { color:#fff; font-family:inherit; font-size:16px; font-weight:400; line-height:1.25; margin:0 0 6px; }
-  #emergencyPanel .emergency-fields label, #emergencyPanel > .emergency-fields > .wide:not(details) > label, #emergencyPanel .announce-date-time > label { font-size:16px; font-weight:600; margin:0; }
-  #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select { font-size:16px; font-weight:400; }
-  #emergencyPanel #emergencyName { font-size:16px; font-weight:400; }
-  #emergencyPanel .emergency-copy-actions button { width:min(100%,220px); min-height:42px; padding:8px 12px; margin:0; font-size:18px; font-weight:600; }
+  #emergencyPanel .emergency-copy-actions p { color:#fff; font-family:inherit; font-size:19px; font-weight:400; line-height:1.25; margin:0 0 6px; }
+  #emergencyPanel .emergency-fields label, #emergencyPanel > .emergency-fields > .wide:not(details) > label, #emergencyPanel .announce-date-time > label { font-size:19px; font-weight:600; margin:0; }
+  #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select { font-size:19px; font-weight:600; }
+  #emergencyPanel #emergencyName { font-size:19px; font-weight:600; }
+  #emergencyPanel .emergency-copy-actions button { width:min(100%,268px); min-height:44px; padding:8px 12px; margin:0; font-size:19px; font-weight:700; }
   #emergencyPanel .emergency-copy-instructions { max-width:none; padding-left:23px; box-sizing:border-box; }
   #emergencyPanel #emergencyCopyStatus:empty { min-height:0; margin:0; }
   @media(min-width:821px) {
     #emergencyPanel { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr); align-content:start; }
     #emergencyPanel .emergency-stage { justify-self:start; }
-    #emergencyPanel > .emergency-fields > .wide:not(details), #emergencyPanel .announce-date-time { grid-template-columns:110px minmax(0,300px); }
+    #emergencyPanel > .emergency-fields > .wide:not(details), #emergencyPanel .announce-date-time { grid-template-columns:126px minmax(0,300px); }
     #emergencyPanel .emergency-customize { max-width:410px; }
-    #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .announce-date-controls button { min-height:35px; height:35px; }
+    #emergencyPanel .emergency-fields input:not([type=file]):not([type=hidden]), #emergencyPanel .emergency-fields select, #emergencyPanel .announce-date-controls button { min-height:44px; height:44px; }
   }
   @media(max-width:820px) { #emergencyPanel .emergency-stage .emergency-img { width:100%; max-height:none; } }
+  #emergencyPanel .announce-date-controls { grid-template-columns:44px minmax(0,1fr) 44px; }
+  #emergencyPanel .announce-date-controls button { font-family:inherit; font-size:29px; font-weight:700; line-height:1; min-height:44px; }
+  #emergencyPanel #emergencyDate, #emergencyPanel #emergencyHour, #emergencyPanel #emergencyMinute, #emergencyPanel #emergencyPeriod { font-size:19px; font-weight:600; }
+  @media(max-width:520px) {
+    #emergencyPanel > .emergency-fields > .wide:not(details), #emergencyPanel .announce-date-time { grid-template-columns:1fr; gap:5px; }
+    #emergencyPanel .emergency-copy-actions button { width:100%; }
+  }
   /* ---------- COMPUTER CONTROLS BELOW STAGE (2026-12-18) ----------
      On a computer the controls sit in black space about 1cm below the
      picture, outside the Zoom Portion of Screen green box, with a
@@ -2494,8 +2501,8 @@
     <div class="emergency-copy-actions" id="emergencyHow1">
       <button type="button" id="btnEmergencyCopy">1. Copy image</button>
       <p>Paste this image into WhatsApp. Do not send yet.</p>
-      <button type="button" id="btnEmergencyOther" class="step2">2. Copy caption</button>
-      <p>Paste this into the WhatsApp caption field below the image.</p>
+      <button type="button" id="btnEmergencyOther" class="step2">2. Copy image caption</button>
+      <p>In WhatsApp, paste this text into the “Add a caption” box below the image, then send.</p>
     </div>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
@@ -9327,7 +9334,7 @@ Press the space bar. Your script begins.</textarea>
       out.push('*Healing Meditation' + (names ? ' for ' + names : '') + '*\n' + dayText() + '\n' + (niceTime() || '[choose the time]') + ' ' + groupZoneLabel());
       if (host) out.push('Hosted by ' + host);
       out.push('*Join on Zoom*\n' + zoomEl.value.trim());
-      out.push('*Your local time*\nhttps://dateful.com/time-zone-converter');
+      out.push('*' + groupZoneLabel() + ' time converter*\nhttps://dateful.com/time-zone-converter');
       return out.join('\n\n');
     }
     function renderEmergency() {
@@ -9389,11 +9396,11 @@ Press the space bar. Your script begins.</textarea>
       function savePicture() {
         var a = document.createElement('a'), url = URL.createObjectURL(postFile); a.href = url; a.download = postFile.name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-        say('Image saved. In WhatsApp, attach the saved picture. Do not click Send yet. Return here and click Copy caption.');
+        say('Image saved. In WhatsApp, attach the saved picture. Do not click Send yet. Return here and click Copy image caption.');
       }
       if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
         navigator.clipboard.write([new ClipboardItem({ 'image/png': postPng })]).then(function () {
-          say('Image copied. Open WhatsApp and paste the image, but do not click Send yet. Return here and click Copy caption.');
+          say('Image copied. Open WhatsApp and paste the image, but do not click Send yet. Return here and click Copy image caption.');
         }, savePicture);
       } else savePicture();
     });
