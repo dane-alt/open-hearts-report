@@ -1052,7 +1052,8 @@
   #btnEmergencyOther { display:block; width:100%; margin-top:12px; padding:16px; font-size:19px; font-weight:bold;
     background:#2e2e2e; color:#fff; border:1px solid #999; border-radius:12px; cursor:pointer; }
   #btnEmergencyOther.step2 { font-size:20px; background:#dfbc6d; color:#000; border-color:#dfbc6d; }
-  #emergencyDate, #emergencyTime { min-height:64px; padding:14px 16px; font-size:24px; font-weight:bold; border-radius:12px; }
+  #emergencyDate, #emergencyTime { width:100%; max-width:240px; min-height:64px; padding:14px 16px; font-size:24px; font-weight:bold; border-radius:12px; }
+  .announce-date-time { max-width:240px; min-width:0; }
   .emergency-fields label[for="emergencyDate"], .emergency-fields label[for="emergencyTime"] { font-size:19px; font-weight:bold; }
   #emergencyCopyStatus { min-height:22px; text-align:center; color:#dfbc6d; margin-top:8px; }
   #emergencyTime.time-missing { outline:3px solid #ff1744; outline-offset:2px; box-shadow:0 0 0 5px rgba(255,23,68,.35); }
@@ -2414,8 +2415,8 @@
     <p class="hint" style="margin-top:0;text-align:center">Check the date, enter the time, and share. The rest is remembered.</p>
     <div class="emergency-fields">
       <div class="wide"><label for="emergencyName">Healees</label><input type="text" id="emergencyName" placeholder="Names come from Healees below" readonly></div>
-      <div class="wide"><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
-      <div class="wide"><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
+      <div class="announce-date-time"><label for="emergencyDate">Date</label><input type="date" id="emergencyDate"></div>
+      <div class="announce-date-time"><label for="emergencyTime">Time (EST)</label><input type="text" id="emergencyTime" placeholder="12:30pm"></div>
       <div class="wide"><label for="emergencyZoom">Your Zoom room link (enter it once)</label><input type="text" id="emergencyZoom" placeholder="Paste your Zoom link here"></div>
       <details class="emergency-customize" id="emergencyCustomize"><summary>Customize</summary>
         <div class="emergency-fields">
@@ -2423,16 +2424,14 @@
         </div>
       </details>
     </div>
-    <div class="emergency-preview" aria-label="How your post will look">
+    <figure class="emergency-preview" aria-label="How your post will look">
       <div class="emergency-stage">
-        <img class="emergency-img" id="emergencyPreviewImg" alt="Healing Meditation: figures of light sit in a circle around a person receiving healing, in a gold frame, with the day, time and healees below">
+        <img class="emergency-img" id="emergencyPreviewImg" alt="Healing meditation illustration">
       </div>
-      <div class="emergency-caption" id="emergencyPreviewCaption"></div>
-    </div>
-    <button type="button" id="btnEmergencyCopy">Share to WhatsApp</button>
-    <p class="hint" id="emergencyHow1" style="text-align:center">Pick your group, look it over, and press Send.</p>
-    <button type="button" id="btnEmergencyOther">Copy the words</button>
-    <p class="hint" id="emergencyHow2" style="text-align:center">Words missing? Paste them under the picture.</p>
+      <figcaption class="emergency-caption" id="emergencyPreviewCaption"></figcaption>
+    </figure>
+    <button type="button" id="btnEmergencyCopy">Copy this announcement</button>
+    <p class="hint" id="emergencyHow1" style="text-align:center">Pick your WhatsApp group, check the image and caption together, then press Send.</p>
     <div id="emergencyCopyStatus" aria-live="polite"></div>
   </div>
   </div><button type="button" class="learn-close-bottom" id="postSessionSetupClose">Close this tab</button></div></details>
@@ -9170,7 +9169,7 @@ Press the space bar. Your script begins.</textarea>
       posterTimer = 0;
       if (ownPic || !imgEl || !plainPic.naturalWidth) return;
       var cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1350;
-      g.drawImage(plainPic, 0, 0, 1080, 1350); drawPost(g, dayText(), timeText() ? niceTime() + ' EST' : '', nameEl.value.trim());
+      g.drawImage(plainPic, 0, 0, 1080, 1350); /* Event details belong in the real text caption, not in the pixels. */
       imgEl.src = cv.toDataURL('image/jpeg', 0.93);
     }
     function posterSoon() {
@@ -9237,7 +9236,6 @@ Press the space bar. Your script begins.</textarea>
     function niceTime() { return timeText().replace(/\s*([ap])\.?m\.?$/i, function (x, p) { return ' ' + p.toUpperCase() + 'M'; }); }
     function announcementText() {
       var names = nameEl.value.trim(), out = [];
-      if (!ownPic) return '*Join on Zoom:* ' + zoomEl.value.trim();
       out.push('*Healing Meditation*\n' + dayText() + '\n' + (niceTime() || '[enter the time]') + ' EST (New York, Miami)');
       if (names) out.push('*For* ' + names);
       out.push('*Join on Zoom*\n' + zoomEl.value.trim());
@@ -9286,59 +9284,67 @@ Press the space bar. Your script begins.</textarea>
       cv.toBlob(function (blob) { if (blob && imgEl.src === src && !posterTimer) postPng = blob; }, 'image/png'); /* the only kind a computer can paste */
     }
     if (imgEl) { imgEl.addEventListener('load', preparePicture); if (imgEl.complete) preparePicture(); }
-    /* The post is a real photo with the words as its caption (Dane, 2026-12-24). WhatsApp makes no card under a photo.
-       A phone shares the picture and the words together. An iPhone drops one of the two, so there the words are copied for pasting.
-       A computer cannot hand WhatsApp a picture, so one press copies the picture and opens WhatsApp with the words already in it.
-       The host picks the group and pastes: the words become the caption (Dane, 2026-12-29: "2 whole moves" was too many). */
-    var btn1 = document.getElementById('btnEmergencyCopy'), btn2 = document.getElementById('btnEmergencyOther');
-    var how1 = document.getElementById('emergencyHow1'), how2 = document.getElementById('emergencyHow2');
+    /* The announcement is one image with a real, accessible text caption.
+       Use native file+text sharing wherever supported. Windows WhatsApp's
+       custom link can prefill text but cannot carry a file with it; copy
+       the picture and prefill the caption, then let the host paste and
+       verify before sending. Keep one primary control. */
+    var btn1 = document.getElementById('btnEmergencyCopy');
+    var how1 = document.getElementById('emergencyHow1');
     var mac = /Mac/.test(navigator.platform || ''), apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (mac && navigator.maxTouchPoints > 1);
-    var phone = apple || /Android/i.test(navigator.userAgent), keys = mac ? 'Command + V' : 'Ctrl + V';
+    var keys = mac ? 'Command + V' : 'Ctrl + V';
     function say(t) { statusEl.textContent = t; }
     function way() {
-      try { if (phone && navigator.share && navigator.canShare && navigator.canShare({ files: [postFile || new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })) return 'share'; } catch (e) {}
-      return !phone && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? 'copy' : 'save';
+      try {
+        var trial = postFile || new File(['x'], 'x.jpg', { type: 'image/jpeg' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [trial], text: announcementText() })) return 'share';
+      } catch (e) {}
+      return window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? 'copy' : 'save';
     }
-    (function () {
+    function describeWay() {
       var w = way();
       if (w === 'share') {
-        if (apple) { how1.textContent = 'Pick your group, paste the words under the picture, and press Send.'; how2.textContent = 'Already copied when you share. This copies them again.'; }
-        return;
+        how1.textContent = 'Choose WhatsApp and your group. Check that the picture and the caption are together before pressing Send. If the caption is missing, select the text above, copy it and paste it below the picture.';
+      } else if (w === 'copy') {
+        how1.textContent = 'Opens WhatsApp with the caption ready and copies the picture. Pick your group, press ' + keys + ' and check that the text appears below the picture before pressing Send.';
+      } else {
+        how1.textContent = 'Saves the picture and copies the caption if permitted. Add the picture in WhatsApp, paste the caption underneath, then press Send.';
       }
-      if (w === 'copy') { how1.textContent = 'Pick your group and press ' + keys + '. Zoom link under the picture? Press Send.'; how2.textContent = 'Only if the Zoom link is missing under the picture.'; return; }
-      btn1.textContent = '1. Save the picture';
-      how1.textContent = 'In WhatsApp, open your group and add the picture.';
-      btn2.textContent = '2. Copy the words'; btn2.classList.add('step2');
-      how2.textContent = phone ? 'Paste them under the picture, then press Send.' : 'Under the picture, press ' + keys + ', then Send.';
-    })();
-    function copyWords(tell) {
+    }
+    describeWay();
+    function copyCaption() {
       var msg = announcementText();
-      function old() { var t = document.createElement('textarea'); t.value = msg; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); if (tell) say(ok ? '\u2713 Words copied.' : 'Select the words above and copy them.'); }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { if (tell) say('\u2713 Words copied.'); }, old); else old();
+      function old() {
+        var t = document.createElement('textarea'); t.value = msg; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e) {} t.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(old); else old();
     }
     btn1.addEventListener('click', function () {
       if (!ready()) return;
-      var w = way();
+      var w = way(), caption = announcementText();
       if (!postFile || (w === 'copy' && !postPng)) { say('The picture is still loading. Try again in a moment.'); return; }
       if (w === 'share') {
-        if (apple) copyWords(false);
-        pictureDone();
-        navigator.share(apple ? { files: [postFile] } : { files: [postFile], text: announcementText() }).then(function () { say(apple ? 'Shared.' : 'Shared. Words missing under the picture? Use the button above.'); }, function (err) {
-          say(err && err.name === 'AbortError' ? 'Nothing was sent.' : 'The picture could not be shared. Press and hold the picture above to save it.');
+        if (apple) copyCaption();
+        navigator.share({ files: [postFile], text: caption }).then(function () {
+          say('Share sheet closed. In WhatsApp, check that the text is the caption below the picture before pressing Send.');
+        }, function (err) {
+          say(err && err.name === 'AbortError' ? 'Nothing was shared.' : 'Could not share the image and caption here. Save the image and copy its caption above.');
         });
       } else if (w === 'copy') {
-        var open = function () { var a = document.createElement('a'); a.href = 'whatsapp://send?text=' + encodeURIComponent(announcementText()); document.body.appendChild(a); a.click(); a.remove(); pictureDone(); };
-        navigator.clipboard.write([new ClipboardItem({ 'image/png': postPng })]).then(function () { open(); say('\u2713 WhatsApp is opening. Pick your group and press ' + keys + '.'); setTimeout(function () { if (document.hasFocus()) say('WhatsApp didn’t open? The picture is copied, so you can open WhatsApp yourself and paste it in your group.'); }, 5000); }, function () { open(); say('WhatsApp is opening. The picture was not copied: right-click it above, choose Copy image, and paste that.'); });
+        var open = function () { var a = document.createElement('a'); a.href = 'whatsapp://send?text=' + encodeURIComponent(caption); document.body.appendChild(a); a.click(); a.remove(); };
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': postPng })]).then(function () {
+          open(); say('Picture copied. In WhatsApp, choose your group and press ' + keys + '. Verify the caption below the picture before you send.');
+        }, function () {
+          say('The picture could not be copied. Right-click the picture above, choose Copy image, and paste it into WhatsApp. Select and copy the caption above if needed.');
+        });
       } else {
-        var a = document.createElement('a'); a.href = URL.createObjectURL(postFile); a.download = postFile.name; document.body.appendChild(a); a.click(); a.remove();
-        pictureDone(); say('\u2713 Picture saved. Add it in WhatsApp, then come back for the words.');
+        copyCaption();
+        var a = document.createElement('a'), url = URL.createObjectURL(postFile); a.href = url; a.download = postFile.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+        say('Picture saved. In WhatsApp, attach it and paste the caption into the caption field. Check both before sending.');
       }
     });
-    /* The picture always goes first: words sent alone get a Zoom card. */
-    var picDone = false;
-    function pictureDone() { picDone = true; try { sessionStorage.setItem('postPicture', '1'); } catch (e) {} }
-    try { picDone = sessionStorage.getItem('postPicture') === '1'; } catch (e) {}
-    btn2.addEventListener('click', function () { if (!ready()) return; if (picDone) copyWords(true); else say('Start with the picture: use the first button.'); });
     renderEmergency();
     setTimeout(renderEmergency, 600);
   })();
