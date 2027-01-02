@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="program-version" content="2027-01-02T17:52Z">
+<meta name="program-version" content="2027-01-02T17:53Z">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hosting Coherent Healings — Open Hearts</title>
 <style>
@@ -2388,11 +2388,13 @@
   @media (max-width:760px) { .main-title { font-size:min(39px, 9.6vw); } #btnGuide { font-size:min(21px, 4.9vw); padding-left:32px; padding-right:32px; } #btnGuide, .post-session-dropdown > summary.goldbar.mainbar { min-height:51px; } }
   @media (max-width:560px) { .main-title { margin:8px 0 20px; } #btnGuide, .post-session-dropdown > summary.goldbar.mainbar { min-height:66px; } }
   /* Notes controls: same quiet wire frames as the top controls, four 28px lines. */
-  #hostScriptView, body.sos #hostScriptView, #hostScriptView:focus, #hostScriptView.wheel { outline:1px solid rgba(255,255,255,.35); outline-offset:-1px; font-family:inherit; font-size:18px; font-weight:400; }
+  #hostScriptView, body.sos #hostScriptView, #hostScriptView:focus, #hostScriptView.wheel { outline:1px solid rgba(255,255,255,.35); outline-offset:-1px; font-family:inherit; font-size:20px; font-weight:300; color:#f2f2f2; }
   #hostScriptView:focus-visible { outline-color:rgba(255,255,255,.65); }
   #sosTab, .scriptarrows button, .scriptarrows button:hover { border:1px solid rgba(255,255,255,.35); }
   #sosTab span { font-weight:400; }
   .scriptarrows button:focus-visible { outline:1px solid rgba(255,255,255,.65); outline-offset:2px; }
+  .scriptarrows { display:none !important; }
+  #hostScriptView::placeholder { color:#f2f2f2; font-weight:300; }
 </style>
 </head>
 <body class="no-device-selected">
@@ -2483,7 +2485,7 @@
   <!-- HOST SCRIPT STRIP (below the stage; exclude it with Zoom Portion of Screen) -->
   <div id="hostScriptStrip" class="hidden">
     <div class="strip-instructions">Share only the picture in Zoom. <b>Space bar</b> or <b>Enter</b> = next line.</div>
-    <div class="scriptrow"><div id="sosTab" title="Check the box for detailed instructions if you’re having technical problems."><label for="sosBox"><input type="checkbox" id="sosBox" autocomplete="off" aria-label="Emergency: show the emergency action plan in the notes box"></label><span aria-hidden="true">Emergency</span></div><textarea id="hostScriptView" autocomplete="off" spellcheck="false" aria-label="Your notes for the healing session" placeholder="Welcome to hosting, and thank you for your service. Write or copy and paste your notes for your healing session here, and use the right arrows to scroll up and down."></textarea><div class="scriptarrows"><button type="button" id="btnScriptUp" aria-label="Notes: one line up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 9h-5v5H9v-5H4z" fill="currentColor"/></svg></button><button type="button" id="btnScriptDown" aria-label="Notes: one line down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l8-9h-5V5H9v5H4z" fill="currentColor"/></svg></button></div></div>
+    <div class="scriptrow"><div id="sosTab" title="Check the box for detailed instructions if you’re having technical problems."><label for="sosBox"><input type="checkbox" id="sosBox" autocomplete="off" aria-label="Emergency: show the emergency action plan in the notes box"></label><span aria-hidden="true">Emergency</span></div><textarea id="hostScriptView" autocomplete="off" spellcheck="false" aria-label="Your notes for the healing session" placeholder="Welcome to hosting, and thank you for your service. Write or copy and paste your notes for your healing session here, and scroll up or down to read them."></textarea><div class="scriptarrows"><button type="button" id="btnScriptUp" aria-label="Notes: one line up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 9h-5v5H9v-5H4z" fill="currentColor"/></svg></button><button type="button" id="btnScriptDown" aria-label="Notes: one line down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l8-9h-5V5H9v5H4z" fill="currentColor"/></svg></button></div></div>
     <input type="file" id="scriptUploadFile" accept=".txt,.md,text/plain" style="display:none">
     <div id="stripMiniBarSlot"></div>
   </div>
