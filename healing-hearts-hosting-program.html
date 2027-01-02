@@ -2485,7 +2485,7 @@
       <div class="wide"><label for="emergencyName">Healees</label><input type="text" id="emergencyName" placeholder="Names come from Healees below" readonly></div>
       <div class="announce-date-time"><label for="emergencyDate">Date</label><div class="announce-date-controls"><button type="button" id="emergencyPrevDay" aria-label="Previous day" title="Previous day">‹</button><input type="date" id="emergencyDate"><button type="button" id="emergencyNextDay" aria-label="Next day" title="Next day">›</button></div></div>
       <div class="announce-date-time"><label for="emergencyHour" id="emergencyTimeLabel">Time (EST)</label><div class="announce-time-controls"><select id="emergencyHour" aria-label="Hour"><option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><select id="emergencyMinute" aria-label="Minutes"><option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select><select id="emergencyPeriod" aria-label="AM or PM"><option value="AM">AM</option><option value="PM" selected>PM</option></select><input type="hidden" id="emergencyTime"></div></div>
-      <div class="wide"><label for="emergencyHost">Hosted by</label><input id="emergencyHost" type="text" placeholder="Your name (enter once)" autocomplete="name"></div>
+      <div class="wide"><label for="emergencyHost">Hosted by</label><input id="emergencyHost" type="text" placeholder="Your name (optional)" autocomplete="name"></div>
       <div class="wide"><label for="emergencyZoom">Zoom link</label><input type="text" id="emergencyZoom" placeholder="Paste your Zoom link once"></div>
     </div>
     <figure class="emergency-preview" aria-label="How your post will look">
@@ -9230,36 +9230,32 @@ Press the space bar. Your script begins.</textarea>
     var hourEl = document.getElementById('emergencyHour'), minuteEl = document.getElementById('emergencyMinute'), periodEl = document.getElementById('emergencyPeriod'), zoneEl = document.getElementById('groupEventTimeZone');
     if (!nameEl || !dateEl || !timeEl || !zoomEl || !hostEl || !hourEl || !minuteEl || !periodEl || !zoneEl) return;
     var imgEl = document.getElementById('emergencyPreviewImg');
-    function drawPost(g, day, time, names, host) {
+    function drawPost(g, names, host) {
       function line(text, size, y, color) {
         if (!text) return;
         do { g.font='600 '+size+'px PostWords, "Cormorant Garamond", Georgia, serif'; size-=2; } while(g.measureText(text).width>940 && size>28);
         g.fillStyle=color; g.fillText(text,540,y);
       }
-      g.textAlign='center'; g.textBaseline='middle'; g.shadowColor='rgba(4,8,28,.8)'; g.shadowBlur=8; g.shadowOffsetY=2;
-      var namesLine=names?'For '+names:'', rows=[namesLine];
-      g.font='600 76px PostWords, "Cormorant Garamond", Georgia, serif';
-      if(namesLine && g.measureText(namesLine).width>940 && namesLine.indexOf(' ')>=0){
-        var words=namesLine.split(' '), first='', second='', best=Infinity;
-        for(var i=1;i<words.length;i++){var l=words.slice(0,i).join(' '), r=words.slice(i).join(' '), score=Math.abs(g.measureText(l).width-g.measureText(r).width); if(score<best){best=score;first=l;second=r;}}
-        if(first&&second) rows=[first,second];
-      }
-      if(rows.length>1){line(rows[0],64,937,'#fff7e2');line(rows[1],64,1003,'#fff7e2');}
-      else line(rows[0],76,960,'#fff7e2');
-      line(day,63,1080,'#fff7e2');
-      line(time,76,1163,'#f3cf86');
-      line(host?'Hosted by '+host:'',54,1250,'#fff7e2');
+      g.textAlign='center'; g.textBaseline='middle'; g.shadowColor='rgba(4,8,28,.8)'; g.shadowBlur=6; g.shadowOffsetY=2;
+      line(names?'For '+names:'',60,825,'#fff7e2');
+      line(host?'Hosted by: '+host:'',56,950,'#fff7e2');
     }
     var plainPic = new Image(), ownPic = false, posterTimer = 0;
     function drawPoster() {
       posterTimer = 0;
       if (ownPic || !imgEl || !plainPic.naturalWidth) return;
-      var cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 1080; cv.height = 1350;
-      g.drawImage(plainPic, 0, 0, 1080, 1350); drawPost(g, dayText(), timeText() ? niceTime() + ' ' + groupZoneLabel() : '', nameEl.value.trim(), hostEl.value.trim()); /* The full accessible caption accompanies the image. */
-      imgEl.src = cv.toDataURL('image/jpeg', 0.93);
+      var names=nameEl.value.trim(), host=hostEl.value.trim();
+      var cv=document.createElement('canvas'), g=cv.getContext('2d'), bottomStart=host?1010:920, bottomStrip=80;
+      cv.width=1080; cv.height=bottomStart+bottomStrip;
+      var sx=plainPic.naturalWidth/1080, sy=plainPic.naturalHeight/1350;
+      /* Keep the original upper artwork and move its original lower gold border up. */
+      g.drawImage(plainPic,0,0,plainPic.naturalWidth,bottomStart*sy,0,0,1080,bottomStart);
+      g.drawImage(plainPic,0,(1350-bottomStrip)*sy,plainPic.naturalWidth,bottomStrip*sy,0,bottomStart,1080,bottomStrip);
+      drawPost(g,names,host);
+      imgEl.src=cv.toDataURL('image/jpeg',0.93);
     }
     function posterSoon() {
-      var says = [dateEl.value, timeEl.value, nameEl.value.trim(), hostEl.value.trim(), groupZoneLabel()].join('|');
+      var says = [nameEl.value.trim(), hostEl.value.trim()].join('|');
       if (ownPic || says === posterSoon.says) return;
       posterSoon.says = says; postFile = postPng = null; clearTimeout(posterTimer); posterTimer = setTimeout(drawPoster, 120);
     }
@@ -9330,11 +9326,11 @@ Press the space bar. Your script begins.</textarea>
     }
     function niceTime() { return timeText().replace(/\s*([ap])\.?m\.?$/i, function (x, p) { return ' ' + p.toUpperCase() + 'M'; }); }
     function announcementText() {
-      var names = nameEl.value.trim(), host = hostEl.value.trim(), out = [];
-      out.push('*Healing Meditation' + (names ? ' for ' + names : '') + '*\n' + dayText() + '\n' + (niceTime() || '[choose the time]') + ' ' + groupZoneLabel());
-      if (host) out.push('Hosted by ' + host);
-      out.push('*Join on Zoom*\n' + zoomEl.value.trim());
-      out.push('*' + groupZoneLabel() + ' time converter*\nhttps://dateful.com/time-zone-converter');
+      var names = nameEl.value.trim(), out = [];
+      out.push('Please join us in a healing' + (names ? ' for ' + names : '') + '.');
+      out.push(dayText() + '\n*' + (niceTime() || '[choose the time]') + ' ' + groupZoneLabel() + '*');
+      out.push('Zoom link:\n' + zoomEl.value.trim());
+      out.push(groupZoneLabel() + ' time converter:\nhttps://dateful.com/time-zone-converter');
       return out.join('\n\n');
     }
     function renderEmergency() {
@@ -9348,7 +9344,7 @@ Press the space bar. Your script begins.</textarea>
     document.addEventListener('click', function () { var had = nameEl.value; syncNames(); if (nameEl.value !== had) renderEmergency(); }); /* a healee taken out with a button leaves the post too */
     var statusEl = document.getElementById('emergencyCopyStatus');
     function ready() {
-      var miss = !dayText() ? [dateEl, 'Choose the date first.'] : !timeText() ? [hourEl, 'Choose the hour, minutes and AM or PM.'] : !hostEl.value.trim() ? [hostEl, 'Enter your name as host.'] : !/^https?:\/\/\S+$/i.test(zoomEl.value.trim()) ? [zoomEl, 'Paste your Zoom link first. It starts with https://'] : null;
+      var miss = !dayText() ? [dateEl, 'Choose the date first.'] : !timeText() ? [hourEl, 'Choose the hour, minutes and AM or PM.'] : !/^https?:\/\/\S+$/i.test(zoomEl.value.trim()) ? [zoomEl, 'Paste your Zoom link first. It starts with https://'] : null;
       [dateEl, hourEl, minuteEl, periodEl, hostEl, zoomEl].forEach(function (el) { el.classList.toggle('time-missing', !!miss && miss[0] === el); });
       if (!miss) return true;
       statusEl.textContent = miss[1];
