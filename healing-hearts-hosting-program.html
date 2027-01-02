@@ -9236,7 +9236,7 @@ Press the space bar. Your script begins.</textarea>
     function niceTime() { return timeText().replace(/\s*([ap])\.?m\.?$/i, function (x, p) { return ' ' + p.toUpperCase() + 'M'; }); }
     function announcementText() {
       var names = nameEl.value.trim(), out = [];
-      out.push('*Healing Meditation*\n' + dayText() + '\n' + (niceTime() || '[enter the time]') + ' EST (New York, Miami)');
+      out.push('*Healing Meditation*\n' + dayText() + '\n' + (niceTime() || '[enter the time]') + ' EST');
       if (names) out.push('*For* ' + names);
       out.push('*Join on Zoom*\n' + zoomEl.value.trim());
       out.push('*Your local time*\nhttps://dateful.com/time-zone-converter');
@@ -9306,7 +9306,7 @@ Press the space bar. Your script begins.</textarea>
       if (w === 'share') {
         how1.textContent = 'Choose WhatsApp and your group. Check that the picture and the caption are together before pressing Send. If the caption is missing, select the text above, copy it and paste it below the picture.';
       } else if (w === 'copy') {
-        how1.textContent = 'Opens WhatsApp with the caption ready and copies the picture. Pick your group, press ' + keys + ' and check that the text appears below the picture before pressing Send.';
+        how1.textContent = 'Copies the picture and opens WhatsApp with the text. Choose your group, paste the picture using ' + keys + ', and check the caption below it. If the caption is missing, copy the text above and paste it into WhatsApp’s caption field before pressing Send.';
       } else {
         how1.textContent = 'Saves the picture and copies the caption if permitted. Add the picture in WhatsApp, paste the caption underneath, then press Send.';
       }
